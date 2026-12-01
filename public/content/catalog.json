@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 23,
+  "revision": 24,
   "publishedAt": null,
   "siteUrl": "https://ljs0336-koco.github.io/Seung_AI_Labs/",
   "items": [
@@ -278,6 +278,16 @@
       "status": "live"
     },
     {
+      "id": "bottari-gogae",
+      "kind": "link",
+      "title": "보따리 고개",
+      "description": "옛이야기가 뒤섞인 고개를 넘으며, 고를 때마다 뒷감당을 내가 멜지 남이 멜지 정하는 카드 이야기",
+      "href": "./apps/bottari-gogae/index.html",
+      "section": "playground",
+      "placement": "base",
+      "status": "live"
+    },
+    {
       "id": "playground",
       "kind": "router",
       "title": "AI 놀이터",
@@ -294,6 +304,10 @@
         {
           "title": "말랑런",
           "href": "./hub/apps/malang_run/index.html"
+        },
+        {
+          "title": "보따리 고개",
+          "href": "./apps/bottari-gogae/index.html"
         }
       ]
     },

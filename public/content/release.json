@@ -1,5 +1,5 @@
 {
-  "revision": 23,
+  "revision": 24,
   "items": [
     {
       "id": "briefing",
@@ -80,6 +80,10 @@
     {
       "id": "malang",
       "href": "./hub/apps/malang_run/index.html"
+    },
+    {
+      "id": "bottari-gogae",
+      "href": "./apps/bottari-gogae/index.html"
     },
     {
       "id": "playground",

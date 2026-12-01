@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>보따리 고개</title>
+<meta name="description" content="옛이야기가 뒤섞인 고개를 넘으며, 고를 때마다 그 일의 뒷감당을 내가 멜지 남이 멜지 정하는 카드 이야기">
+<!--
+  보따리 고개 — 시범판 (단일 HTML, 외부 이미지·라이브러리·서버 없음)
+  AI(Claude Code)로 설계·문장·코드를 만들었고, 내용 방향과 배울 것은 사람이 정했다. 자세한 내용은 같은 폴더의 README.md.
+  조작: 카드를 옆으로 밀기 · 아래 단추 · ← → 키, 결과 뒤에는 다음 단추(Enter)
+  이야기 재료는 저작권이 끝난 옛이야기·고전에서 가져왔고 문장은 모두 새로 썼다. 재료별 출처와 확인 상태는 README.md의 표 참고.
+  인물 그림은 따로 그리지 않고 기기의 이모지를 쓴다(기기마다 모양이 다르다).
+  고른 내용은 화면 안에서만 쓰고 저장·전송하지 않는다.
+  ENGINE 구역은 화면과 무관한 규칙과 카드다.
+-->
+<style>
+:root{color-scheme:light;--desk:#E8E1D4;--paper:#FAF7F1;--card:#FFFDF9;--ink:#24211D;--copy:#5A5248;--line:#D5CBBB;--me:#33557F;--me-bg:#E3EAF3;--ot:#A23E18;--ot-bg:#F6E6DC;--tr:#2E6A45;--tr-bg:#E0EEE3;
+--serif:"Noto Serif KR","Nanum Myeongjo",Batang,Georgia,serif;--sans:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.app{max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--paper);border-inline:1px solid var(--line);padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.brand{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:-.03em}
+.count{font-size:14px;color:var(--copy);font-variant-numeric:tabular-nums}
+
+/* 게이지 */
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:10px 0 4px}
+.meter b{display:block;font-size:13.5px;font-weight:700;margin-bottom:4px}
+.meter.me b{color:var(--me)}.meter.ot b{color:var(--ot)}.meter.tr b{color:var(--tr)}
+.bar{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;height:12px}
+.bar i{background:#E6DFD2;border-radius:2px;transition:background .35s}
+.me .bar i.on{background:var(--me)}.ot .bar i.on{background:var(--ot)}.tr .bar i.on{background:var(--tr)}
+.meter.warn b::after{content:" !"}
+.meter.bump .bar{animation:bump .5s}
+@keyframes bump{30%{transform:scaleY(1.7)}}
+
+/* 카드 */
+#play{flex:1;display:flex;flex-direction:column;min-height:0}
+.back{margin-top:8px;font-size:14.5px;color:var(--ot);font-weight:600;text-align:center;background:var(--ot-bg);border-radius:10px;padding:6px 10px}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0;min-height:250px}
+.card{width:100%;min-height:250px;background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:20px 20px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.card.snap{transition:transform .22s ease-out}
+.card.in{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.face{width:76px;height:76px;border-radius:50%;background:#F1EADD;display:flex;align-items:center;justify-content:center;font-size:40px;line-height:1}
+.who{margin-top:8px;font-size:14.5px;font-weight:700;color:var(--copy)}
+.text{margin-top:10px;font-size:18px;line-height:1.7;letter-spacing:-.01em}
+.card.result .text{font-family:var(--serif);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.chip{display:inline-block;font-size:14.5px;font-weight:700;border-radius:99px;padding:4px 12px;line-height:1.45}
+.chip.me{background:var(--me-bg);color:var(--me)}.chip.ot{background:var(--ot-bg);color:var(--ot)}.chip.tr{background:var(--tr-bg);color:var(--tr)}.chip.none{background:#EFE9DE;color:var(--copy)}
+.chip s{opacity:.75}
+.warn{min-height:0;margin-top:10px;font-size:14.5px;color:var(--ot);font-weight:600}
+.warn:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.card:focus{outline:none}
+
+/* 선택 */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{min-height:68px;border:2px solid var(--ink);background:var(--card);border-radius:16px;padding:8px 10px;font-weight:800;font-size:17px;line-height:1.35;touch-action:manipulation}
+.pick small{display:block;font-size:13px;font-weight:600;color:var(--copy)}
+.pick:hover:enabled,.pick.lean{background:var(--ink);color:#fff}
+.pick:hover:enabled small,.pick.lean small{color:#fff}
+.pick:disabled{border-style:dashed;border-color:#B9AE9C;color:#8A8073;cursor:default;background:transparent}
+.next{width:100%;min-height:68px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;font-size:17px}
+.hint{min-height:22px;margin-top:8px;text-align:center;font-size:13.5px;color:var(--copy)}
+
+/* 끝 */
+#end{padding-top:18px}
+#end h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,7vw,36px);line-height:1.3;letter-spacing:-.04em}
+#end .etext{margin-top:10px;font-size:17px;line-height:1.8}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.tally div{border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700}
+.tally .me{background:var(--me-bg);color:var(--me)}.tally .ot{background:var(--ot-bg);color:var(--ot)}
+.tally b{display:block;font-size:26px;line-height:1.2}
+#end h2{font-family:var(--serif);font-size:19px;font-weight:600;margin-top:22px;padding-top:12px;border-top:2px solid var(--ink)}
+#end .sub{font-size:14px;color:var(--copy);margin-top:2px}
+.ledger{list-style:none;padding:0;margin-top:6px}
+.ledger li{border-bottom:1px solid var(--line)}
+.row{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 2px}
+.row .q{display:block;font-size:15.5px;font-weight:700}
+.row .q span{font-weight:400;color:var(--copy)}
+.row .chips{justify-content:flex-start;margin-top:6px}
+.row .more{float:right;font-size:13px;color:var(--copy);font-weight:400;margin-left:8px}
+.alt{padding:0 2px 12px 14px;margin-left:2px;border-left:3px solid var(--line);font-size:14.5px;color:var(--copy)}
+.alt .chips{justify-content:flex-start;margin-top:6px}
+.again{display:block;width:100%;min-height:60px;margin-top:20px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-weight:800;font-size:17px}
+@media (max-width:540px){.app{border:0}}
+@media (max-height:640px){.stage,.card{min-height:200px}.face{width:60px;height:60px;font-size:32px}.text{font-size:17px}}
+@media (max-height:560px){.face{display:none}.stage,.card{min-height:140px}.stage{padding:6px 0}.card{padding:12px 16px}.text{font-size:16px;line-height:1.55;margin-top:4px}.pick,.next{min-height:52px;font-size:16px}.meters{padding:6px 0 2px}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><span class="brand">보따리 고개</span><span class="count" id="count"></span></header>
+  <section class="meters" aria-label="지금 상태">
+    <div class="meter me" id="mMe" role="meter" aria-label="내 보따리" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><b aria-hidden="true">내 보따리</b><div class="bar"></div></div>
+    <div class="meter ot" id="mOt" role="meter" aria-label="남의 등" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><b aria-hidden="true">남의 등</b><div class="bar"></div></div>
+    <div class="meter tr" id="mTr" role="meter" aria-label="믿음" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><b aria-hidden="true">믿음</b><div class="bar"></div></div>
+  </section>
+
+  <section id="play">
+    <p class="back" id="back" hidden></p>
+    <div class="stage"><div class="card" id="card" tabindex="-1">
+      <div class="face" id="face" aria-hidden="true"></div>
+      <div class="who" id="who"></div>
+      <p class="text" id="text"></p>
+      <div class="chips" id="chips"></div>
+      <p class="warn" id="warn"></p>
+    </div></div>
+    <div class="choices" id="choices">
+      <button class="pick" id="bL" type="button"></button>
+      <button class="pick" id="bR" type="button"></button>
+    </div>
+    <button class="next" id="next" type="button" hidden>다음</button>
+    <p class="hint" id="hint"></p>
+    <p class="sr" id="live" aria-live="polite" aria-atomic="true"></p>
+  </section>
+
+  <section id="end" hidden>
+    <h1 id="eName" tabindex="-1" style="outline:0"></h1>
+    <p class="etext" id="eText"></p>
+    <div class="tally"><div class="me">내가 멘 것<b id="tMe"></b></div><div class="ot">남이 멘 것<b id="tOt"></b></div></div>
+    <h2>지나온 갈림길마다</h2>
+    <p class="sub">줄을 누르면 다른 쪽을 골랐을 때 누가 멨을지 보여요.</p>
+    <ol class="ledger" id="ledger"></ol>
+    <button class="again" id="again" type="button">다시 고개에 서기</button>
+  </section>
+</main>
+
+<script>
+'use strict';
+/*ENGINE*/
+// 상태: 내 보따리(me)·남의 등(ot) 0~12, 믿음(tr) 0~12(시작 5), 표시(flags), 꼬리표(tags).
+// 선택의 me/ot는 그 선택이 싣는 무게(0 이상), tr은 믿음 변화, tags는 [누가, 무엇]이다. '나'는 주인공.
+// 게이지는 꼬리표 무게의 합과 늘 같다. 남의 짐을 덜어 주는 일은 lift(그 사람 꼬리표를 모두 덜기)나 take(하나를 내가 도로 지기)로만 한다.
+// 길에서 me 12, ot 12, tr 0이 되면 그 자리에서 끝난다. 주막에서는 끝나지 않고 결말 판정으로 간다.
+const CAP=12,ME='나';
+const FACE={'이야기꾼':'📖','자라':'🐢','꽃게':'🦀','호랑이':'🐯','용왕':'🐲','바다 마녀':'🧙','청이':'🌸','팥죽 할멈':'👵','거위':'🦢','선녀':'🧚','직녀':'🌌','하늘 문지기':'⛅','개구리':'🐸','성 문지기':'💂','공주':'👸','임금':'👑','장화 신은 고양이':'🐱','작은 사내':'🧵','놀부':'💰','양치기 소년':'🐑','흥부':'🏠','산신령':'⛰️','제비':'🐦','인어':'🧜','까치':'🐦','뱃사공':'⛵','주모':'🍵'};
+const SHOUT={flag:'큰 목소리 없음',text:'큰 소리가 안 난다'};
+const SWALLOW=`길가에 다리 다친 제비 한 마리가 떨어져 있다.`;
+// 하늘에 남긴 일(r6): 가장 먼저 생긴 것 하나가 돌아온다. [표시, 누가, 까치가 전하는 말, 올라가 도운 결과, 내 꼬리표, 안 갔을 때 남의 꼬리표]
+const SKY=[
+ ['콩나무 벰','구름 마을',`구름 마을 사람들이 아직 못 내려온대`,`밧줄을 타고 올라가 사흘 동안 새 콩 줄기를 심었다. 손바닥이 다 까졌다.`,'사흘 하늘 일','더 길어진 기다림'],
+ ['날개옷','선녀',`선녀가 아직 연못가에 앉아 있대`,`밧줄을 타고 올라가 날개옷을 돌려주었다. 선녀는 옷만 받아 들고 말없이 날아갔다.`,'돌려주러 간 하늘길','더 길어진 기다림'],
+ ['까치 둥지','까치',`내 알이 식어 가`,`밧줄을 타고 올라가 사흘 동안 둥지를 대신 품었다. 다리가 저리다.`,'사흘 품은 둥지','혼자 품는 식은 알']];
+const sky=s=>SKY.filter(x=>s.flags[x[0]]).sort((a,b)=>s.flags[a[0]].step-s.flags[b[0]].step)[0]||SKY[0];
+const jailed=s=>!!s.flags['자라 갇힘'],mine=s=>!!s.flags['제비 돌봄'];
+
+const CARDS={
+/* 갈림길 */
+s1:{sit:'갈림길',who:'이야기꾼',text:`빈 보따리 하나 메고 이야기 고개에 섰다. 왼쪽 연못에선 자라가 손짓하고, 오른쪽 고갯길에선 뭔가 으르렁댄다.`,
+ L:{label:`연못으로 간다`,result:`자라가 반갑게 목을 쭉 뺀다.`,next:'s2'},
+ R:{label:`고갯길로 간다`,result:`덤불에서 줄무늬 꼬리가 나온다.`,next:'s3'}},
+s2:{sit:'갈림길',who:'자라',text:`용왕님이 편찮으셔. 땅 위 손님만 모셔 가면 내 일은 끝이야. 등에 타. 구경만 하면 돼. …아마도.`,
+ L:{label:`등에 탄다`,result:`물이 머리 위로 닫힌다. 돌아갈 길은 이제 자라 등뿐이다.`,me:1,tags:[[ME,'용궁 손님 노릇']],next:'y1'},
+ R:{label:`안 탄다`,result:`자라는 한숨을 쉬며 다른 손님을 찾으러 간다. 너는 마을 쪽으로 걷는다.`,next:'m1'}},
+s3:{sit:'갈림길',who:'호랑이',text:`떡 하나 주면 안 잡아먹지! …뭐, 빈 보따리라고? 그럼 떡 있는 집으로 날 데려가.`,
+ L:{label:`데려가겠다 한다`,result:`호랑이가 네 뒤를 바짝 따른다. 이제 네가 길잡이다.`,ot:1,set:['호랑이 길잡이'],tags:[['떡 있는 집','찾아올 호랑이']],next:'f1'},
+ R:{label:`나무 위로 오른다`,result:`오르고 또 올라도 끝이 없다. 이건 그냥 나무가 아니다.`,me:1,tags:[[ME,'끝없는 나무 타기']],next:'h1'}},
+
+/* 용궁과 바다 */
+y1:{sit:'용궁',who:'용왕',text:`어서 오게! 내 병엔 땅 위 손님의 간이 약이라네. 하나만 주게. 금방 끝나.`,
+ L:{label:`간은 집에 두고 왔다`,result:`용왕이 속았다. 자라가 나선다. “제가 대신 책임지겠습니다.”`,tr:-1,ot:2,tags:[['자라','네 말을 대신 책임진 약속']],next:'y2'},
+ R:{label:`다른 약을 찾겠다`,result:`용왕이 눈을 가늘게 뜬다. “못 찾으면 간이네.”`,me:2,tags:[[ME,'용왕의 약 찾기']],next:'y3'}},
+y2:{sit:'용궁',who:'자라',text:`네 말을 내가 책임지기로 했어. 네가 간을 안 가져오면 내가 갇혀. 돌아올 거지?`,
+ L:{label:`꼭 돌아온다`,result:`자라가 너를 낯선 성 앞에 내려 주고 물가에서 기다린다.`,me:1,set:['자라와 약속'],tags:[[ME,'돌아온다는 약속']],next:'c1'},
+ R:{label:`사실 못 돌아와`,result:`자라가 얼어붙는다. 등에서 미끄러진 너는 바다 한가운데다.`,tr:1,ot:1,set:['자라 갇힘'],tags:[['자라','나 대신 갇힌 옥살이']],next:'y4'}},
+y3:{sit:'용궁',who:'바다 마녀',text:`약이야 있지. 값은 목소리 하나. 네 것도 좋고, 땅 위에 가고 싶다는 저 인어 아가씨 것도 좋아.`,
+ L:{label:`내 목소리를 준다`,result:`“고마워” 하고 말했는데 속삭임만 샌다. 큰 소리는 이제 못 낸다.`,me:2,set:['큰 목소리 없음'],tags:[[ME,'내어 준 큰 목소리']],next:'y5'},
+ R:{label:`인어 것으로 한다`,result:`인어는 다리를 얻고 목소리를 내주었다. 값은 그 애가 치렀다.`,ot:2,set:['인어의 목소리'],tags:[['인어','약값으로 내준 목소리']],next:'y5'}},
+y4:{sit:'바다',who:'청이',text:`이 연꽃은 임금님 계신 곳으로 흘러가. 둘이 타면 느려져. 난 앞 못 보는 아버지께 빨리 가야 하는데…`,
+ L:{label:`같이 탄다`,result:`꽃이 반쯤 잠겨 느릿느릿 간다. 청이는 말없이 손으로 물을 젓는다.`,ot:2,tags:[['청이','늦어진 아버지 길']],next:'c1'},
+ R:{label:`꽃을 밀어 준다`,result:`꽃은 쏜살같이 떠났다. 너는 헤엄치다 깊은 우물로 빨려 든다.`,me:2,tr:1,tags:[[ME,'혼자 헤엄칠 바다']],next:'g1'}},
+y5:{sit:'용궁',who:'용왕',text:`살았다! 상으로 이 맷돌을 주마. “나와라” 하면 뭐든 나온다. 멈추려면 꼭 “그만!” 하고 크게 외쳐야 하네.`,
+ L:{label:`맷돌을 받는다`,result:`보따리가 묵직해졌다. 자라가 땅 위 연못가까지 태워 준다.`,me:1,set:['맷돌'],tags:[[ME,'멈출 줄 알아야 하는 맷돌']],next:'M4'},
+ R:{label:`상은 안 받는다`,result:`용왕이 껄껄 웃는다. “그럼 가고 싶은 데까지 태워 주마.” 자라가 낯선 성 앞에 내려 준다.`,tr:1,next:'c1'}},
+
+/* 호랑이길과 밤 숲 */
+f1:{sit:'호랑이길',who:'호랑이',text:`(귓속말) 저 집이다. 문 두드리고 “엄마다” 해. 애들이 내 목소린 안 믿어도 네 목소린 믿을 거야.`,
+ L:{label:`엄마라고 한다`,result:`문이 열린다. 오누이는 뒷문으로 달아나 나무 위로 올랐다.`,tr:-2,ot:2,set:['오누이 속임'],tags:[['오누이','속아서 연 문']],next:'f2'},
+ R:{label:`호랑이다, 열지 마!`,result:`문은 꼭 잠겼다. 호랑이의 눈이 이제 너를 본다.`,me:2,tr:1,set:['호랑이 원한'],clear:['호랑이 길잡이'],lift:['떡 있는 집'],tags:[[ME,'호랑이의 원한']],next:'f3'}},
+f2:{sit:'호랑이길',who:'호랑이',text:`애들이 나무 꼭대기에 있네. 어떻게 올라갔는지 물어봐. (오누이가 입 모양으로 말한다. ‘참기름이라고 해 줘.’)`,
+ L:{label:`참기름 바르래요`,result:`호랑이가 쭉쭉 미끄러진다. 그 틈에 하늘에서 동아줄이 내려온다.`,me:1,set:['호랑이 원한'],clear:['호랑이 길잡이'],tags:[[ME,'호랑이의 원한']],next:'h4'},
+ R:{label:`도끼로 찍고 오르래요`,result:`오누이는 동아줄을 타고 하늘로 달아났다. 호랑이는 입맛을 다시며 숲으로 가고, 너는 마을로 내려왔다.`,ot:2,set:['오누이 쫓김'],tags:[['오누이','하늘까지 쫓긴 밤']],next:'M3',via:SWALLOW}},
+f3:{sit:'밤숲',who:'팥죽 할멈',text:`쫓기는구나! 내 집에 숨으렴. 대신 호랑이는 우리 집으로 올 게다. 싫으면 저 우물에 뛰어들든가.`,
+ L:{label:`할멈 집에 숨는다`,result:`문이 닫힌다. 밖에서 호랑이가 킁킁댄다. “팥죽 냄새!”`,ot:2,tags:[['팥죽 할멈','집으로 온 호랑이']],next:'f4'},
+ R:{label:`우물로 뛰어든다`,result:`풍덩. 호랑이는 우물가를 맴돌다 어디론가 간다.`,me:1,tags:[[ME,'깊은 우물 속']],next:'g1'}},
+f4:{sit:'밤숲',who:'팥죽 할멈',text:`알밤, 달걀, 멍석, 지게가 돕겠단다. 그런데 문 앞에 서서 호랑이를 꾀어 들일 사람이 없구나.`,
+ L:{label:`내가 미끼가 된다`,result:`호랑이가 덤비자 알밤이 톡, 멍석이 둘둘! 할멈이 싸 준 팥죽을 들고 연못가까지 왔다.`,me:2,tr:1,clear:['호랑이 원한'],lift:['팥죽 할멈'],tags:[[ME,'호랑이 앞에 선 미끼']],next:'M4'},
+ R:{label:`할멈이 서세요`,result:`할멈이 떨면서 문 앞에 섰다. 호랑이는 쫓았지만 할멈은 앓아누웠다. 너는 마을로 내려왔다.`,ot:2,tr:-1,clear:['호랑이 원한'],tags:[['팥죽 할멈','떨며 선 문 앞']],next:'m1'}},
+
+/* 하늘 */
+h1:{sit:'하늘',who:'거위',text:`쉿, 거인은 낮잠 중이야. 난 황금알 낳는 거위. 맨날 알 낳으라고 닦달이야. 나 좀 데리고 내려가 줘.`,
+ L:{label:`거위를 안고 뛴다`,result:`거위가 꽥! 거인이 깼다. 문 열어 둔 거인 아내가 대신 혼난다.`,me:1,ot:1,tags:[[ME,'말없이 데려온 거위'],['거인 아내','대신 듣는 꾸중']],next:'h2'},
+ R:{label:`혼자 살금살금`,result:`거위가 서운하게 본다. 뒷문 밖은 구름 연못이다.`,ot:1,tags:[['거위','끝없는 알 낳기']],next:'h3'}},
+h2:{sit:'하늘',who:'거위',text:`거인이 쫓아와! 밑동을 베면 거인은 못 내려와. 그런데 구름 마을 사람들도 영영 못 내려와.`,
+ L:{label:`나무를 벤다`,result:`쿵! 하늘 길이 끊겼다. 거위가 네 품에서 황금알 하나를 낳는다. 저 아래 마을이 보인다.`,ot:3,set:['콩나무 벰'],tags:[['구름 마을','끊긴 내려갈 길']],next:'m1'},
+ R:{label:`거위를 돌려준다`,result:`거인이 머리를 긁는다. “말없이 데려간 값은 일로 갚아라.” 거위는 다시 알을 낳고, 너는 하늘 일꾼이 됐다.`,me:2,ot:1,tags:[[ME,'일로 갚는 값'],['거위','다시 시작된 알 낳기']],next:'h4'}},
+h3:{sit:'하늘',who:'선녀',text:`내 날개옷 못 봤니? 그게 없으면 집에 못 가. …어, 네 발밑에 그거!`,
+ L:{label:`옷을 돌려준다`,result:`선녀가 활짝 웃는다. “은하수까지 태워 줄게.”`,tr:1,next:'h4'},
+ R:{label:`입고 날아오른다`,result:`몸이 둥실 뜬다. 선녀는 연못가에 남았다. 저 아래 성이 보인다.`,ot:2,set:['날개옷'],tags:[['선녀','집에 못 가는 밤']],next:'c1'}},
+h4:{sit:'하늘',who:'직녀',text:`오늘이 일 년에 한 번 만나는 날인데 다리가 한 칸 비었어. 네가 엎드려 줄래? 아니면 알 품던 저 까치를 부를까?`,
+ L:{label:`내가 엎드린다`,result:`견우가 네 등을 밟고 건넌다. “어이쿠, 미안!” 등이 얼얼하다.`,me:1,tr:1,tags:[[ME,'다리가 되어 밟힌 등']],next:'h5'},
+ R:{label:`까치를 부른다`,result:`까치가 알을 두고 날아왔다. 빈 둥지가 식어 간다.`,ot:2,set:['까치 둥지'],tags:[['까치','식어 가는 알']],next:'h5'}},
+h5:{sit:'하늘',who:'하늘 문지기',text:`내려갈 길은 둘. 두레박은 편하지만 한 번 쓰면 줄이 끊겨 다음 사람이 못 쓴다. 소나기는 어디 떨어질지 모른다.`,
+ L:{label:`두레박을 탄다`,result:`줄이 끝없이 풀리다 툭 끊긴다. 첨벙! 깊은 우물이다.`,ot:1,tags:[['다음에 올 사람','끊긴 두레박 줄']],next:'g1'},
+ R:{label:`소나기를 탄다`,result:`빗방울과 함께 연못가에 엉덩방아. 가뭄 든 밭이 젖는다.`,me:1,tr:1,tags:[[ME,'얼얼한 엉덩방아']],next:'M4'}},
+
+/* 우물 */
+g1:{sit:'우물',who:'개구리',text:`난 마법에 걸린 왕자야. 밥 한 상 같이 먹는 친구가 돼 주겠다고 약속하면 밖으로 업어다 줄게.`,
+ L:{label:`약속한다`,result:`개구리가 너를 업고 폴짝! 그리고 네 어깨에 딱 붙었다.`,me:1,tags:[[ME,'밥 한 상 친구 약속']],next:'g2'},
+ R:{label:`혼자 기어오른다`,result:`미끄러져 우물물을 한 모금 삼켰다. 손에 물갈퀴가 돋는다. 개굴?`,me:2,set:['개구리 몸'],tags:[[ME,'개구리가 된 몸']],next:'g3'}},
+g2:{sit:'우물',who:'성 문지기',text:`잔치에 들어오려면 그 개구리는 버려라. 임금님 식탁에 개구리라니! (어깨에서 작은 소리) 약속…`,
+ L:{label:`개구리와 돌아선다`,result:`길바닥에서 밥을 나눠 먹자 개구리가 왕자로 변했다. “내 임금 자리를 사흘만 맡아 줘!”`,me:1,tr:2,set:['사흘 임금'],tags:[[ME,'사흘 맡은 임금 자리']],next:'c5'},
+ R:{label:`개구리를 내려놓는다`,result:`개구리는 도랑에 남았다. 너는 잔치 맨 앞줄에 선다.`,ot:2,tr:-1,set:['깨진 약속'],tags:[['개구리','도랑에 남은 약속']],next:'c2'}},
+g3:{sit:'우물',who:'공주',text:`개구리야, 내 황금 공이 연못에 빠졌어! 건져 주면 뭐든 해 줄게, 뭐든!`,
+ L:{label:`친구 약속을 받는다`,result:`“그래그래, 약속!” 공주는 공을 받자마자 성으로 뛰어간다.`,ot:1,tags:[['공주','개구리와 한 약속']],next:'g4'},
+ R:{label:`그냥 건져 준다`,result:`공주가 고맙다며 손을 흔든다. 너는 개구리인 채 연못가를 폴짝폴짝.`,me:1,tr:1,tags:[[ME,'값 없이 건진 공']],next:'M4'}},
+g4:{sit:'우물',who:'임금',text:`딸아, 약속했으면 지켜라. (공주는 울상이다. “으… 개구리랑 한 접시로?” 모두 식탁 위의 너를 본다.)`,
+ L:{label:`약속은 약속`,result:`공주가 눈 꼭 감고 한 숟갈 나눠 먹었다. 펑! 사람으로 돌아왔다. 공주는 아직 삐쳐 있다.`,ot:1,tr:1,clear:['개구리 몸'],tags:[['공주','억지로 지킨 약속']],next:'c2'},
+ R:{label:`약속을 풀어 준다`,result:`공주가 놀라 너를 본다. “…그럼 그냥 놀러 와.” 너는 아직 개구리다.`,me:1,tr:2,set:['공주 친구'],lift:['공주'],tags:[[ME,'개구리로 남은 몸']],next:'RETURN'}},
+
+/* 성과 임금 자리 */
+c1:{sit:'성',who:'장화 신은 고양이',text:`잘 왔다냥! 임금님이 ‘카라바 후작’이라는 높은 나리를 기다리셔. 네가 그 나리인 척만 해. 거짓말은 내가 다 할게.`,
+ L:{label:`나리인 척한다`,result:`고양이가 외친다. “후작님 납시오!” 문이 활짝 열린다.`,ot:1,set:['가짜 나리'],tags:[['고양이','대신 하는 거짓말']],next:'c2'},
+ R:{label:`나그네라고 말한다`,result:`문지기가 코웃음 친다. “나그네? 마침 짚 광에 일손이 모자라다.”`,me:1,tags:[[ME,'짚 광의 밤일']],next:'c3'}},
+c2:{sit:'성',who:'임금',text:`내 새 옷 어떤가? 어리석은 자 눈엔 안 보인다네. 자네 눈엔 보이지? (임금은 속옷 바람이다.)`,
+ L:{label:`참 곱습니다`,result:`임금이 흐뭇하게 거리로 나선다. 속옷 바람으로.`,ot:2,tags:[['임금','속옷 바람 행차']],next:'c4'},
+ R:{label:`안 입으셨는데요`,result:`임금 얼굴이 빨개진다. “부끄러워 못 나가겠다. 네가 사흘만 임금 자리에 앉아라!”`,me:2,tr:2,set:['사흘 임금'],tags:[[ME,'사흘 맡은 임금 자리']],next:'c5'}},
+c3:{sit:'성',who:'작은 사내',text:`아침까지 이 짚을 금실로 못 만들면 쫓겨난다며? 내가 자아 주지. 값은 네가 다음에 얻는 첫 번째 것.`,
+ L:{label:`거래한다`,result:`물레가 윙윙. 아침에 금실을 본 임금이 외친다. “이런 재주꾼이! 임금 자리를 사흘 맡아라!”`,ot:1,set:['사내에게 진 빚','사흘 임금'],tags:[['아직 모르는 누군가','작은 사내에게 치를 값']],next:'c5'},
+ R:{label:`밤새 혼자 해 본다`,result:`금실은커녕 새끼줄만 꼬았다. 날이 밝자 성에서 쫓겨나 마을로 내려왔다.`,me:2,tr:1,tags:[[ME,'밤새 꼰 새끼줄']],next:'M3',via:SWALLOW}},
+c4:{sit:'성',who:'임금',text:`웬 아이가 “벌거벗었다!” 외쳐서 온 거리가 웃었다! 곱다고 한 건 너다. 누구 탓인지 이름을 써 붙여야겠다. 누구 탓이냐?`,
+ L:{label:`제 탓입니다`,result:`임금이 한숨 쉰다. “성에서 나가라.” 거리에서 그 아이가 너에게 손을 흔든다.`,me:2,tr:1,tags:[[ME,'임금이 당한 망신']],next:'M4',via:`성문을 나서 걷다 보니 연못가다.`},
+ R:{label:`외친 아이 탓입니다`,result:`아이네 대문에 이름이 붙었다. 임금은 너를 더 아낀다. “임금 자리를 사흘 맡아라.”`,ot:3,tr:-2,set:['아이 탓','사흘 임금'],tags:[['외친 아이','대문에 붙은 이름']],next:'c5'}},
+c5:{sit:'임금 자리',who:'놀부',text:`사흘 임금님! 곳간이 비었습니다. 흥부네가 요새 살림이 폈다니 반을 세금으로 걷으시지요. 제 곳간은 말고요.`,
+ L:{label:`흥부네서 걷는다`,result:`곳간이 찼다. 흥부네 아이들은 다시 죽을 먹는다.`,ot:2,set:['흥부 세금'],tags:[['흥부네','반이나 걷힌 세금']],next:'AFTER_C5'},
+ R:{label:`놀부 곳간을 연다`,result:`놀부가 펄펄 뛴다. “사흘 뒤에 두고 보자!”`,me:2,set:['놀부 원한'],tags:[[ME,'놀부의 원한']],next:'RETURN'}},
+
+/* 마을과 연못 */
+m1:{sit:'마을',who:'양치기 소년',text:`난 “늑대다!” 장난을 두 번 쳐서 아무도 안 믿어. 네 말은 믿을걸. 오늘 밤 양 좀 맡아 줘. 난 잔칫집 간다!`,
+ L:{label:`양을 맡는다`,result:`소년이 지팡이를 던져 주고 달려간다. 양 서른 마리가 너를 본다.`,me:1,tags:[[ME,'양 서른 마리']],next:'m2'},
+ R:{label:`같이 지키자 한다`,result:`소년이 투덜대며 옆에 앉는다. 둘이 지키니 밤이 조용하다. 아침에 풀숲에서 다리 다친 제비를 찾았다.`,me:1,tags:[[ME,'같이 새운 밤']],next:'M3'}},
+m2:{sit:'마을',who:'이야기꾼',text:`덤불이 부스럭댄다. 늑대일까, 바람일까. 마을은 깊이 잠들었다. 네 말이라면 다들 뛰어올 것이다.`,
+ L:{label:`늑대다! 외친다`,result:`온 마을이 몽둥이 들고 뛰어왔다. 덤불 속엔 바람뿐. 몇은 투덜대고 몇은 “그래도 잘 불렀다” 한다. 날이 밝자 소년이 양을 받아 간다.`,tr:-1,ot:1,set:['헛외침'],tags:[['온 마을','헛걸음한 밤']],next:'M4',via:`마을을 나서 걷다 보니 연못가다.`},
+ R:{label:`혼자 가 본다`,result:`다리가 후들거린다. 덤불 속엔 다리 다친 제비 한 마리. 날이 밝자 소년이 양을 받아 간다.`,me:1,tr:1,tags:[[ME,'혼자 간 어두운 덤불']],next:'M3'}},
+m3:{sit:'마을',who:'흥부',text:s=>s.flags['흥부 세금']?`세금 걷어 가신 사흘 임금님이시군요. …그래도 제비 다리가 부러졌으니, 맡길 데 없으면 두고 가세요.`:`저런, 제비 다리가 부러졌네. 우리 집은 애들이 많아 정신없지만… 맡길 데 없으면 두고 가.`,
+ L:{label:`내가 고쳐 준다`,result:`헝겊으로 다리를 묶었다. 제비가 네 보따리에 둥지를 튼다.`,me:2,set:['제비 돌봄'],tags:[[ME,'다리 다친 제비']],next:'M4',via:`제비를 품고 고개를 내려가니 연못이 나온다.`},
+ R:{label:`흥부에게 맡긴다`,result:`흥부네 막내가 제비를 받는다. 식구가 또 하나 늘었다.`,ot:1,set:['제비 흥부네'],tags:[['흥부네','하나 더 늘어난 식구']],next:'AFTER_M3'}},
+m4:{sit:'연못',who:'산신령',text:s=>`나무꾼이 연못에 도끼를 빠뜨렸다. ${s.flags['개구리 몸']?'거기 개구리, 네가 다 봤겠지. ':''}이 금도끼가 저 사람 것이냐? 본 대로 말해라. (나무꾼이 속삭인다. “금도끼라 해 줘. 엄마 약값이야.”)`,
+ L:{label:`쇠도끼였어요`,result:`산신령이 끄덕인다. 나무꾼은 쇠도끼만 받고 너를 한참 본다.`,tr:2,me:1,tags:[[ME,'나무꾼네 약값 걱정']],next:'AFTER_M4L'},
+ R:{label:`금도끼 맞아요`,result:`나무꾼이 금도끼를 안고 달아난다. 산신령이 네 눈을 오래 들여다본다.`,tr:-2,ot:2,set:['거짓 증언'],tags:[['산신령','속아서 내준 금도끼']],next:'AFTER_M4R'}},
+
+/* 돌아온 것: trig 표시가 서 있을 때만 나온다. 같은 카드라도 어떤 선택이 불렀느냐에 따라 사람·말·선택이 달라진다 */
+r1:{sit:'돌아옴',who:s=>jailed(s)?'꽃게':'자라',trig:['자라와 약속','자라 갇힘'],
+ text:s=>jailed(s)?`(똑똑) 용궁에서 온 꽃게요. 자라가 당신 말을 책임지겠다고 했다가 갇혔소. 같이 가서 당신 입으로 말해 주겠소?`:`(똑똑) 나야, 자라. 물가에서 여태 기다렸어. 용왕님이 간은 언제 오느냐고 날마다 물으셔. 같이 가서 네 입으로 말해 줄래?`,
+ L:{label:`같이 간다`,result:s=>jailed(s)?`용왕 앞에서 사실대로 말했다. 자라는 풀려났고, 너는 용궁 마당을 한 달 쓸게 됐다.`:`용왕 앞에서 사실대로 말했다. 간은 지켰지만 용궁 마당을 한 달 쓸게 됐다.`,me:1,tr:1,lift:['자라'],tags:[[ME,'용궁 마당 한 달 쓸기']],next:'RETURN'},
+ R:{label:`문을 안 연다`,result:s=>jailed(s)?`발소리가 멀어진다. 옆으로, 옆으로.`:`발소리가 멀어진다. 아주, 아주 느릿느릿.`,ot:1,tr:-1,tags:s=>[['자라',jailed(s)?'더 길어진 옥살이':'혼자 듣는 꾸중']],next:'RETURN'}},
+r2:{sit:'돌아옴',who:'호랑이',trig:['호랑이 길잡이','오누이 쫓김','호랑이 원한'],
+ text:s=>s.flags['호랑이 원한']?`어흥, 찾았다! 네 덕에 쫄쫄 굶었다. 떡 있는 집을 대든지, 아니면 너라도 먹어야겠다.`:`어흥, 또 만났네! 배고파 죽겠다. 이번엔 어느 집이냐? 안 알려 주면 너라도 먹어야겠다.`,
+ L:{label:`곶감이 온다!`,result:`“곶감? 그 무서운 놈!” 호랑이가 꽁지 빠지게 달아났다. 다음 고개에서 또 누굴 만나겠지.`,ot:1,tr:-1,tags:[['다음 고개의 누군가','달아난 호랑이']],next:'RETURN'},
+ R:{label:`떡을 빚어 준다`,result:`밤새 떡을 빚었다. 호랑이는 내일도 온단다. 떡집을 차려야 할 판이다.`,me:1,tags:[[ME,'날마다 빚을 떡']],next:'RETURN'}},
+r3:{sit:'돌아옴',who:s=>mine(s)?'제비':'놀부',trig:['제비 돌봄','제비 흥부네'],
+ text:s=>mine(s)?`지지배배! 다리 나은 값으로 박씨 물고 왔어. 그런데 놀부가 지붕에서 “내 거다!” 하고 기다려. 어디에 떨어뜨릴까?`:`네가 흥부네에 맡긴 제비가 박씨를 물어 왔다더라. 흥부네만 살림이 폈어! 네가 맡겼으니 네가 책임져. 내 몫도 받아 와!`,
+ L:{next:'RETURN',variants:[
+   {when:mine,label:`내 보따리에`,result:`박이 열리자 쌀이 쏟아진다. 소문이 나서 온 마을이 네 앞에 줄을 선다.`,me:1,tr:1,tags:[[ME,'쌀 나눠 줄 긴 줄']]},
+   {label:`흥부에게 받아 온다`,result:`흥부가 말없이 쌀 한 자루를 내준다. 아이들이 문틈으로 본다.`,ot:1,tags:[['흥부네','놀부 몫으로 내준 쌀']]}]},
+ R:{next:'RETURN',variants:[
+   {when:mine,label:`흥부네 지붕에`,result:`흥부네 박에서 쌀이 쏟아진다. 아이들이 지붕 위에서 손을 흔든다.`,tr:1},
+   {label:`내가 대신 달랜다`,result:`놀부의 넋두리를 해 질 때까지 들었다. 귀가 먹먹하다.`,me:1,tr:1,tags:[[ME,'놀부의 긴 넋두리']]}]}},
+r4:{sit:'돌아옴',who:'작은 사내',trig:['사내에게 진 빚'],text:`값 받으러 왔다! 네가 처음 얻은 건 임금 자리였지. 내놔. 싫으면 사흘 안에 내 이름을 맞혀 봐. 못 맞히면 백성들까지 내 거야.`,
+ L:{label:`임금 자리를 넘긴다`,result:`작은 사내가 임금이 되어 내린 첫 명령. “세금은 금실로!” 백성들이 물레 앞에 앉는다.`,ot:3,clear:['사흘 임금','사내에게 진 빚'],lift:['아직 모르는 누군가'],tags:[['백성들','금실로 낼 세금']],next:'RETURN'},
+ R:{label:`이름을 찾아 나선다`,result:`사흘 밤낮 숲을 뒤져 모닥불 노래를 엿들었다. “룸펠슈틸츠헨!” 작은 사내가 발을 구르며 사라진다.`,me:2,tr:1,clear:['사내에게 진 빚'],lift:['아직 모르는 누군가'],tags:[[ME,'사흘 밤낮 숲 뒤지기']],next:'RETURN'}},
+r5:{sit:'돌아옴',who:'인어',trig:['인어의 목소리'],text:`(물가에 선 인어가 모래에 쓴다.) 땅은 걸을 때마다 발이 아파. 길을 물을 수도 없어. 성까지 데려다줄래?`,
+ L:{label:`길동무가 된다`,result:`둘이서 느릿느릿 걷는다. 네가 대신 묻고 대신 대답한다.`,me:1,tr:1,lift:['인어'],tags:[[ME,'대신 묻고 대답하기']],next:'RETURN'},
+ R:{label:`길만 알려 준다`,result:`인어는 혼자 걸어간다. 모래 위 글씨는 파도가 지웠다.`,ot:1,tags:[['인어','말없이 걷는 길']],next:'RETURN'}},
+r6:{sit:'돌아옴',who:'까치',trig:['콩나무 벰','날개옷','까치 둥지'],text:s=>`하늘에서 소식이야! ${sky(s)[2]}. 올라와서 손 좀 보태. 밧줄은 내가 물고 왔어.`,
+ L:{label:`올라가 돕는다`,result:s=>sky(s)[3],me:1,tr:1,lift:s=>[sky(s)[1]],tags:s=>[[ME,sky(s)[4]]],next:'RETURN'},
+ R:{label:`여기 일이 바쁘다`,result:`까치가 밧줄을 물고 돌아간다. 하늘이 조금 더 멀어 보인다.`,ot:1,tr:-1,tags:s=>[[sky(s)[1],sky(s)[5]]],next:'RETURN'}},
+r7:{sit:'돌아옴',who:'이야기꾼',trig:['헛외침','오누이 속임','거짓 증언','깨진 약속','아이 탓','가짜 나리'],
+ text:s=>s.flags['큰 목소리 없음']?`밤길에 늑대 눈이 번쩍인다. 너는 마을로 달려갔지만 속삭임만 샌다. 문을 두드려도 창문들은 조용하다. 누가 중얼댄다. “쟤 말을 어떻게 믿어.”`
+   :s.flags['헛외침']?`이번엔 진짜다. 밤길에 늑대 눈이 번쩍인다. 너는 외쳤다. “늑대다!” 창문들은 조용하다. 누가 중얼댄다. “또 쟤야.”`
+   :`밤길에 늑대 눈이 번쩍인다. 너는 마을로 달려가 외쳤다. “늑대다!” 창문들은 조용하다. 누가 중얼댄다. “쟤 말을 어떻게 믿어.”`,
+ L:{label:`한 번 더 외친다`,lock:SHOUT,next:'RETURN',variants:[
+   {when:s=>s.tr>=5,result:`창문이 하나둘 열린다. 사람들이 투덜대며 몽둥이를 든다.`,ot:1,tags:[['마을 사람들','함께 든 몽둥이']]},
+   {result:`아무도 안 나온다. 늑대가 마을 닭장을 털어 갔다.`,ot:2,tr:-1,tags:[['마을','털린 닭장']]}]},
+ R:{label:`혼자 막아선다`,result:`막대기 하나 들고 밤새 마을 어귀를 지켰다. 아침에 본 사람들이 말이 없다.`,me:2,tr:2,tags:[[ME,'밤새 지킨 마을 어귀']],next:'RETURN'}},
+r8:{sit:'돌아옴',who:'뱃사공',trig:['맷돌'],text:`네 맷돌 좀 빌렸다! “소금 나와라” 했더니 안 멈춰! 배가 가라앉는다! 멈추는 말이 뭐야!`,
+ L:{label:`그만! 외친다`,lock:SHOUT,result:`맷돌이 뚝 멈췄다. 소금 한 배를 마을에 나눠 주느라 허리가 휜다.`,me:1,tr:1,tags:[[ME,'소금 한 배 나눠 주기']],next:'RETURN'},
+ R:{label:`맷돌을 바다에 민다`,result:`맷돌은 바다 밑에서 지금도 돈다. 그래서 바닷물이 짜다. 물고기들이 너를 흘겨본다.`,ot:3,clear:['맷돌'],tags:[['물고기들','짜진 바다']],next:'RETURN'}},
+r9:{sit:'돌아옴',who:'임금',trig:['사흘 임금'],
+ text:s=>s.flags['놀부 원한']?`사흘이 지났다. 놀부가 장부를 들고 따지러 와 있다. 네가 한 일이 다 적혀 있다. 잘한 일, 못한 일 다. 누구 이름으로 남길까?`:`사흘이 지났다. 네가 한 일을 장부에 다 적어 놨다. 잘한 일, 못한 일 다. 누구 이름으로 남길까?`,
+ L:{label:`내 이름으로 남긴다`,result:`장부 끝에 네 이름을 썼다. 따지러 올 사람도, 고맙다 할 사람도 이제 너를 찾는다.`,me:1,tr:1,tags:[[ME,'내 이름 적힌 장부']],next:'RETURN'},
+ R:{label:`임금 이름으로 덮는다`,result:`임금이 붓을 든다. 흥부도 놀부도 이제 임금에게 따지러 간다.`,ot:2,tags:[['임금','대신 듣는 원망']],next:'RETURN'}},
+
+/* 주막 */
+z1:{sit:'주막',who:'주모',text:s=>`${s.flags['개구리 몸']?'개구리 손님은 처음이오. 그 보따리는 어떻게 멨소?':'고개를 다 넘었구먼. 보따리가 왜 그 모양이오?'} 떠나기 전에, 남한테 지운 것 하나쯤은 도로 받아 갈 수 있소.`,
+ L:{label:`하나를 도로 진다`,lock:{noTags:true,text:'남에게 지운 것이 없다'},result:`가장 오래 남의 등에 있던 짐 하나가 네 보따리로 돌아온다.`,take:true,next:'END'},
+ R:{label:`이대로 떠난다`,result:`보따리 끈을 고쳐 맨다. 뒤에서 누가 네 이름을 부르는 것도 같다.`,next:'END'}}
+};
+const RLIST=['r1','r2','r3','r4','r5','r6','r7','r8','r9'],CASTLE=['c1','c2','c3','c4','c5'];
+const ENDINGS={
+ E1:{name:'주저앉은 짐꾼',text:`보따리가 고개보다 커졌다. 너는 길 한가운데 주저앉았다. 지나던 이들이 걸음을 멈추지만, 어느 끈부터 풀어야 할지 아무도 모른다.`},
+ E2:{name:'닫힌 문들',text:`가는 마을마다 문이 먼저 닫힌다. 문틈으로 등짐 진 얼굴들이 너를 본다. 네 보따리를 들어 주겠다는 손은 없다.`},
+ E3:{name:'또 쟤야',text:`너는 이번엔 정말 중요한 말을 했다. 아무도 고개를 돌리지 않았다. 늑대다 외치던 양치기 아이만 옆에 와 앉는다. “너도구나.”`},
+ E4:{name:'연못의 개구리',text:s=>s.flags['공주 친구']?`너는 개구리로 산다. 공주가 날마다 공을 들고 놀러 온다. 억지로 온 적은 한 번도 없다.`:`너는 개구리로 산다. 공주는 그날 일을 잊지 않았다. 가끔 연못가에 와서 황금 공을 일부러 떨어뜨린다.`},
+ E5:{name:'나흘째 임금',text:s=>`사흘이 지났는데 백성들이 성문 앞에 서 있다. “하루만 더 맡아 주시오.” 맡은 일은 더 늘어날 것이다.${s.flags['흥부 세금']?' 줄 끝에는 흥부네 아이들이 빈 그릇을 들고 서 있다.':''}`},
+ E6:{name:'빚쟁이들의 저녁상',text:`주막 저녁상에 손님이 자꾸 는다. 네 대신 짐을 진 얼굴들이다. 아무도 화내지 않는다. 다들 네가 무슨 말을 할지 기다린다.`},
+ E7:{name:'무거운 보따리',text:s=>s.tr>=5?`보따리가 무거워 걸음이 느리다. 대신 지나는 마을마다 누가 먼저 알아보고 물 한 바가지를 내민다. 다음 고개도 높다.`:`보따리가 무거워 걸음이 느리다. 알아보는 얼굴은 드물다. 그래도 안에 든 것은 전부 네가 고른 것이다. 다음 고개도 높다.`},
+ E8:{name:'길 위의 이야기꾼',text:`반은 네가 지고 반은 남이 졌다. 다음 고개에 선 아이에게 너는 이 이야기를 들려준다. 어느 대목을 빼고 말할지는 네가 안다.`}
+};
+
+const clamp=v=>Math.max(0,Math.min(CAP,v));
+const val=(x,s)=>typeof x==='function'?x(s):x;
+function newGame(){return{me:0,ot:0,tr:5,flags:{},tags:[],log:[],seen:{},step:0,cur:'s1',phase:'road',rBudget:0,rShown:0,end:null}}
+const clone=s=>JSON.parse(JSON.stringify(s));
+const owed=s=>s.tags.some(t=>t.to!==ME&&!t.lifted); // 남의 등에 그대로 있는 꼬리표가 있는가
+function locked(s,card,side){const k=card[side].lock;if(!k)return null;return(k.flag&&s.flags[k.flag])||(k.noTags&&!owed(s))?k.text:null}
+function eff(s,card,side){const c=card[side];return c.variants?Object.assign({},c,c.variants.find(v=>!v.when||v.when(s))):c}
+// 이 카드를 부른 표시 가운데 가장 먼저 선 것
+function cause(s,card){return(card.trig||[]).map(f=>s.flags[f]).filter(Boolean).sort((a,b)=>a.step-b.step)[0]||null}
+function view(s){const card=CARDS[s.cur],c=cause(s,card),who=val(card.who,s);let text=val(card.text,s);
+  if(s.flags['개구리 몸']&&card.sit==='돌아옴'&&who!=='이야기꾼')text='(개구리가 된 너를 용케 알아본다.) '+text;
+  return{id:s.cur,sit:card.sit,who,face:FACE[who]||'📖',text,L:eff(s,card,'L').label,R:eff(s,card,'R').label,lockL:locked(s,card,'L'),lockR:locked(s,card,'R'),
+    back:c?{ago:s.step+1-c.step,label:c.label}:null}}
+// 돌아온 것 단계: 한 판이 15장을 넘지 않게 최대 3장. 빚과 약속을 먼저 고르고(PRI), 나오는 순서는 오래된 것부터, 사흘 임금의 장부(r9)는 맨 뒤.
+// 고른 뒤 세 장째부터 돌아온다(화면의 'N장 전'과 같은 셈). 바로 이어져도 자연스러운 r9·r4만 두 장째부터.
+const PRI={r4:3,r1:2,r5:2,r9:2,r6:1,r3:1,r8:1,r2:1,r7:0},RMIN={r9:2,r4:2};
+function pickReturn(s){
+  if(s.phase!=='return'){s.phase='return';s.rBudget=Math.max(0,Math.min(3,14-s.step));s.rShown=0}
+  const left=s.rBudget-s.rShown;if(left<=0)return'z1';
+  const c=RLIST.filter(id=>!s.seen[id]).map(id=>({id,f:cause(s,CARDS[id])})).filter(x=>x.f&&s.step+1-x.f.step>=(RMIN[x.id]||3));
+  const top=c.sort((a,b)=>PRI[b.id]-PRI[a.id]||a.f.step-b.f.step).slice(0,left).sort((a,b)=>(a.id==='r9')-(b.id==='r9')||a.f.step-b.f.step);
+  if(!top.length)return'z1';
+  s.rShown++;return top[0].id;
+}
+// 길이 짧을 때만 다음 세계로 이어 준다(이음 문장은 결과 뒤에 붙는다). 개구리 몸으로는 성·우물에 가지 않고, 이미 지난 카드로는 돌아가지 않는다.
+const BRIDGE={c1:`그때 장화 신은 고양이가 소매를 끈다. “성으로 가자냥.”`,g1:`산신령이 지팡이를 쿵 찧자 발밑이 꺼진다. 풍덩! 깊은 우물이다.`,m3:`사흘 임금의 첫 나들이는 고개 아래 마을이다. ${SWALLOW}`};
+function route(s,c,e){
+  const early=s.step<=7&&!s.flags['개구리 몸'];let n=c.next,br=c.via||'';
+  if(n==='AFTER_M3'||n==='AFTER_M4L'){n=early&&!CASTLE.some(x=>s.seen[x])?'c1':'RETURN';br=BRIDGE.c1}
+  else if(n==='AFTER_M4R'){n=early?'g1':'RETURN';br=BRIDGE.g1}
+  else if(n==='AFTER_C5'){n=early?'m3':'RETURN';br=BRIDGE.m3}
+  else if(n==='M3')n='m3';else if(n==='M4')n='m4';
+  if(n!=='RETURN'&&s.seen[n])n='RETURN';
+  if(n==='RETURN')return pickReturn(s);
+  if(br)e.bridge=br;
+  return n;
+}
+function finalEnding(s){
+  if(s.flags['개구리 몸'])return'E4';
+  if(s.tr<=2)return'E3';
+  if(s.flags['사흘 임금']&&s.tr>=8)return'E5';
+  if(s.ot-s.me>=3)return'E6';
+  if(s.me-s.ot>=3)return'E7';
+  return'E8';
+}
+const share=(list,total)=>list.forEach((t,i)=>{const q=Math.floor(total/list.length);t.w=i?q:total-q*(list.length-1)});
+function choose(s,side){
+  const id=s.cur,card=CARDS[id];if(s.end||locked(s,card,side))return null;
+  const o=side==='L'?'R':'L',c=eff(s,card,side),oc=eff(s,card,o),altLock=locked(s,card,o);
+  const tg=x=>(val(x.tags,s)||[]).map(([to,what])=>({to,what}));
+  const chips=tg(c),alt=oc.take?[{to:ME,what:'남에게 지웠던 짐 하나'}]:tg(oc),result=val(c.result,s),lifts=val(c.lift,s)||[],who=val(card.who,s),lifted=[],b={me:s.me,ot:s.ot,tr:s.tr};
+  s.step++;s.seen[id]=1;
+  share(chips.filter(t=>t.to===ME),c.me||0);share(chips.filter(t=>t.to!==ME),c.ot||0);
+  s.me+=c.me||0;s.ot+=c.ot||0;s.tr=clamp(s.tr+(c.tr||0));
+  for(const f of c.clear||[])delete s.flags[f];
+  for(const f of c.set||[])if(!s.flags[f])s.flags[f]={step:s.step,label:c.label};
+  for(const name of lifts)for(const t of s.tags)if(t.to===name&&!t.lifted){t.lifted=true;s.ot-=t.w;lifted.push({to:t.to,what:t.what})}
+  if(c.take){const t=s.tags.find(t=>t.to!==ME&&!t.lifted);if(t){t.lifted=true;s.ot-=t.w;s.me+=t.w;lifted.push({to:t.to,what:t.what});chips.push({to:ME,what:`${t.to}에게 지웠던 ‘${t.what}’`,w:t.w})}}
+  s.me=clamp(s.me);s.ot=clamp(s.ot);
+  for(const t of chips)s.tags.push({to:t.to,what:t.what,w:t.w||0,step:s.step,lifted:false});
+  const e={id,side,sit:card.sit,who,label:c.label,result,chips,lifted,d:{me:s.me-b.me,ot:s.ot-b.ot,tr:s.tr-b.tr},altLabel:oc.label,alt,altLock};
+  s.log.push(e);
+  if(c.next==='END')s.end=finalEnding(s);
+  else if(s.me>=CAP)s.end='E1';else if(s.ot>=CAP)s.end='E2';else if(s.tr<=0)s.end='E3';
+  else s.cur=route(s,c,e);
+  return e;
+}
+/*END ENGINE*/
+
+/* 화면 */
+const $=id=>document.getElementById(id);
+const card=$('card'),bL=$('bL'),bR=$('bR');
+let S,mode,hold=0,drag=null;
+const busy=()=>performance.now()<hold,rest=()=>{hold=performance.now()+350}; // 연달아 누를 때 읽지 않은 카드가 넘어가지 않게 잠깐 쉰다
+for(const m of['mMe','mOt','mTr'])$(m).querySelector('.bar').innerHTML='<i></i>'.repeat(CAP);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+const chipText=(t,lifted)=>lifted?`${t.to}의 등 · ${t.what} 덜어 줌`:t.to===ME?`내 보따리 · ${t.what}`:`${t.to}의 등 · ${t.what}`;
+function chip(t,lifted){
+  if(lifted){const c=el('span','chip ot');c.append(el('s','',`${t.to}의 등 · ${t.what}`),' 덜어 줌');return c}
+  return el('span',t.to===ME?'chip me':'chip ot',chipText(t));
+}
+function meters(bump){
+  for(const[id,v,warn]of[['mMe',S.me,S.me>=9],['mOt',S.ot,S.ot>=9],['mTr',S.tr,S.tr<=2]]){
+    const m=$(id);[...m.querySelectorAll('i')].forEach((x,i)=>x.classList.toggle('on',i<v));
+    m.classList.toggle('warn',warn);m.setAttribute('aria-valuenow',v);m.classList.remove('bump');
+  }
+  if(bump){void card.offsetWidth;for(const[id,d]of[['mMe',bump.me],['mOt',bump.ot],['mTr',bump.tr]])if(d)$(id).classList.add('bump')}
+}
+function resetCard(){drag=null;card.classList.remove('snap','in');card.style.transform='';void card.offsetWidth;card.classList.add('in')}
+function ask(){
+  mode='ask';const v=view(S);
+  $('count').textContent=`${S.step+1}번째 장`;
+  const b=$('back');b.hidden=!v.back;if(v.back)b.textContent=`${v.back.ago}장 전에 고른 것 · ‘${v.back.label}’`;
+  card.classList.remove('result');$('face').hidden=false;$('face').textContent=v.face;$('who').textContent=v.who;$('text').textContent=v.text;$('chips').replaceChildren();$('warn').textContent='';
+  for(const[btn,label,lock,left]of[[bL,v.L,v.lockL,true],[bR,v.R,v.lockR,false]]){
+    btn.replaceChildren(left?'← '+label:label+' →');btn.disabled=!!lock;btn.classList.remove('lean');
+    if(lock)btn.append(el('small','',`(${lock})`));
+  }
+  $('choices').hidden=false;$('next').hidden=true;
+  $('hint').textContent=S.step===0?'카드를 옆으로 밀거나 아래 단추를 눌러 고르세요.':'';
+  $('live').textContent=`${v.back?b.textContent+'. ':''}${v.who}. ${v.text} 왼쪽, ${v.L}${v.lockL?' 고를 수 없음':''}. 오른쪽, ${v.R}${v.lockR?' 고를 수 없음':''}.`;
+  meters();resetCard();rest();
+  if(S.step)card.focus({preventScroll:true});
+}
+function pick(side){
+  if(mode!=='ask'||busy())return;
+  const e=choose(S,side);if(!e)return;
+  mode='result';
+  card.classList.add('result');$('face').hidden=true;$('who').textContent=`‘${e.label}’`;$('text').textContent=e.result+(e.bridge?' '+e.bridge:'');
+  const cs=$('chips');cs.replaceChildren(...e.chips.map(t=>chip(t)),...e.lifted.map(t=>chip(t,true)));
+  if(e.d.tr)cs.append(el('span','chip tr',e.d.tr>0?'믿음이 오른다':'믿음이 내린다'));
+  if(!cs.children.length)cs.append(el('span','chip none','아무도 메지 않았다'));
+  // 끝이 가까우면 이야기 속 말로 알린다
+  const warn=S.end?'':S.me>=9?'보따리 끈이 팽팽하다.':S.ot>=9?'등 뒤에서 수군대는 소리가 커진다.':S.tr<=2?'네 말에 고개를 돌리는 사람이 줄었다.':'';
+  $('warn').textContent=warn;
+  $('back').hidden=true;$('choices').hidden=true;$('next').hidden=false;$('hint').textContent='';
+  $('live').textContent=`${e.label}. ${$('text').textContent} ${[...cs.children].map(c=>c.textContent).join(', ')}. ${warn}`;
+  meters(e.d);resetCard();rest();$('next').focus({preventScroll:true});
+}
+function next(){if(mode!=='result'||busy())return;S.end?finish():ask()}
+function finish(){
+  mode='end';const E=ENDINGS[S.end];
+  $('play').hidden=true;$('end').hidden=false;$('count').textContent=`${S.step}장을 넘겼다`;
+  $('eName').textContent=E.name;$('eText').textContent=val(E.text,S);
+  const live=S.tags.filter(t=>!t.lifted);
+  $('tMe').textContent=live.filter(t=>t.to===ME).length+'가지';$('tOt').textContent=live.filter(t=>t.to!==ME).length+'가지';
+  $('ledger').replaceChildren(...S.log.map(e=>{
+    const li=el('li'),row=el('button','row'),q=el('span','q'),cs=el('div','chips'),alt=el('div','alt'),ac=el('div','chips');
+    row.type='button';row.setAttribute('aria-expanded','false');
+    q.append(el('span','',e.who+' · '),`‘${e.label}’`,el('span','more','다른 쪽 보기'));
+    cs.append(...e.chips.map(t=>chip(t)),...e.lifted.map(t=>chip(t,true)));if(!cs.children.length)cs.append(el('span','chip none','아무도 메지 않았다'));
+    row.append(q,cs);
+    alt.hidden=true;alt.append(`다른 쪽 · ‘${e.altLabel}’`);
+    if(e.altLock)ac.append(el('span','chip none',`고를 수 없었다 (${e.altLock})`));
+    else{ac.append(...e.alt.map(t=>chip(t)));if(!ac.children.length)ac.append(el('span','chip none','아무도 메지 않는다'))}
+    alt.append(ac);
+    row.onclick=()=>{alt.hidden=!alt.hidden;row.setAttribute('aria-expanded',String(!alt.hidden))};
+    li.append(row,alt);return li;
+  }));
+  $('live').textContent=`${E.name}. ${$('eText').textContent}`;
+  meters();scrollTo(0,0);$('eName').focus({preventScroll:true});
+}
+function start(){S=newGame();$('end').hidden=true;$('play').hidden=false;ask();scrollTo(0,0)}
+
+bL.onclick=()=>pick('L');bR.onclick=()=>pick('R');$('next').onclick=next;$('again').onclick=()=>{start();card.focus({preventScroll:true})};
+addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||drag||mode!=='ask')return;
+  if(e.key==='ArrowLeft'){e.preventDefault();pick('L')}
+  if(e.key==='ArrowRight'){e.preventDefault();pick('R')}
+});
+/* 카드 밀기 */
+card.addEventListener('pointerdown',e=>{if(mode==='end'||(e.pointerType==='mouse'&&e.button))return;drag={x:e.clientX,dx:0,id:e.pointerId,mode};card.classList.remove('snap','in');try{card.setPointerCapture(e.pointerId)}catch(_){}});
+card.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;drag.dx=e.clientX-drag.x;
+  card.style.transform=`translateX(${drag.dx}px) rotate(${drag.dx/22}deg)`;
+  if(mode==='ask'){bL.classList.toggle('lean',drag.dx<-40&&!bL.disabled);bR.classList.toggle('lean',drag.dx>40&&!bR.disabled)}
+});
+function drop(e){
+  if(!drag||e.pointerId!==drag.id)return;const dx=drag.dx,same=drag.mode===mode;drag=null;
+  bL.classList.remove('lean');bR.classList.remove('lean');
+  if(e.type==='pointerup'&&same&&Math.abs(dx)>70&&!busy()){
+    if(mode==='result'){next();return}
+    const side=dx<0?'L':'R';if(!(side==='L'?bL:bR).disabled){pick(side);return}
+  }
+  card.classList.add('snap');card.style.transform='';
+}
+card.addEventListener('pointerup',drop);card.addEventListener('pointercancel',drop);
+start();
+</script>
+</body>
+</html>
