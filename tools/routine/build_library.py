@@ -151,7 +151,7 @@ def bib_key(it, used):
     n = 0
     while key in used:
         n += 1
-        key = base + "abcdefghij"[n]
+        key = base + ("abcdefghij"[n] if n < 10 else f"x{n}")  # 2026-12-01: 같은 키 10개 초과 시 IndexError 방지(기존 키 불변)
     used.add(key)
     return key
 
