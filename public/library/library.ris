@@ -2545,3 +2545,89 @@ KW  - 협력적 문제해결력
 KW  - 이미지 인식
 N1  - 연구 서고 E-11 · 동료심사 저널 · 교육용 로봇·피지컬 컴퓨팅
 ER  - 
+
+TY  - UNPB
+AU  - Asher, Michael W.
+AU  - Cao, Meng
+AU  - Carvalho, Paulo F.
+TI  - Turning Errors into Successes: Designing LLM Tutoring Around Scaffolded Error Correction
+PY  - 2026
+DA  - 2026/11/15
+PB  - arXiv
+M3  - arXiv:2611.20061
+DO  - 10.48550/arXiv.2611.20061
+UR  - https://arxiv.org/abs/2611.20061
+KW  - LLM 튜터
+KW  - 오류 교정
+KW  - 소크라테스식 대화
+KW  - 맞춤 설명
+KW  - 숙달 경험
+N1  - 연구 서고 C-18 · 프리프린트(심사 전) · AI 튜터링·학습 지원
+ER  - 
+
+TY  - UNPB
+AU  - Hou, Yunfei
+AU  - Li, Xiangyu
+AU  - Dong, Yue
+AU  - Chen, Jia
+AU  - Papalexakis, Evangelos
+TI  - Clearing the Fog of War: Lessons from Vibe Coding a Red Alert Map Hacker
+PY  - 2026
+DA  - 2026/11/26
+PB  - arXiv
+M3  - arXiv:2611.35774
+DO  - 10.48550/arXiv.2611.35774
+UR  - https://arxiv.org/abs/2611.35774
+KW  - 바이브코딩
+KW  - AI 코딩 에이전트
+KW  - 문제 분해
+KW  - 형평성
+KW  - 책임 있는 AI 사용
+N1  - 연구 서고 D-17 · 프리프린트(심사 전) · 바이브코딩·AI 협업 코딩
+ER  - 
+
+TY  - UNPB
+AU  - Tseng, Tiffany
+AU  - Seoror, Liliana Hanem
+AU  - Adda, Jeevika
+AU  - Factor, Meitalia
+AU  - Darabi, Rona
+AU  - Matschke, Kiley R
+AU  - Fu, Tiffany
+AU  - Lin, Annie
+AU  - Maram, Alekhya
+AU  - Sinha, Arya
+TI  - Flowcode: An AI-Powered Programming Environment for Scaffolding Iteration in Creative Computing Education
+PY  - 2026
+DA  - 2026/07/07
+PB  - arXiv
+M3  - arXiv:2607.06721
+DO  - 10.48550/arXiv.2607.06721
+UR  - https://arxiv.org/abs/2607.06721
+KW  - 창의 코딩
+KW  - 순서도 시각화
+KW  - 리믹스
+KW  - 학습 지향 AI 채팅
+KW  - 마찰 설계
+N1  - 연구 서고 D-18 · 프리프린트(심사 전) · 바이브코딩·AI 협업 코딩
+ER  - 
+
+TY  - JOUR
+AU  - Hughes, Amy
+AU  - Gerson, Sarah A.
+AU  - van Schaik, Johanna E.
+TI  - Teacher-led robot intervention in early primary school classrooms improves pupil and teacher outcomes
+T2  - Computers & Education
+PY  - 2026
+DA  - 2026
+PB  - Elsevier
+SP  - 105510
+DO  - 10.1016/j.compedu.2025.105510
+UR  - https://doi.org/10.1016/j.compedu.2025.105510
+KW  - 교육용 로봇
+KW  - 컴퓨팅 사고
+KW  - 예측·디버깅
+KW  - 교사 교육
+KW  - 교사 자기효능감
+N1  - 연구 서고 E-12 · 동료심사 저널 · 교육용 로봇·피지컬 컴퓨팅
+ER  - 

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "total": 123,
-  "reviewed": 60,
+  "total": 127,
+  "reviewed": 61,
   "special": 35,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "shelves": [
     {
       "id": "A",
@@ -18,17 +18,17 @@
     {
       "id": "C",
       "label": "AI 튜터링·학습 지원",
-      "count": 17
+      "count": 18
     },
     {
       "id": "D",
       "label": "바이브코딩·AI 협업 코딩",
-      "count": 16
+      "count": 18
     },
     {
       "id": "E",
       "label": "교육용 로봇·피지컬 컴퓨팅",
-      "count": 11
+      "count": 12
     },
     {
       "id": "F",
@@ -58,6 +58,93 @@
   ],
   "recent": [
     {
+      "id": "127",
+      "code": "E-12",
+      "call": "E-12",
+      "title": "Teacher-led robot intervention in early primary school classrooms improves pupil and teacher outcomes",
+      "titleKo": "초등 저학년 교실의 교사 주도 로봇 수업은 학생과 교사 성과를 높인다",
+      "authors": "Amy Hughes; Sarah A. Gerson; Johanna E. van Schaik",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-127",
+      "keywords": [
+        "교육용 로봇",
+        "컴퓨팅 사고",
+        "예측·디버깅",
+        "교사 교육",
+        "교사 자기효능감"
+      ],
+      "shelves": [
+        "E",
+        "B"
+      ]
+    },
+    {
+      "id": "126",
+      "code": "D-18",
+      "call": "D-18",
+      "title": "Flowcode: An AI-Powered Programming Environment for Scaffolding Iteration in Creative Computing Education",
+      "titleKo": "Flowcode: 창의 컴퓨팅 교육에서 반복 개선을 돕는 AI 프로그래밍 환경",
+      "authors": "Tiffany Tseng; Liliana Hanem Seoror; Jeevika Adda; Meitalia Factor; Rona Darabi; Kiley R Matschke; Tiffany Fu; Annie Lin; Alekhya Maram; Arya Sinha",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-126",
+      "keywords": [
+        "창의 코딩",
+        "순서도 시각화",
+        "리믹스",
+        "학습 지향 AI 채팅",
+        "마찰 설계"
+      ],
+      "shelves": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "125",
+      "code": "D-17",
+      "call": "D-17",
+      "title": "Clearing the Fog of War: Lessons from Vibe Coding a Red Alert Map Hacker",
+      "titleKo": "전장의 안개 걷기: 레드얼럿 맵 핵을 바이브코딩하며 얻은 교훈",
+      "authors": "Yunfei Hou; Xiangyu Li; Yue Dong; Jia Chen; Evangelos Papalexakis",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-125",
+      "keywords": [
+        "바이브코딩",
+        "AI 코딩 에이전트",
+        "문제 분해",
+        "형평성",
+        "책임 있는 AI 사용"
+      ],
+      "shelves": [
+        "D"
+      ]
+    },
+    {
+      "id": "124",
+      "code": "C-18",
+      "call": "C-18",
+      "title": "Turning Errors into Successes: Designing LLM Tutoring Around Scaffolded Error Correction",
+      "titleKo": "오류를 성공으로: 비계가 있는 오류 교정 중심의 LLM 튜터링 설계",
+      "authors": "Michael W. Asher; Meng Cao; Paulo F. Carvalho",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-124",
+      "keywords": [
+        "LLM 튜터",
+        "오류 교정",
+        "소크라테스식 대화",
+        "맞춤 설명",
+        "숙달 경험"
+      ],
+      "shelves": [
+        "C",
+        "G"
+      ]
+    },
+    {
       "id": "123",
       "code": "E-11",
       "call": "E-11",
@@ -77,93 +164,6 @@
       "shelves": [
         "E",
         "A"
-      ]
-    },
-    {
-      "id": "122",
-      "code": "E-10",
-      "call": "E-10",
-      "title": "AI 융합 피지컬 컴퓨팅 기반 로컬 ESG 해커톤에서 나타난 초등학생의 AI 역량 발현 양상: 탐색적 혼합연구",
-      "titleKo": "AI 융합 피지컬 컴퓨팅 기반 로컬 ESG 해커톤에서 나타난 초등학생의 AI 역량 발현 양상: 탐색적 혼합연구",
-      "authors": "순기 강; 귀훈 김",
-      "year": 2026,
-      "kind": "journal",
-      "href": "./library/index.html#no-122",
-      "keywords": [
-        "해커톤",
-        "피지컬 컴퓨팅",
-        "AI 리터러시",
-        "협력적 컴퓨팅 사고력",
-        "지역사회 문제해결"
-      ],
-      "shelves": [
-        "E",
-        "A"
-      ]
-    },
-    {
-      "id": "121",
-      "code": "C-17",
-      "call": "C-17",
-      "title": "질문 연속체 기반 생성형 AI 챗봇의 설계·적용과 초등학생의 질문 생성 전략 내면화 양상",
-      "titleKo": "질문 연속체 기반 생성형 AI 챗봇의 설계·적용과 초등학생의 질문 생성 전략 내면화 양상",
-      "authors": "지선 황; 소정 최; 귀훈 김",
-      "year": 2026,
-      "kind": "journal",
-      "href": "./library/index.html#no-121",
-      "keywords": [
-        "질문 연속체",
-        "생성형 AI 챗봇",
-        "대화적 비계",
-        "비계 제거",
-        "내면화"
-      ],
-      "shelves": [
-        "C",
-        "A"
-      ]
-    },
-    {
-      "id": "120",
-      "code": "E-09",
-      "call": "E-09",
-      "title": "Leveraging Cost-effective Robotics for K-12 STEM Education through Water Quality Monitoring Tasks",
-      "titleKo": "수질 측정 과제로 K-12 STEM 교육에 저비용 로봇 활용하기",
-      "authors": "Rishi Mukherjee; Andrew Ruiz; Travis Henderson; Resha Tejpaul; Kris Simonson; David Mulla; Brian McNeil; Nikolaos Papanikolopoulos; Junaed Sattar",
-      "year": 2026,
-      "kind": "conference",
-      "href": "./library/index.html#no-120",
-      "keywords": [
-        "교육용 로봇",
-        "수중 로봇",
-        "시민 과학",
-        "STEM",
-        "참여 격차"
-      ],
-      "shelves": [
-        "E"
-      ]
-    },
-    {
-      "id": "119",
-      "code": "C-16",
-      "call": "C-16",
-      "title": "When AI Tutors Speak: Evidence from a Randomized Field Experiment",
-      "titleKo": "AI 튜터가 말할 때: 무작위 현장 실험의 근거",
-      "authors": "Shihao Yang; Marshall Van Alstyne; Chrysanthos Dellarocas",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-119",
-      "keywords": [
-        "AI 튜터",
-        "음성 인터페이스",
-        "교수 구조",
-        "무작위 실험",
-        "인지적 떠넘기기"
-      ],
-      "shelves": [
-        "C",
-        "G"
       ]
     }
   ],
@@ -2819,6 +2819,93 @@
       "shelves": [
         "E",
         "A"
+      ]
+    },
+    {
+      "id": "124",
+      "code": "C-18",
+      "call": "C-18",
+      "title": "Turning Errors into Successes: Designing LLM Tutoring Around Scaffolded Error Correction",
+      "titleKo": "오류를 성공으로: 비계가 있는 오류 교정 중심의 LLM 튜터링 설계",
+      "authors": "Michael W. Asher; Meng Cao; Paulo F. Carvalho",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-124",
+      "keywords": [
+        "LLM 튜터",
+        "오류 교정",
+        "소크라테스식 대화",
+        "맞춤 설명",
+        "숙달 경험"
+      ],
+      "shelves": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "125",
+      "code": "D-17",
+      "call": "D-17",
+      "title": "Clearing the Fog of War: Lessons from Vibe Coding a Red Alert Map Hacker",
+      "titleKo": "전장의 안개 걷기: 레드얼럿 맵 핵을 바이브코딩하며 얻은 교훈",
+      "authors": "Yunfei Hou; Xiangyu Li; Yue Dong; Jia Chen; Evangelos Papalexakis",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-125",
+      "keywords": [
+        "바이브코딩",
+        "AI 코딩 에이전트",
+        "문제 분해",
+        "형평성",
+        "책임 있는 AI 사용"
+      ],
+      "shelves": [
+        "D"
+      ]
+    },
+    {
+      "id": "126",
+      "code": "D-18",
+      "call": "D-18",
+      "title": "Flowcode: An AI-Powered Programming Environment for Scaffolding Iteration in Creative Computing Education",
+      "titleKo": "Flowcode: 창의 컴퓨팅 교육에서 반복 개선을 돕는 AI 프로그래밍 환경",
+      "authors": "Tiffany Tseng; Liliana Hanem Seoror; Jeevika Adda; Meitalia Factor; Rona Darabi; Kiley R Matschke; Tiffany Fu; Annie Lin; Alekhya Maram; Arya Sinha",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-126",
+      "keywords": [
+        "창의 코딩",
+        "순서도 시각화",
+        "리믹스",
+        "학습 지향 AI 채팅",
+        "마찰 설계"
+      ],
+      "shelves": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "127",
+      "code": "E-12",
+      "call": "E-12",
+      "title": "Teacher-led robot intervention in early primary school classrooms improves pupil and teacher outcomes",
+      "titleKo": "초등 저학년 교실의 교사 주도 로봇 수업은 학생과 교사 성과를 높인다",
+      "authors": "Amy Hughes; Sarah A. Gerson; Johanna E. van Schaik",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-127",
+      "keywords": [
+        "교육용 로봇",
+        "컴퓨팅 사고",
+        "예측·디버깅",
+        "교사 교육",
+        "교사 자기효능감"
+      ],
+      "shelves": [
+        "E",
+        "B"
       ]
     }
   ]
