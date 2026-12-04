@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "total": 127,
-  "reviewed": 61,
+  "total": 131,
+  "reviewed": 64,
   "special": 35,
   "updated": "2026-12-02",
   "shelves": [
@@ -13,7 +13,7 @@
     {
       "id": "B",
       "label": "교사 AI 역량·연수",
-      "count": 14
+      "count": 16
     },
     {
       "id": "C",
@@ -23,7 +23,7 @@
     {
       "id": "D",
       "label": "바이브코딩·AI 협업 코딩",
-      "count": 18
+      "count": 19
     },
     {
       "id": "E",
@@ -38,7 +38,7 @@
     {
       "id": "G",
       "label": "AI의 학습 영향",
-      "count": 12
+      "count": 13
     },
     {
       "id": "H",
@@ -57,6 +57,94 @@
     }
   ],
   "recent": [
+    {
+      "id": "131",
+      "code": "B-16",
+      "call": "B-16",
+      "title": "초등교사의 테크노스트레스 실태조사",
+      "titleKo": "초등교사의 테크노스트레스 실태조사",
+      "authors": "이서로 박; 현종 최",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-131",
+      "keywords": [
+        "테크노스트레스",
+        "JD-R 모형",
+        "직무요구",
+        "직무자원",
+        "초등교사"
+      ],
+      "shelves": [
+        "B",
+        "J"
+      ]
+    },
+    {
+      "id": "130",
+      "code": "B-15",
+      "call": "B-15",
+      "title": "교육대학교 AI 교육과정 설계를 위한 AI 교육 역량 프레임워크 개발",
+      "titleKo": "교육대학교 AI 교육과정 설계를 위한 AI 교육 역량 프레임워크 개발",
+      "authors": "영호 이; 영권 배; 우열 김; 재권 심; 승현 이; 인환 유",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-130",
+      "keywords": [
+        "예비교사",
+        "AI 교육 역량",
+        "역량 프레임워크",
+        "교육대학교 교육과정",
+        "인간중심 AI"
+      ],
+      "shelves": [
+        "B"
+      ]
+    },
+    {
+      "id": "129",
+      "code": "D-19",
+      "call": "D-19",
+      "title": "생성형 AI 기반 바이브 코딩 활용 AI 융합 교육 방안 탐색: 프로젝트 기반 학습을 적용하여",
+      "titleKo": "생성형 AI 기반 바이브 코딩 활용 AI 융합 교육 방안 탐색: 프로젝트 기반 학습을 적용하여",
+      "authors": "여진 고; 민지 김",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-129",
+      "keywords": [
+        "바이브 코딩",
+        "프로젝트 기반 학습",
+        "AI 융합 교육",
+        "AI 리터러시",
+        "생성형 AI"
+      ],
+      "shelves": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "128",
+      "code": "G-13",
+      "call": "G-13",
+      "title": "PISA 2025 Results (Volume I): Future-Ready Students",
+      "titleKo": "PISA 2025 결과 1권: 미래를 준비하는 학생",
+      "authors": "OECD",
+      "year": 2026,
+      "kind": "report",
+      "href": "./library/index.html#no-128",
+      "keywords": [
+        "PISA 2025",
+        "AI 챗봇",
+        "학교 공부 AI 활용",
+        "AI 리터러시",
+        "교육 격차"
+      ],
+      "shelves": [
+        "G",
+        "A",
+        "F"
+      ]
+    },
     {
       "id": "127",
       "code": "E-12",
@@ -77,93 +165,6 @@
       "shelves": [
         "E",
         "B"
-      ]
-    },
-    {
-      "id": "126",
-      "code": "D-18",
-      "call": "D-18",
-      "title": "Flowcode: An AI-Powered Programming Environment for Scaffolding Iteration in Creative Computing Education",
-      "titleKo": "Flowcode: 창의 컴퓨팅 교육에서 반복 개선을 돕는 AI 프로그래밍 환경",
-      "authors": "Tiffany Tseng; Liliana Hanem Seoror; Jeevika Adda; Meitalia Factor; Rona Darabi; Kiley R Matschke; Tiffany Fu; Annie Lin; Alekhya Maram; Arya Sinha",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-126",
-      "keywords": [
-        "창의 코딩",
-        "순서도 시각화",
-        "리믹스",
-        "학습 지향 AI 채팅",
-        "마찰 설계"
-      ],
-      "shelves": [
-        "D",
-        "C"
-      ]
-    },
-    {
-      "id": "125",
-      "code": "D-17",
-      "call": "D-17",
-      "title": "Clearing the Fog of War: Lessons from Vibe Coding a Red Alert Map Hacker",
-      "titleKo": "전장의 안개 걷기: 레드얼럿 맵 핵을 바이브코딩하며 얻은 교훈",
-      "authors": "Yunfei Hou; Xiangyu Li; Yue Dong; Jia Chen; Evangelos Papalexakis",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-125",
-      "keywords": [
-        "바이브코딩",
-        "AI 코딩 에이전트",
-        "문제 분해",
-        "형평성",
-        "책임 있는 AI 사용"
-      ],
-      "shelves": [
-        "D"
-      ]
-    },
-    {
-      "id": "124",
-      "code": "C-18",
-      "call": "C-18",
-      "title": "Turning Errors into Successes: Designing LLM Tutoring Around Scaffolded Error Correction",
-      "titleKo": "오류를 성공으로: 비계가 있는 오류 교정 중심의 LLM 튜터링 설계",
-      "authors": "Michael W. Asher; Meng Cao; Paulo F. Carvalho",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-124",
-      "keywords": [
-        "LLM 튜터",
-        "오류 교정",
-        "소크라테스식 대화",
-        "맞춤 설명",
-        "숙달 경험"
-      ],
-      "shelves": [
-        "C",
-        "G"
-      ]
-    },
-    {
-      "id": "123",
-      "code": "E-11",
-      "call": "E-11",
-      "title": "로봇 프로젝트 기반 AI 융합 교육이 초등학생의 디지털 역량 및 협력적 문제해결력에 미치는 효과 탐색",
-      "titleKo": "로봇 프로젝트 기반 AI 융합 교육이 초등학생의 디지털 역량 및 협력적 문제해결력에 미치는 효과 탐색",
-      "authors": "다겸 이; 수진 전; 소율 이",
-      "year": 2026,
-      "kind": "journal",
-      "href": "./library/index.html#no-123",
-      "keywords": [
-        "로봇 프로젝트 기반 학습",
-        "AI 융합 교육",
-        "디지털 역량",
-        "협력적 문제해결력",
-        "이미지 인식"
-      ],
-      "shelves": [
-        "E",
-        "A"
       ]
     }
   ],
@@ -2906,6 +2907,94 @@
       "shelves": [
         "E",
         "B"
+      ]
+    },
+    {
+      "id": "128",
+      "code": "G-13",
+      "call": "G-13",
+      "title": "PISA 2025 Results (Volume I): Future-Ready Students",
+      "titleKo": "PISA 2025 결과 1권: 미래를 준비하는 학생",
+      "authors": "OECD",
+      "year": 2026,
+      "kind": "report",
+      "href": "./library/index.html#no-128",
+      "keywords": [
+        "PISA 2025",
+        "AI 챗봇",
+        "학교 공부 AI 활용",
+        "AI 리터러시",
+        "교육 격차"
+      ],
+      "shelves": [
+        "G",
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "129",
+      "code": "D-19",
+      "call": "D-19",
+      "title": "생성형 AI 기반 바이브 코딩 활용 AI 융합 교육 방안 탐색: 프로젝트 기반 학습을 적용하여",
+      "titleKo": "생성형 AI 기반 바이브 코딩 활용 AI 융합 교육 방안 탐색: 프로젝트 기반 학습을 적용하여",
+      "authors": "여진 고; 민지 김",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-129",
+      "keywords": [
+        "바이브 코딩",
+        "프로젝트 기반 학습",
+        "AI 융합 교육",
+        "AI 리터러시",
+        "생성형 AI"
+      ],
+      "shelves": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "130",
+      "code": "B-15",
+      "call": "B-15",
+      "title": "교육대학교 AI 교육과정 설계를 위한 AI 교육 역량 프레임워크 개발",
+      "titleKo": "교육대학교 AI 교육과정 설계를 위한 AI 교육 역량 프레임워크 개발",
+      "authors": "영호 이; 영권 배; 우열 김; 재권 심; 승현 이; 인환 유",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-130",
+      "keywords": [
+        "예비교사",
+        "AI 교육 역량",
+        "역량 프레임워크",
+        "교육대학교 교육과정",
+        "인간중심 AI"
+      ],
+      "shelves": [
+        "B"
+      ]
+    },
+    {
+      "id": "131",
+      "code": "B-16",
+      "call": "B-16",
+      "title": "초등교사의 테크노스트레스 실태조사",
+      "titleKo": "초등교사의 테크노스트레스 실태조사",
+      "authors": "이서로 박; 현종 최",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-131",
+      "keywords": [
+        "테크노스트레스",
+        "JD-R 모형",
+        "직무요구",
+        "직무자원",
+        "초등교사"
+      ],
+      "shelves": [
+        "B",
+        "J"
       ]
     }
   ]
