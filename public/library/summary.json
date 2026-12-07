@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "total": 131,
-  "reviewed": 64,
+  "total": 135,
+  "reviewed": 65,
   "special": 35,
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "shelves": [
     {
       "id": "A",
       "label": "AI 리터러시·시민성",
-      "count": 18
+      "count": 19
     },
     {
       "id": "B",
       "label": "교사 AI 역량·연수",
-      "count": 16
+      "count": 19
     },
     {
       "id": "C",
@@ -58,6 +58,93 @@
   ],
   "recent": [
     {
+      "id": "135",
+      "code": "B-19",
+      "call": "B-19",
+      "title": "Developing pre-service teachers’ AI competence: a quasi-experimental study of a TICII-based methodical system",
+      "titleKo": "예비교원의 AI 역량 개발: TICII 기반 교수방법 체계의 준실험 연구",
+      "authors": "Umidjon Khayitov",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-135",
+      "keywords": [
+        "예비교원",
+        "AI 역량",
+        "TICII 모형",
+        "교사교육",
+        "준실험"
+      ],
+      "shelves": [
+        "B"
+      ]
+    },
+    {
+      "id": "134",
+      "code": "B-18",
+      "call": "B-18",
+      "title": "From Instructional Intent to Classroom-Ready Lessons: Investigating Teacher-AI Collaboration in Lesson Authoring for Secondary Computing Education",
+      "titleKo": "수업 의도에서 수업 가능한 자료로: 중등 컴퓨팅 교육의 수업자료 제작에서 교사-AI 협업 탐구",
+      "authors": "Tahreem Yasir; Wenbo Li; Deniz Ozturk; Yasitha Rajapaksha; Dmitri Droujkov; Xiaoyi Tian; Tiffany Barnes",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-134",
+      "keywords": [
+        "수업자료 제작",
+        "교사-AI 협업",
+        "컴퓨팅 교육",
+        "교사 통제권",
+        "수업 가능성 판단"
+      ],
+      "shelves": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "133",
+      "code": "A-19",
+      "call": "A-19",
+      "title": "Found in Translation: Five Entry Points to Translate AI Literacy Frameworks in the Design of Educational Materials",
+      "titleKo": "번역 속에서 찾기: AI 리터러시 프레임워크를 교육자료 설계로 옮기는 다섯 가지 진입점",
+      "authors": "Luis Morales-Navarro; Karl-Emil K. Bilstrup; Mille Skovhus Lunding; Luke Connelly; Ane V. Jensen; Maja Dybboe; Yasmin B. Kafai; Marianne Graves Petersen; Ole Sejer Iversen",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-133",
+      "keywords": [
+        "AI 리터러시 프레임워크",
+        "계산적 역량 강화",
+        "교육자료 설계",
+        "참여 설계",
+        "초등"
+      ],
+      "shelves": [
+        "A"
+      ]
+    },
+    {
+      "id": "132",
+      "code": "B-17",
+      "call": "B-17",
+      "title": "Misalignment Between Educators' Testing and End Users' Behavior: What 17,000+ Chatbot Messages Reveal About AI Literacy Training for Teachers",
+      "titleKo": "교육자의 테스트와 실제 사용자 행동의 어긋남: 챗봇 메시지 1만 7천여 건이 교원 AI 리터러시 연수에 대해 말해 주는 것",
+      "authors": "Ruiwei Xiao; Jiayi Wang; Miina Koyama; Yue Wang; Qing Xiao; Xinying Hou; Norman Bier; John Stamper",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-132",
+      "keywords": [
+        "교원 AI 리터러시 연수",
+        "교육용 챗봇",
+        "프롬프트 설계",
+        "레드팀 테스트",
+        "연수 효과"
+      ],
+      "shelves": [
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
       "id": "131",
       "code": "B-16",
       "call": "B-16",
@@ -77,94 +164,6 @@
       "shelves": [
         "B",
         "J"
-      ]
-    },
-    {
-      "id": "130",
-      "code": "B-15",
-      "call": "B-15",
-      "title": "교육대학교 AI 교육과정 설계를 위한 AI 교육 역량 프레임워크 개발",
-      "titleKo": "교육대학교 AI 교육과정 설계를 위한 AI 교육 역량 프레임워크 개발",
-      "authors": "영호 이; 영권 배; 우열 김; 재권 심; 승현 이; 인환 유",
-      "year": 2026,
-      "kind": "journal",
-      "href": "./library/index.html#no-130",
-      "keywords": [
-        "예비교사",
-        "AI 교육 역량",
-        "역량 프레임워크",
-        "교육대학교 교육과정",
-        "인간중심 AI"
-      ],
-      "shelves": [
-        "B"
-      ]
-    },
-    {
-      "id": "129",
-      "code": "D-19",
-      "call": "D-19",
-      "title": "생성형 AI 기반 바이브 코딩 활용 AI 융합 교육 방안 탐색: 프로젝트 기반 학습을 적용하여",
-      "titleKo": "생성형 AI 기반 바이브 코딩 활용 AI 융합 교육 방안 탐색: 프로젝트 기반 학습을 적용하여",
-      "authors": "여진 고; 민지 김",
-      "year": 2026,
-      "kind": "journal",
-      "href": "./library/index.html#no-129",
-      "keywords": [
-        "바이브 코딩",
-        "프로젝트 기반 학습",
-        "AI 융합 교육",
-        "AI 리터러시",
-        "생성형 AI"
-      ],
-      "shelves": [
-        "D",
-        "A"
-      ]
-    },
-    {
-      "id": "128",
-      "code": "G-13",
-      "call": "G-13",
-      "title": "PISA 2025 Results (Volume I): Future-Ready Students",
-      "titleKo": "PISA 2025 결과 1권: 미래를 준비하는 학생",
-      "authors": "OECD",
-      "year": 2026,
-      "kind": "report",
-      "href": "./library/index.html#no-128",
-      "keywords": [
-        "PISA 2025",
-        "AI 챗봇",
-        "학교 공부 AI 활용",
-        "AI 리터러시",
-        "교육 격차"
-      ],
-      "shelves": [
-        "G",
-        "A",
-        "F"
-      ]
-    },
-    {
-      "id": "127",
-      "code": "E-12",
-      "call": "E-12",
-      "title": "Teacher-led robot intervention in early primary school classrooms improves pupil and teacher outcomes",
-      "titleKo": "초등 저학년 교실의 교사 주도 로봇 수업은 학생과 교사 성과를 높인다",
-      "authors": "Amy Hughes; Sarah A. Gerson; Johanna E. van Schaik",
-      "year": 2026,
-      "kind": "journal",
-      "href": "./library/index.html#no-127",
-      "keywords": [
-        "교육용 로봇",
-        "컴퓨팅 사고",
-        "예측·디버깅",
-        "교사 교육",
-        "교사 자기효능감"
-      ],
-      "shelves": [
-        "E",
-        "B"
       ]
     }
   ],
@@ -2995,6 +2994,93 @@
       "shelves": [
         "B",
         "J"
+      ]
+    },
+    {
+      "id": "132",
+      "code": "B-17",
+      "call": "B-17",
+      "title": "Misalignment Between Educators' Testing and End Users' Behavior: What 17,000+ Chatbot Messages Reveal About AI Literacy Training for Teachers",
+      "titleKo": "교육자의 테스트와 실제 사용자 행동의 어긋남: 챗봇 메시지 1만 7천여 건이 교원 AI 리터러시 연수에 대해 말해 주는 것",
+      "authors": "Ruiwei Xiao; Jiayi Wang; Miina Koyama; Yue Wang; Qing Xiao; Xinying Hou; Norman Bier; John Stamper",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-132",
+      "keywords": [
+        "교원 AI 리터러시 연수",
+        "교육용 챗봇",
+        "프롬프트 설계",
+        "레드팀 테스트",
+        "연수 효과"
+      ],
+      "shelves": [
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "133",
+      "code": "A-19",
+      "call": "A-19",
+      "title": "Found in Translation: Five Entry Points to Translate AI Literacy Frameworks in the Design of Educational Materials",
+      "titleKo": "번역 속에서 찾기: AI 리터러시 프레임워크를 교육자료 설계로 옮기는 다섯 가지 진입점",
+      "authors": "Luis Morales-Navarro; Karl-Emil K. Bilstrup; Mille Skovhus Lunding; Luke Connelly; Ane V. Jensen; Maja Dybboe; Yasmin B. Kafai; Marianne Graves Petersen; Ole Sejer Iversen",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-133",
+      "keywords": [
+        "AI 리터러시 프레임워크",
+        "계산적 역량 강화",
+        "교육자료 설계",
+        "참여 설계",
+        "초등"
+      ],
+      "shelves": [
+        "A"
+      ]
+    },
+    {
+      "id": "134",
+      "code": "B-18",
+      "call": "B-18",
+      "title": "From Instructional Intent to Classroom-Ready Lessons: Investigating Teacher-AI Collaboration in Lesson Authoring for Secondary Computing Education",
+      "titleKo": "수업 의도에서 수업 가능한 자료로: 중등 컴퓨팅 교육의 수업자료 제작에서 교사-AI 협업 탐구",
+      "authors": "Tahreem Yasir; Wenbo Li; Deniz Ozturk; Yasitha Rajapaksha; Dmitri Droujkov; Xiaoyi Tian; Tiffany Barnes",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-134",
+      "keywords": [
+        "수업자료 제작",
+        "교사-AI 협업",
+        "컴퓨팅 교육",
+        "교사 통제권",
+        "수업 가능성 판단"
+      ],
+      "shelves": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "135",
+      "code": "B-19",
+      "call": "B-19",
+      "title": "Developing pre-service teachers’ AI competence: a quasi-experimental study of a TICII-based methodical system",
+      "titleKo": "예비교원의 AI 역량 개발: TICII 기반 교수방법 체계의 준실험 연구",
+      "authors": "Umidjon Khayitov",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-135",
+      "keywords": [
+        "예비교원",
+        "AI 역량",
+        "TICII 모형",
+        "교사교육",
+        "준실험"
+      ],
+      "shelves": [
+        "B"
       ]
     }
   ]
