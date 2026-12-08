@@ -151,13 +151,17 @@
     {
       "id": "deck",
       "kind": "link",
-      "title": "The Open Tabs",
-      "description": "열린 창이 늘수록, 주의는 얇아진다. 멀티태스킹의 비용, 에이전트를 지켜보는 일, 읽기의 자리",
-      "href": "./deck/vol04/index.html",
+      "title": "The Companion Line",
+      "description": "AI와의 관계는 어디까지? 컴패니언 챗봇과 아이들, 소송과 나라별 연령선, 경계를 가르치는 일",
+      "href": "./deck/vol05/index.html",
       "section": "showcase",
       "placement": "both",
       "status": "live",
       "children": [
+        {
+          "title": "Vol.04 · The Open Tabs",
+          "href": "./deck/vol04/index.html"
+        },
         {
           "title": "Vol.03 · The Easy Answer",
           "href": "./deck/vol03/index.html"
@@ -175,7 +179,7 @@
           "href": "./deck/index.html"
         }
       ],
-      "edition": "VOL.04"
+      "edition": "VOL.05"
     },
     {
       "id": "terrarium",
