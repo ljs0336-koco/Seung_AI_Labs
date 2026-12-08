@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 24,
+  "revision": 25,
   "publishedAt": null,
   "siteUrl": "https://ljs0336-koco.github.io/Seung_AI_Labs/",
   "items": [
@@ -220,8 +220,8 @@
     {
       "id": "kagoshima",
       "kind": "link",
-      "title": "가고시마 작은 여행책",
-      "description": "겨울 3박 4일 · 사쿠라지마·이부스키 모래찜질 · 맥주·캐릭터 굿즈와 날짜별 동선",
+      "title": "가고시마 여행",
+      "description": "겨울 3박 4일 · 사쿠라지마 섬 버스와 전망대 · 시로야마 온천 · 덴몬칸 저녁 메뉴와 날짜별 동선",
       "href": "./kagoshima-travel-guide/index.html",
       "section": "personal",
       "placement": "base",
