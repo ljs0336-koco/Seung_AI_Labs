@@ -450,6 +450,11 @@ def build(only_date=None):
     images = f"이미지 {sum(1 for h in heads if h.get('image'))}/{len(heads)}"
     # The edition belongs to the collected data, not to a machine timezone.
     edition = (news or biz or {}).get("date") or dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+    # 사업공고 루틴(09:10)은 테크 루틴(09:41)보다 먼저 돈다. 그 사이 빌드는 어제 뉴스 + 오늘 공고라서
+    # 오늘 날짜로 index만 갱신하고, 어제 지난 브리핑(archive)은 건드리지 않는다(2026-12-09 덮어쓰기 사례).
+    stale_news = False
+    if not only_date and news and biz and str(biz.get("date", "")) > str(news.get("date", "")):
+        edition, stale_news = biz["date"], True
     today = dt.date.fromisoformat(edition)
     biz_html, biz_note = render_biz(biz, today)
     lead, more, side, reader = render_news(news)
@@ -465,14 +470,15 @@ def build(only_date=None):
     (SITE / "archive").mkdir(parents=True, exist_ok=True)
     if not only_date:
         (SITE / "index.html").write_text(page(title, body, "assets/style.css", "archive/", reader, True), encoding="utf-8")
-    archive_body = body.replace('href="../share/news/', 'href="../../share/news/')
-    archive_reader = reader.replace('href="../share/news/', 'href="../../share/news/')
-    (SITE / "archive" / f"{edition}.html").write_text(page(title, archive_body, "../assets/style.css", "./", archive_reader, True), encoding="utf-8")
+    if not stale_news:
+        archive_body = body.replace('href="../share/news/', 'href="../../share/news/')
+        archive_reader = reader.replace('href="../share/news/', 'href="../../share/news/')
+        (SITE / "archive" / f"{edition}.html").write_text(page(title, archive_body, "../assets/style.css", "./", archive_reader, True), encoding="utf-8")
     dates = sorted((p.stem for p in (SITE / "archive").glob("????-??-??.html")), reverse=True)
     links = "".join(f'<li><a href="{d}.html">{md(d)} · {d}</a></li>' for d in dates)
     arch_body = f'<header class="masthead"><div><div class="kicker">AI 교육 업무 브리핑 · 아카이브</div><h1>지난 브리핑</h1></div><div class="updated"><a href="../">오늘 브리핑으로 →</a></div></header><ul class="archive-list">{links}</ul>'
     (SITE / "archive" / "index.html").write_text(page("지난 브리핑 · AI 교육 업무 브리핑", arch_body, "../assets/style.css", "./"), encoding="utf-8")
-    target = "지난 브리핑만" if only_date else "오늘·지난 브리핑"
+    target = "지난 브리핑만" if only_date else ("오늘 공고만(뉴스는 테크 루틴 뒤에 지난 브리핑으로 저장)" if stale_news else "오늘·지난 브리핑")
     print(f"브리핑 갱신: {edition} {target} (지난 브리핑 {len(dates)}개, {images})")
     if not only_date:
         for d in retry_recent_images(news_path):
