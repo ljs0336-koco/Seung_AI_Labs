@@ -2798,3 +2798,175 @@ KW  - 교사교육
 KW  - 준실험
 N1  - 연구 서고 B-19 · 동료심사 저널 · 교사 AI 역량·연수
 ER  - 
+
+TY  - UNPB
+AU  - Latif, Sabbir Bin Abdul
+AU  - Raihan, Md
+AU  - Ahsan, Md. Mahfuzul
+AU  - Gazzali, MD. Fakhruddin
+AU  - Noor, Jannatun
+TI  - Why Johnny Can't Vibe: The Competence Paradox of AI-Assisted Software Development
+PY  - 2026
+DA  - 2026/11/26
+PB  - arXiv
+M3  - arXiv:2611.36449
+DO  - 10.48550/arXiv.2611.36449
+UR  - https://arxiv.org/abs/2611.36449
+KW  - 바이브코딩
+KW  - AI 보조 개발
+KW  - 자동화 편향
+KW  - 검증
+KW  - 역량 역설
+N1  - 연구 서고 D-20 · 프리프린트(심사 전) · 바이브코딩·AI 협업 코딩
+ER  - 
+
+TY  - UNPB
+AU  - Jacobson, Maxwell J.
+AU  - Rodriguez-Rivera, Gustavo
+AU  - Drineas, Petros
+AU  - Xue, Yexiang
+TI  - Teaching AI, Robotics, & Community: A Hubs-Based K-12 Education Framework for Reaching Rural Schools
+PY  - 2026
+DA  - 2026/09/16
+PB  - arXiv
+M3  - arXiv:2609.18072
+DO  - 10.48550/arXiv.2609.18072
+UR  - https://arxiv.org/abs/2609.18072
+KW  - 교육용 로봇
+KW  - 농어촌 교육
+KW  - 멘토링
+KW  - 거점 모형
+KW  - 확산
+N1  - 연구 서고 E-13 · 프리프린트(심사 전) · 교육용 로봇·피지컬 컴퓨팅
+ER  - 
+
+TY  - UNPB
+AU  - Ahtisham, Bakhtawar
+AU  - Vanacore, Kirk
+AU  - Napoli, Alessandra
+AU  - Arens, Josh
+AU  - Ionova, Ksenia
+AU  - Cohn, Clayton
+AU  - Salehi, Shima
+AU  - Kizilcec, Rene
+TI  - Examining Variation in How Guided AI Tutors Resolve Student Impasses
+PY  - 2026
+DA  - 2026/09/29
+PB  - arXiv
+M3  - arXiv:2609.38346
+DO  - 10.48550/arXiv.2609.38346
+UR  - https://arxiv.org/abs/2609.38346
+KW  - AI 튜터
+KW  - 막힘
+KW  - 도움 딜레마
+KW  - 가드레일
+KW  - 학습분석
+N1  - 연구 서고 C-19 · 프리프린트(심사 전) · AI 튜터링·학습 지원
+ER  - 
+
+TY  - UNPB
+AU  - Fang, Zihan
+AU  - Asoulin-Handelman, Ron
+AU  - Wu, Helen
+AU  - Huang, Yu
+AU  - Bai, Gina R.
+TI  - Can AI Guide Testing Without Generating Tests? A Comparative Study of AI-Assisted Unit Testing
+PY  - 2026
+DA  - 2026/10/26
+PB  - arXiv
+M3  - arXiv:2610.36185
+DO  - 10.48550/arXiv.2610.36185
+UR  - https://arxiv.org/abs/2610.36185
+KW  - 단위 테스트
+KW  - 피드백형 AI
+KW  - 프로그래밍 교육
+KW  - 초보 프로그래머
+KW  - AI 튜터
+N1  - 연구 서고 D-21 · 프리프린트(심사 전) · 바이브코딩·AI 협업 코딩
+ER  - 
+
+TY  - UNPB
+AU  - Xin, Haiyang
+AU  - Niu, Qiannan
+AU  - Li, Shuang
+AU  - Sun, Yimeng
+AU  - Chai, Ching Sing
+AU  - Huang, Lingyun
+AU  - Chen, Gaowei
+TI  - An Activity-Theoretical Approach to Teacher Professional Development in Pedagogical AI Agent Design
+PY  - 2026
+DA  - 2026/05/13
+PB  - arXiv
+M3  - arXiv:2605.12934
+DO  - 10.48550/arXiv.2605.12934
+UR  - https://arxiv.org/abs/2605.12934
+KW  - 교사 연수
+KW  - AI 에이전트 설계
+KW  - 활동이론
+KW  - 자기결정성이론
+KW  - 연수 후 참여
+N1  - 연구 서고 B-20 · 프리프린트(심사 전) · 교사 AI 역량·연수
+ER  - 
+
+TY  - JOUR
+AU  - Kosmas, Panagiotis
+AU  - Agesilaou, Andria
+TI  - Exploring AI literacy in elementary classrooms: students’ perspectives on generative AI, fairness, and ethical use
+T2  - Educational Technology Research and Development
+PY  - 2026
+DA  - 2026/10/06
+PB  - Springer
+DO  - 10.1007/s11423-026-10739-3
+UR  - https://link.springer.com/article/10.1007/s11423-026-10739-3
+KW  - 초등 AI 리터러시
+KW  - 생성형 AI
+KW  - 편향
+KW  - 공정성
+KW  - AI 윤리
+N1  - 연구 서고 A-20 · 동료심사 저널 · AI 리터러시·시민성
+ER  - 
+
+TY  - UNPB
+AU  - Segarra, Maria-Teresa
+AU  - Smits, Grégory
+TI  - Detecting Student Misalignment through the Analysis of Interactions with an Educational Chatbot
+PY  - 2026
+DA  - 2026/12/03
+PB  - arXiv
+M3  - arXiv:2612.05532
+DO  - 10.48550/arXiv.2612.05532
+UR  - https://arxiv.org/abs/2612.05532
+KW  - 교육용 챗봇
+KW  - 지식 그래프
+KW  - 지식 요소
+KW  - 교사 개입
+KW  - 학습 분석
+N1  - 연구 서고 C-20 · 동료심사 학회 · AI 튜터링·학습 지원
+ER  - 
+
+TY  - UNPB
+AU  - Yan, Lixiang
+AU  - Guan, Xiu
+AU  - Liu, Yingqun
+AU  - Yang, Xue
+AU  - Huang, Songjie
+AU  - Wu, Qi
+AU  - Jin, Yueqiao
+AU  - Wen, Wen
+AU  - Ma, Ruiling
+AU  - Gasevic, Dragan
+AU  - Han, Xibin
+TI  - GLAT-CN: Nationwide Validation of the Chinese Generative AI Literacy Assessment Test among Higher Education Students
+PY  - 2026
+DA  - 2026/09/02
+PB  - arXiv
+M3  - arXiv:2612.15551
+DO  - 10.48550/arXiv.2612.15551
+UR  - https://arxiv.org/abs/2612.15551
+KW  - 생성형 AI 리터러시
+KW  - 수행형 평가
+KW  - 문항반응이론
+KW  - 검사 타당화
+KW  - 고등교육
+N1  - 연구 서고 J-14 · 프리프린트(심사 전) · 연구방법·측정도구
+ER  - 

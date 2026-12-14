@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "total": 135,
-  "reviewed": 65,
+  "total": 143,
+  "reviewed": 67,
   "special": 35,
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "shelves": [
     {
       "id": "A",
       "label": "AI 리터러시·시민성",
-      "count": 19
+      "count": 20
     },
     {
       "id": "B",
       "label": "교사 AI 역량·연수",
-      "count": 19
+      "count": 20
     },
     {
       "id": "C",
       "label": "AI 튜터링·학습 지원",
-      "count": 18
+      "count": 20
     },
     {
       "id": "D",
       "label": "바이브코딩·AI 협업 코딩",
-      "count": 19
+      "count": 21
     },
     {
       "id": "E",
       "label": "교육용 로봇·피지컬 컴퓨팅",
-      "count": 12
+      "count": 13
     },
     {
       "id": "F",
@@ -53,117 +53,116 @@
     {
       "id": "J",
       "label": "연구방법·측정도구",
-      "count": 13
+      "count": 14
     }
   ],
   "recent": [
     {
-      "id": "135",
-      "code": "B-19",
-      "call": "B-19",
-      "title": "Developing pre-service teachers’ AI competence: a quasi-experimental study of a TICII-based methodical system",
-      "titleKo": "예비교원의 AI 역량 개발: TICII 기반 교수방법 체계의 준실험 연구",
-      "authors": "Umidjon Khayitov",
+      "id": "143",
+      "code": "J-14",
+      "call": "J-14",
+      "title": "GLAT-CN: Nationwide Validation of the Chinese Generative AI Literacy Assessment Test among Higher Education Students",
+      "titleKo": "GLAT-CN: 중국 고등교육 학생 대상 생성형 AI 리터러시 평가 검사 중국어판의 전국 타당화",
+      "authors": "Lixiang Yan; Xiu Guan; Yingqun Liu; Xue Yang; Songjie Huang; Qi Wu; Yueqiao Jin; Wen Wen; Ruiling Ma; Dragan Gasevic; Xibin Han",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-143",
+      "keywords": [
+        "생성형 AI 리터러시",
+        "수행형 평가",
+        "문항반응이론",
+        "검사 타당화",
+        "고등교육"
+      ],
+      "shelves": [
+        "J",
+        "A"
+      ]
+    },
+    {
+      "id": "142",
+      "code": "C-20",
+      "call": "C-20",
+      "title": "Detecting Student Misalignment through the Analysis of Interactions with an Educational Chatbot",
+      "titleKo": "교육용 챗봇과의 상호작용 분석을 통한 학생의 학습 활동 이탈 감지",
+      "authors": "Maria-Teresa Segarra; Grégory Smits",
+      "year": 2026,
+      "kind": "conference",
+      "href": "./library/index.html#no-142",
+      "keywords": [
+        "교육용 챗봇",
+        "지식 그래프",
+        "지식 요소",
+        "교사 개입",
+        "학습 분석"
+      ],
+      "shelves": [
+        "C"
+      ]
+    },
+    {
+      "id": "141",
+      "code": "A-20",
+      "call": "A-20",
+      "title": "Exploring AI literacy in elementary classrooms: students’ perspectives on generative AI, fairness, and ethical use",
+      "titleKo": "초등 교실의 AI 리터러시 탐색: 생성형 AI·공정성·윤리적 사용에 대한 학생 관점",
+      "authors": "Panagiotis Kosmas; Andria Agesilaou",
       "year": 2026,
       "kind": "journal",
-      "href": "./library/index.html#no-135",
+      "href": "./library/index.html#no-141",
       "keywords": [
-        "예비교원",
-        "AI 역량",
-        "TICII 모형",
-        "교사교육",
-        "준실험"
+        "초등 AI 리터러시",
+        "생성형 AI",
+        "편향",
+        "공정성",
+        "AI 윤리"
+      ],
+      "shelves": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "140",
+      "code": "B-20",
+      "call": "B-20",
+      "title": "An Activity-Theoretical Approach to Teacher Professional Development in Pedagogical AI Agent Design",
+      "titleKo": "교육용 AI 에이전트 설계 교사 연수에 대한 활동이론적 접근",
+      "authors": "Haiyang Xin; Qiannan Niu; Shuang Li; Yimeng Sun; Ching Sing Chai; Lingyun Huang; Gaowei Chen",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-140",
+      "keywords": [
+        "교사 연수",
+        "AI 에이전트 설계",
+        "활동이론",
+        "자기결정성이론",
+        "연수 후 참여"
       ],
       "shelves": [
         "B"
       ]
     },
     {
-      "id": "134",
-      "code": "B-18",
-      "call": "B-18",
-      "title": "From Instructional Intent to Classroom-Ready Lessons: Investigating Teacher-AI Collaboration in Lesson Authoring for Secondary Computing Education",
-      "titleKo": "수업 의도에서 수업 가능한 자료로: 중등 컴퓨팅 교육의 수업자료 제작에서 교사-AI 협업 탐구",
-      "authors": "Tahreem Yasir; Wenbo Li; Deniz Ozturk; Yasitha Rajapaksha; Dmitri Droujkov; Xiaoyi Tian; Tiffany Barnes",
+      "id": "139",
+      "code": "D-21",
+      "call": "D-21",
+      "title": "Can AI Guide Testing Without Generating Tests? A Comparative Study of AI-Assisted Unit Testing",
+      "titleKo": "AI는 테스트를 대신 짜지 않고도 테스트를 안내할 수 있는가? AI 보조 단위 테스트 비교 연구",
+      "authors": "Zihan Fang; Ron Asoulin-Handelman; Helen Wu; Yu Huang; Gina R. Bai",
       "year": 2026,
       "kind": "preprint",
-      "href": "./library/index.html#no-134",
+      "href": "./library/index.html#no-139",
       "keywords": [
-        "수업자료 제작",
-        "교사-AI 협업",
-        "컴퓨팅 교육",
-        "교사 통제권",
-        "수업 가능성 판단"
+        "단위 테스트",
+        "피드백형 AI",
+        "프로그래밍 교육",
+        "초보 프로그래머",
+        "AI 튜터"
       ],
       "shelves": [
-        "B",
-        "D"
-      ]
-    },
-    {
-      "id": "133",
-      "code": "A-19",
-      "call": "A-19",
-      "title": "Found in Translation: Five Entry Points to Translate AI Literacy Frameworks in the Design of Educational Materials",
-      "titleKo": "번역 속에서 찾기: AI 리터러시 프레임워크를 교육자료 설계로 옮기는 다섯 가지 진입점",
-      "authors": "Luis Morales-Navarro; Karl-Emil K. Bilstrup; Mille Skovhus Lunding; Luke Connelly; Ane V. Jensen; Maja Dybboe; Yasmin B. Kafai; Marianne Graves Petersen; Ole Sejer Iversen",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-133",
-      "keywords": [
-        "AI 리터러시 프레임워크",
-        "계산적 역량 강화",
-        "교육자료 설계",
-        "참여 설계",
-        "초등"
-      ],
-      "shelves": [
-        "A"
-      ]
-    },
-    {
-      "id": "132",
-      "code": "B-17",
-      "call": "B-17",
-      "title": "Misalignment Between Educators' Testing and End Users' Behavior: What 17,000+ Chatbot Messages Reveal About AI Literacy Training for Teachers",
-      "titleKo": "교육자의 테스트와 실제 사용자 행동의 어긋남: 챗봇 메시지 1만 7천여 건이 교원 AI 리터러시 연수에 대해 말해 주는 것",
-      "authors": "Ruiwei Xiao; Jiayi Wang; Miina Koyama; Yue Wang; Qing Xiao; Xinying Hou; Norman Bier; John Stamper",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-132",
-      "keywords": [
-        "교원 AI 리터러시 연수",
-        "교육용 챗봇",
-        "프롬프트 설계",
-        "레드팀 테스트",
-        "연수 효과"
-      ],
-      "shelves": [
-        "B",
-        "A",
+        "D",
         "C"
-      ]
-    },
-    {
-      "id": "131",
-      "code": "B-16",
-      "call": "B-16",
-      "title": "초등교사의 테크노스트레스 실태조사",
-      "titleKo": "초등교사의 테크노스트레스 실태조사",
-      "authors": "이서로 박; 현종 최",
-      "year": 2026,
-      "kind": "journal",
-      "href": "./library/index.html#no-131",
-      "keywords": [
-        "테크노스트레스",
-        "JD-R 모형",
-        "직무요구",
-        "직무자원",
-        "초등교사"
-      ],
-      "shelves": [
-        "B",
-        "J"
       ]
     }
   ],
@@ -3081,6 +3080,177 @@
       ],
       "shelves": [
         "B"
+      ]
+    },
+    {
+      "id": "136",
+      "code": "D-20",
+      "call": "D-20",
+      "title": "Why Johnny Can't Vibe: The Competence Paradox of AI-Assisted Software Development",
+      "titleKo": "조니는 왜 바이브코딩을 못 하나: AI 보조 소프트웨어 개발의 역량 역설",
+      "authors": "Sabbir Bin Abdul Latif; Md Raihan; Md. Mahfuzul Ahsan; MD. Fakhruddin Gazzali; Jannatun Noor",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-136",
+      "keywords": [
+        "바이브코딩",
+        "AI 보조 개발",
+        "자동화 편향",
+        "검증",
+        "역량 역설"
+      ],
+      "shelves": [
+        "D"
+      ]
+    },
+    {
+      "id": "137",
+      "code": "E-13",
+      "call": "E-13",
+      "title": "Teaching AI, Robotics, & Community: A Hubs-Based K-12 Education Framework for Reaching Rural Schools",
+      "titleKo": "AI·로봇·공동체 가르치기: 농어촌 학교에 닿는 거점 기반 K-12 교육 프레임워크",
+      "authors": "Maxwell J. Jacobson; Gustavo Rodriguez-Rivera; Petros Drineas; Yexiang Xue",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-137",
+      "keywords": [
+        "교육용 로봇",
+        "농어촌 교육",
+        "멘토링",
+        "거점 모형",
+        "확산"
+      ],
+      "shelves": [
+        "E"
+      ]
+    },
+    {
+      "id": "138",
+      "code": "C-19",
+      "call": "C-19",
+      "title": "Examining Variation in How Guided AI Tutors Resolve Student Impasses",
+      "titleKo": "안내형 AI 튜터가 학생의 막힘을 푸는 방식의 차이 분석",
+      "authors": "Bakhtawar Ahtisham; Kirk Vanacore; Alessandra Napoli; Josh Arens; Ksenia Ionova; Clayton Cohn; Shima Salehi; Rene Kizilcec",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-138",
+      "keywords": [
+        "AI 튜터",
+        "막힘",
+        "도움 딜레마",
+        "가드레일",
+        "학습분석"
+      ],
+      "shelves": [
+        "C"
+      ]
+    },
+    {
+      "id": "139",
+      "code": "D-21",
+      "call": "D-21",
+      "title": "Can AI Guide Testing Without Generating Tests? A Comparative Study of AI-Assisted Unit Testing",
+      "titleKo": "AI는 테스트를 대신 짜지 않고도 테스트를 안내할 수 있는가? AI 보조 단위 테스트 비교 연구",
+      "authors": "Zihan Fang; Ron Asoulin-Handelman; Helen Wu; Yu Huang; Gina R. Bai",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-139",
+      "keywords": [
+        "단위 테스트",
+        "피드백형 AI",
+        "프로그래밍 교육",
+        "초보 프로그래머",
+        "AI 튜터"
+      ],
+      "shelves": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "140",
+      "code": "B-20",
+      "call": "B-20",
+      "title": "An Activity-Theoretical Approach to Teacher Professional Development in Pedagogical AI Agent Design",
+      "titleKo": "교육용 AI 에이전트 설계 교사 연수에 대한 활동이론적 접근",
+      "authors": "Haiyang Xin; Qiannan Niu; Shuang Li; Yimeng Sun; Ching Sing Chai; Lingyun Huang; Gaowei Chen",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-140",
+      "keywords": [
+        "교사 연수",
+        "AI 에이전트 설계",
+        "활동이론",
+        "자기결정성이론",
+        "연수 후 참여"
+      ],
+      "shelves": [
+        "B"
+      ]
+    },
+    {
+      "id": "141",
+      "code": "A-20",
+      "call": "A-20",
+      "title": "Exploring AI literacy in elementary classrooms: students’ perspectives on generative AI, fairness, and ethical use",
+      "titleKo": "초등 교실의 AI 리터러시 탐색: 생성형 AI·공정성·윤리적 사용에 대한 학생 관점",
+      "authors": "Panagiotis Kosmas; Andria Agesilaou",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-141",
+      "keywords": [
+        "초등 AI 리터러시",
+        "생성형 AI",
+        "편향",
+        "공정성",
+        "AI 윤리"
+      ],
+      "shelves": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "142",
+      "code": "C-20",
+      "call": "C-20",
+      "title": "Detecting Student Misalignment through the Analysis of Interactions with an Educational Chatbot",
+      "titleKo": "교육용 챗봇과의 상호작용 분석을 통한 학생의 학습 활동 이탈 감지",
+      "authors": "Maria-Teresa Segarra; Grégory Smits",
+      "year": 2026,
+      "kind": "conference",
+      "href": "./library/index.html#no-142",
+      "keywords": [
+        "교육용 챗봇",
+        "지식 그래프",
+        "지식 요소",
+        "교사 개입",
+        "학습 분석"
+      ],
+      "shelves": [
+        "C"
+      ]
+    },
+    {
+      "id": "143",
+      "code": "J-14",
+      "call": "J-14",
+      "title": "GLAT-CN: Nationwide Validation of the Chinese Generative AI Literacy Assessment Test among Higher Education Students",
+      "titleKo": "GLAT-CN: 중국 고등교육 학생 대상 생성형 AI 리터러시 평가 검사 중국어판의 전국 타당화",
+      "authors": "Lixiang Yan; Xiu Guan; Yingqun Liu; Xue Yang; Songjie Huang; Qi Wu; Yueqiao Jin; Wen Wen; Ruiling Ma; Dragan Gasevic; Xibin Han",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-143",
+      "keywords": [
+        "생성형 AI 리터러시",
+        "수행형 평가",
+        "문항반응이론",
+        "검사 타당화",
+        "고등교육"
+      ],
+      "shelves": [
+        "J",
+        "A"
       ]
     }
   ]

@@ -574,6 +574,8 @@ def build():
         it["_bib"] = bibtex(it, it["_key"])
     by_no = {it["no"]: it for it in items}
     latest = max(it["added"] for it in items)
+    # 서지 확인일: JSON의 updated를 루틴이 올리지 않고 지나가도 최근 입고일보다 앞서지 않게 한다(2026-12-14).
+    checked = max(str(data.get("updated") or latest), latest)
     news = [it for it in items if it["added"] == latest]
     peer = sum(1 for it in items if it["kind"] in PEER)
     specials = [it for it in items if it.get("source") == "special"]
@@ -680,7 +682,7 @@ def build():
   <section class="catalog" id="catalog" aria-labelledby="catalog-title">
     <div class="section-head">
       <h2 id="catalog-title">목록</h2>
-      <p>발표 {year_span} · 서지 확인 {md(data.get('updated', latest))}</p>
+      <p>발표 {year_span} · 서지 확인 {md(checked)}</p>
     </div>
     <div class="toolbar" role="search">
       <label class="search"><span class="sr">자료 찾기</span>
@@ -759,7 +761,7 @@ def build():
         authors_text = "; ".join((g + " " + f).strip() for f, g in it["authors"])
         return {"id": it["no"], "code": it["_call"], "call": it["_call"], "title": it["title"], "titleKo": it["title_ko"], "authors": authors_text,
                 "year": it["year"], "kind": it["kind"], "href": "./library/index.html#no-" + it["no"], "keywords": it.get("keywords", []), "shelves": [it["shelf"]] + it.get("also", [])}
-    summary = {"schemaVersion": 1, "total": len(items), "reviewed": peer, "special": len(specials), "updated": data.get("updated", latest),
+    summary = {"schemaVersion": 1, "total": len(items), "reviewed": peer, "special": len(specials), "updated": checked,
                "shelves": [{"id": shelf["code"], "label": shelf["name"], "count": sum(it["shelf"] == shelf["code"] for it in items)} for shelf in data["shelves"]],
                "recent": [search_record(it) for it in sorted(items, key=lambda it: (it["added"], it["no"]), reverse=True)[:5]],
                "items": [search_record(it) for it in items]}
