@@ -22,6 +22,8 @@ const ORBIT_LOOKS = {
   'padlet-ai-training': { kind: 'padlet', label: '연수 공유 자료', color: '#81759b' },
 };
 const visible = item => ['portal', 'both'].includes(item.placement) && !['locked', 'orphan'].includes(item.status);
+// 지난호는 'Vol.05 · 제목'에서 호수만 보이고, 전체 제목은 도움말과 화면낭독기로 전한다.
+const issueLabel = title => title.split('·')[0].trim() || title;
 
 export default function Portal() {
   const { catalog, error } = useCatalog();
@@ -65,7 +67,7 @@ export default function Portal() {
               <div className="portal-publication-copy">
                 <div className="portal-publication-meta">
                   <span className="portal-magazine-edition">MAGAZINE{magazineEdition ? ` / ${magazineEdition}` : ''}</span>
-                  {!!magazineHistory.length && <nav className="portal-magazine-history" aria-label="매거진 지난호"><span>지난호</span>{magazineHistory.map(child => <a key={child.id || child.href} href={child.href} title={child.title}>{child.title}</a>)}</nav>}
+                  {!!magazineHistory.length && <nav className="portal-magazine-history" aria-label="매거진 지난호"><span>지난호</span>{magazineHistory.map(child => <a key={child.id || child.href} href={child.href} title={child.title} aria-label={child.title}>{issueLabel(child.title)}</a>)}</nav>}
                 </div>
                 <h3><a href={magazine.href}>{magazine.title}</a></h3>
                 <p>{magazine.description || '에이전틱 AI 전환기의 조직과 교육'}</p>

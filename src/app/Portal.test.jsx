@@ -38,7 +38,10 @@ describe('catalog-connected orbital portal',()=>{
   expect(screen.getByText('MAGAZINE / VOL.02')).toBeInTheDocument();
   expect(screen.getByRole('link',{name:/매거진 읽기/})).toHaveAttribute('href','./deck/vol02/index.html');
   const history=within(screen.getByRole('navigation',{name:'매거진 지난호'}));
-  expect(history.getByRole('link',{name:'Vol.01 · The Agentic Shift'})).toHaveAttribute('href','./deck/index.html');
+  const pastIssue=history.getByRole('link',{name:'Vol.01 · The Agentic Shift'});
+  expect(pastIssue).toHaveAttribute('href','./deck/index.html');
+  expect(pastIssue).toHaveAttribute('title','Vol.01 · The Agentic Shift');
+  expect(pastIssue.textContent).toBe('Vol.01');
   const publications=within(screen.getByRole('region',{name:'매거진과 AI 교육 브리핑'}));
   expect(publications.getAllByRole('article')).toHaveLength(2);
   const map=within(screen.getByRole('region',{name:'Seung의 탐험 지도'}));
