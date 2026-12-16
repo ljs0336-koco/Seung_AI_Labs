@@ -20,11 +20,10 @@ test('lecture shortcuts represent lectures and keep RL inside the high-school le
   assert.ok(children.some(x=>x.href==='./hub/index.html#snu'));
   assert.equal(children.some(x=>x.href.includes('robotdog_rl')),false);
 });
-test('TeacherMate sample app is accessible from base personal section without appearing on public portal or playground',()=>{
-  const tm=catalog.items.find(x=>x.id==='teachermate-map');
-  assert.ok(tm);
-  assert.equal(tm.href,'./apps/teachermate-map/index.html');
-  assert.equal(tm.section,'personal');
-  assert.equal(tm.placement,'base');
-  assert.equal(tm.status,'live');
+test('retired materials are gone from the catalog and the published files',async()=>{
+  for(const id of ['code-masterplan','code-desk','code-round1','code-partner-guide','donguri','studybuddy','proposal-roadmap','teachermate-map','logo-studio','jangpan'])assert.equal(catalog.items.some(x=>x.id===id),false);
+  for(const name of ['slides','apps/donguri','apps/studybuddy','apps/teachermate-map','proposal-roadmap','hub/apps/logo_studio','hub/apps/jangpan_dawn'])await assert.rejects(fs.access(new URL('public/'+name,root)),{code:'ENOENT'});
+});
+test('travel guides stay in the personal section',()=>{
+  for(const id of ['kansai','jeju','kagoshima'])assert.equal(catalog.items.find(x=>x.id===id)?.section,'personal');
 });

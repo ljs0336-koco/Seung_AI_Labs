@@ -25,78 +25,6 @@
       "status": "candidate"
     },
     {
-      "id": "code-masterplan",
-      "kind": "link",
-      "title": "운영 마스터플랜 v1.3",
-      "description": "운영 일정과 역할 분담",
-      "href": "./slides/masterplan.html",
-      "section": "code",
-      "placement": "base",
-      "status": "live"
-    },
-    {
-      "id": "code-desk",
-      "kind": "link",
-      "title": "관제 데스크 v1.3",
-      "description": "체크리스트와 멘토링 일지",
-      "href": "./slides/operations_desk.html",
-      "section": "code",
-      "placement": "base",
-      "status": "live"
-    },
-    {
-      "id": "code-round1",
-      "kind": "link",
-      "title": "1차 멘토링 워크숍 보드",
-      "description": "사전 질문·피드백·정리 프롬프트",
-      "href": "./slides/mentoring_round1.html",
-      "section": "code",
-      "placement": "base",
-      "status": "live"
-    },
-    {
-      "id": "code-partner-guide",
-      "kind": "link",
-      "title": "협업 안내서",
-      "description": "앱 개발 협업과 피드백 안내",
-      "href": "./slides/expert_guide.html",
-      "section": "code",
-      "placement": "base",
-      "status": "live"
-    },
-    {
-      "id": "donguri",
-      "kind": "link",
-      "title": "돈구리",
-      "description": "학생 앱과 구일고 매뉴얼",
-      "href": "./apps/donguri/index.html",
-      "section": "code",
-      "placement": "base",
-      "status": "live",
-      "children": [
-        {
-          "title": "매뉴얼 · 구일고",
-          "href": "./slides/manual_guil.html"
-        }
-      ]
-    },
-    {
-      "id": "studybuddy",
-      "kind": "link",
-      "title": "STUDY-BUDDY",
-      "description": "학생 앱과 옥종고 매뉴얼",
-      "href": "./apps/studybuddy/index.html",
-      "section": "code",
-      "placement": "base",
-      "status": "live",
-      "children": [
-        {
-          "title": "매뉴얼 · 옥종고",
-          "href": "./slides/manual_okjong.html"
-        }
-      ]
-    },
-    {
       "id": "hub",
       "kind": "link",
       "title": "AI 교육 특강 허브",
@@ -233,46 +161,6 @@
       "href": "./kagoshima-travel-guide/index.html",
       "section": "personal",
       "placement": "base",
-      "status": "live"
-    },
-    {
-      "id": "proposal-roadmap",
-      "kind": "link",
-      "title": "박사논문 로드맵",
-      "description": "졸업까지 날짜·시기별 할 일 · 연구자와 책임자",
-      "href": "./proposal-roadmap/index.html",
-      "section": "personal",
-      "placement": "base",
-      "status": "live"
-    },
-    {
-      "id": "teachermate-map",
-      "kind": "link",
-      "title": "TeacherMate · 가상 학교 업무 앱",
-      "description": "업무 지도·월간 달력·자료 올리기·인수인계·업무 질문·백업 복원 시연",
-      "href": "./apps/teachermate-map/index.html",
-      "section": "personal",
-      "placement": "base",
-      "status": "live"
-    },
-    {
-      "id": "logo-studio",
-      "kind": "link",
-      "title": "Logo Studio",
-      "description": "브랜드 디자인 실습",
-      "href": "./hub/apps/logo_studio/index.html",
-      "section": "archive",
-      "placement": "archive",
-      "status": "live"
-    },
-    {
-      "id": "jangpan",
-      "kind": "link",
-      "title": "장판의 새벽",
-      "description": "이전 실습 앱",
-      "href": "./hub/apps/jangpan_dawn/index.html",
-      "section": "archive",
-      "placement": "archive",
       "status": "live"
     },
     {

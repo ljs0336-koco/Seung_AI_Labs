@@ -4,7 +4,7 @@ import useCatalog, { publicUrl, safeContentHref, useJsonResource } from '../hook
 import './BasePage.css';
 
 const SECTIONS = [
-  ['today', '오늘'], ['library', '서고'], ['code', 'C.O.D.E'], ['lecture', '특강'],
+  ['today', '오늘'], ['library', '서고'], ['lecture', '특강'],
   ['showcase', '쇼케이스'], ['personal', '개인'], ['archive', '보관함'],
 ];
 const SECTION_NAMES = { ...Object.fromEntries(SECTIONS), playground: 'AI 놀이터' };
@@ -71,13 +71,9 @@ function Panel({ section, number, title, meta, children, className = '' }) {
   </section>;
 }
 
-function CatalogPanel({ section, number, title, items, allItems, copy, folded = false, expanded, onToggle }) {
-  const contents = items.length ? <ul className="items">{items.map(item => <Item key={item.id} item={item} items={allItems} copy={copy} />)}</ul> : <p className="empty-state">이 구역에 등록된 자료가 없습니다.</p>;
+function CatalogPanel({ section, number, title, items, allItems, copy }) {
   return <Panel section={section} number={number} title={title} meta={`${items.length}개`}>
-    {folded ? <details className="catalog-fold" open={expanded} onToggle={event => onToggle?.(event.currentTarget.open)}>
-      <summary>멘토링 자료 {items.length}개 <span>자료 목록 보기</span></summary>
-      {contents}
-    </details> : contents}
+    {items.length ? <ul className="items">{items.map(item => <Item key={item.id} item={item} items={allItems} copy={copy} />)}</ul> : <p className="empty-state">이 구역에 등록된 자료가 없습니다.</p>}
   </Panel>;
 }
 
@@ -128,7 +124,6 @@ export default function BasePage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('today');
   const [archiveOpen, setArchiveOpen] = useState(false);
-  const [codeOpen, setCodeOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const findRef = useRef(null);
   const inputRef = useRef(null);
@@ -193,7 +188,6 @@ export default function BasePage() {
   function goToSection(section) {
     setActiveSection(section);
     if (section === 'archive') setArchiveOpen(true);
-    if (section === 'code') setCodeOpen(true);
     const motion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     document.getElementById(`base-${section}`)?.scrollIntoView?.({ behavior: motion ? 'auto' : 'smooth', block: 'start' });
   }
@@ -223,31 +217,29 @@ export default function BasePage() {
         <span className="t"><i className="dot portal" aria-hidden="true" />포털 노출<b>{mainItems.filter(item => ['both', 'portal'].includes(item.placement)).length}</b></span>
         <span className="t"><i className="dot base" aria-hidden="true" />기지 자료<b>{mainItems.filter(item => item.placement === 'base').length}</b></span>
         <span className="t"><i className="dot cand" aria-hidden="true" />포털 후보<b>{mainItems.filter(item => item.status === 'candidate').length}</b></span>
-        <span className="t"><i className="dot arch" aria-hidden="true" />보관<b>{archive.length}</b></span>
+        {!!archive.length && <span className="t"><i className="dot arch" aria-hidden="true" />보관<b>{archive.length}</b></span>}
       </div>
       {catalogError && <p className="load-note" role="status">자료 목록을 불러오지 못해 기본 링크를 표시합니다.</p>}
     </div></header>
-    <nav className="chipbar" aria-label="구역 바로가기"><div className="wrap chips">{SECTIONS.map(([id, label]) => <button className="chip" key={id} type="button" aria-current={activeSection === id ? 'true' : undefined} onClick={() => goToSection(id)}>{label}{id === 'archive' && <span className="n">{archive.length}</span>}</button>)}</div></nav>
+    <nav className="chipbar" aria-label="구역 바로가기"><div className="wrap chips">{SECTIONS.filter(([id]) => id !== 'archive' || archive.length).map(([id, label]) => <button className="chip" key={id} type="button" aria-current={activeSection === id ? 'true' : undefined} onClick={() => goToSection(id)}>{label}{id === 'archive' && <span className="n">{archive.length}</span>}</button>)}</div></nav>
     <main className="wrap"><div className="board">
       <div className="col col-main">
         <TodayPanel latest={briefing.data} loading={briefing.loading} error={briefing.error} copy={copy} />
-        <CatalogPanel section="code" number="03" title="C.O.D.E 본선 멘토링" items={bySection('code')} allItems={items} copy={copy} folded expanded={codeOpen} onToggle={setCodeOpen} />
-        <CatalogPanel section="showcase" number="05" title="공개 쇼케이스" items={bySection('showcase')} allItems={items} copy={copy} />
+        <CatalogPanel section="showcase" number="04" title="공개 쇼케이스" items={bySection('showcase')} allItems={items} copy={copy} />
       </div>
       <div className="col col-side">
         <LibraryPanel summary={library.data} loading={library.loading} error={library.error} copy={copy} />
-        <CatalogPanel section="lecture" number="04" title="특강" items={bySection('lecture')} allItems={items} copy={copy} />
-        <Panel section="personal" number="06" title="개인" meta={`${bySection('personal').length}개`}>
+        <CatalogPanel section="lecture" number="03" title="특강" items={bySection('lecture')} allItems={items} copy={copy} />
+        <Panel section="personal" number="05" title="개인" meta={`${bySection('personal').length}개`}>
           <ul className="items">{bySection('personal').map(item => <Item key={item.id} item={item} items={items} copy={copy} />)}</ul>
           {!!bySection('personal').length && <div className="panel-foot"><button className="btn" type="button" onClick={copyPersonalLinks}>전체 공유 링크 한 번에 복사</button></div>}
           {!bySection('personal').length && <p className="empty-state">등록된 개인 자료가 없습니다.</p>}
         </Panel>
       </div>
-      <details className="panel archive" id="base-archive" open={archiveOpen} onToggle={event => setArchiveOpen(event.currentTarget.open)}>
+      {!!archive.length && <details className="panel archive" id="base-archive" open={archiveOpen} onToggle={event => setArchiveOpen(event.currentTarget.open)}>
         <summary><span className="tw" aria-hidden="true">▶</span><h2>보관함</h2><span className="badge b-orphan">{archive.length}</span><span className="head-meta">지난 자료와 보관 중인 앱</span></summary>
         <ul className="items">{archive.map(item => <Item key={item.id} item={item} items={items} copy={copy} />)}</ul>
-        {!archive.length && <p className="empty-state">보관 중인 자료가 없습니다.</p>}
-      </details>
+      </details>}
     </div><footer className="foot"><span>Seung AI Labs · 읽고, 찾고, 수업에 연결하는 작업대</span><Link to="/">통합 포털로 돌아가기 ↗</Link></footer></main>
     <div className="copy-status" role="status" aria-live="polite">{notice}</div>
   </div>;

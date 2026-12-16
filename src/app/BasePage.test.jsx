@@ -10,7 +10,7 @@ expect.extend(domMatchers);
 const catalog = {
   schemaVersion: 1, revision: 1, siteUrl: 'https://ljs0336-koco.github.io/Seung_AI_Labs/',
   items: [
-    { id: 'donguri', title: '돈구리', description: '경제 습관 게임', href: './apps/donguri/index.html', section: 'code', placement: 'base', status: 'live', children: [{ title: '돈구리 매뉴얼', href: './slides/manual_guil.html' }] },
+    { id: 'hub', title: 'AI 교육 특강 허브', description: '특강 자료', href: './hub/index.html', section: 'lecture', placement: 'both', status: 'live', children: [{ title: '서울대 AI 융합교육 연수', href: './hub/index.html#snu' }] },
     { id: 'playground', title: 'AI 놀이터', href: './#/playground', section: 'showcase', placement: 'portal', children: [{ title: '말랑런', href: './hub/apps/malang_run/index.html' }] },
     { id: 'malang', title: '말랑런', description: '말랑런 원본 게임 설명', href: './hub/apps/malang_run/index.html', section: 'playground', placement: 'base', status: 'live' },
     { id: 'old-app', title: '지난 실습 앱', href: './hub/apps/old/index.html', section: 'archive', placement: 'archive', status: 'orphan' },
@@ -27,11 +27,10 @@ function mockData() {
   vi.stubGlobal('fetch', vi.fn(async path => ({ ok: true, json: async () => String(path).includes('catalog') ? catalog : String(path).includes('latest') ? latest : library })));
 }
 function show() { return render(<MemoryRouter><BasePage /></MemoryRouter>); }
-async function revealManual() {
-  await waitFor(() => expect(document.querySelector('[data-id="donguri"]')).toBeInTheDocument());
-  fireEvent.click(screen.getByRole('button', { name: 'C.O.D.E' }));
-  fireEvent.click(within(document.querySelector('[data-id="donguri"]')).getByText('연결 자료 1개'));
-  return screen.findByRole('link', { name: '돈구리 매뉴얼' });
+async function revealLecture() {
+  await waitFor(() => expect(document.querySelector('[data-id="hub"]')).toBeInTheDocument());
+  fireEvent.click(within(document.querySelector('[data-id="hub"]')).getByText(/^연결 자료/));
+  return screen.findByRole('link', { name: '서울대 AI 융합교육 연수' });
 }
 
 describe('나만의 기지', () => {
@@ -52,25 +51,23 @@ describe('나만의 기지', () => {
     expect(screen.queryByRole('link', { name: '자료 편집' })).not.toBeInTheDocument();
   });
 
-  it('keeps mentoring compact and opens its materials from the section shortcut', async () => {
+  it('folds attached materials and has no mentoring section', async () => {
     show();
-    await waitFor(() => expect(document.querySelector('[data-id="donguri"]')).toBeInTheDocument());
-    expect(screen.getByRole('link', { name: '돈구리', hidden: true })).not.toBeVisible();
-    const manual = await revealManual();
-    expect(manual).toBeVisible();
-    expect(manual).toHaveAttribute('href', './slides/manual_guil.html');
+    await waitFor(() => expect(document.querySelector('[data-id="hub"]')).toBeInTheDocument());
+    expect(screen.queryByRole('button', { name: 'C.O.D.E' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '서울대 AI 융합교육 연수', hidden: true })).not.toBeVisible();
+    expect(await revealLecture()).toBeVisible();
   });
 
   it('finds authors in the full paper index and attached materials', async () => {
     show();
-    await waitFor(() => expect(document.querySelector('[data-id="donguri"]')).toBeInTheDocument());
+    await waitFor(() => expect(document.querySelector('[data-id="hub"]')).toBeInTheDocument());
     const input = screen.getByRole('searchbox', { name: '자료·논문·저자 찾기' });
     fireEvent.change(input, { target: { value: 'Kim' } });
     const results = within(document.getElementById('base-results'));
     expect(await results.findByRole('link', { name: /이전 입고 연구/ })).toHaveAttribute('href', './library/index.html#no-001');
-    fireEvent.change(input, { target: { value: '매뉴얼' } });
-    expect(results.getByRole('link', { name: /돈구리 매뉴얼/ })).toHaveAttribute('href', './slides/manual_guil.html');
-    expect(document.querySelector('.p-code .catalog-fold')).not.toHaveAttribute('open');
+    fireEvent.change(input, { target: { value: '융합교육' } });
+    expect(results.getByRole('link', { name: /서울대 AI 융합교육 연수/ })).toHaveAttribute('href', './hub/index.html#snu');
     fireEvent.keyDown(input, { key: 'Escape' });
     expect(document.getElementById('base-results')).not.toBeVisible();
   });
@@ -95,9 +92,9 @@ describe('나만의 기지', () => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     show();
     expect(screen.getByRole('link', { name: '자료 편집' })).toHaveAttribute('href', 'http://127.0.0.1:8788/__manage/');
-    await revealManual();
-    fireEvent.click(screen.getByRole('button', { name: '돈구리 매뉴얼 링크 복사' }));
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith('https://ljs0336-koco.github.io/Seung_AI_Labs/slides/manual_guil.html'));
+    await revealLecture();
+    fireEvent.click(screen.getByRole('button', { name: '서울대 AI 융합교육 연수 링크 복사' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('https://ljs0336-koco.github.io/Seung_AI_Labs/hub/index.html#snu'));
     expect(writeText.mock.calls[0][0]).not.toContain('localhost');
   });
 
@@ -109,13 +106,22 @@ describe('나만의 기지', () => {
     expect(document.getElementById('base-archive')).toHaveAttribute('open');
   });
 
+  it('hides the archive while nothing is stored there', async () => {
+    const items = catalog.items.filter(item => item.section !== 'archive');
+    vi.stubGlobal('fetch', vi.fn(async path => ({ ok: true, json: async () => String(path).includes('catalog') ? { ...catalog, items } : String(path).includes('latest') ? latest : library })));
+    show();
+    await waitFor(() => expect(document.querySelector('[data-id="playground"]')).toBeInTheDocument());
+    expect(document.getElementById('base-archive')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /보관함/ })).not.toBeInTheDocument();
+  });
+
   it('retains usable public entrances when metadata cannot be fetched', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     show();
     await screen.findByText('자료 목록을 불러오지 못해 기본 링크를 표시합니다.');
     expect(screen.getByRole('link', { name: '브리핑 열기 ↗' })).toHaveAttribute('href', './briefing/index.html');
     expect(screen.getByRole('link', { name: '서고 열기 ↗' })).toHaveAttribute('href', './library/index.html');
-    await revealManual();
-    expect(screen.getByRole('link', { name: '돈구리 매뉴얼' })).toHaveAttribute('href', './slides/manual_guil.html');
+    await revealLecture();
+    expect(screen.getByRole('link', { name: '서울대 AI 융합교육 연수' })).toHaveAttribute('href', './hub/index.html#snu');
   });
 });

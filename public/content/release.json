@@ -10,30 +10,6 @@
       "href": "./library/index.html"
     },
     {
-      "id": "code-masterplan",
-      "href": "./slides/masterplan.html"
-    },
-    {
-      "id": "code-desk",
-      "href": "./slides/operations_desk.html"
-    },
-    {
-      "id": "code-round1",
-      "href": "./slides/mentoring_round1.html"
-    },
-    {
-      "id": "code-partner-guide",
-      "href": "./slides/expert_guide.html"
-    },
-    {
-      "id": "donguri",
-      "href": "./apps/donguri/index.html"
-    },
-    {
-      "id": "studybuddy",
-      "href": "./apps/studybuddy/index.html"
-    },
-    {
       "id": "hub",
       "href": "./hub/index.html"
     },
@@ -60,22 +36,6 @@
     {
       "id": "kagoshima",
       "href": "./kagoshima-travel-guide/index.html"
-    },
-    {
-      "id": "proposal-roadmap",
-      "href": "./proposal-roadmap/index.html"
-    },
-    {
-      "id": "teachermate-map",
-      "href": "./apps/teachermate-map/index.html"
-    },
-    {
-      "id": "logo-studio",
-      "href": "./hub/apps/logo_studio/index.html"
-    },
-    {
-      "id": "jangpan",
-      "href": "./hub/apps/jangpan_dawn/index.html"
     },
     {
       "id": "malang",
