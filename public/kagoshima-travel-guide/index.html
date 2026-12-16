@@ -58,7 +58,7 @@ h1 { font-size: clamp(2.45rem, 6vw, 4.25rem); font-weight: 740; line-height: 1.1
 .day-fare, .day-progress { font-size: .94rem; font-variant-numeric: tabular-nums; }
 .day-fare { color: var(--muted); }
 .day-progress { margin-inline-start: auto; color: var(--muted); }
-.route > h3, .timeline .current-step > .step-time, .timeline .current-step > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.route > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .timeline, .meal-list, .checklist { list-style: none; padding: 0; }
 .timeline > li { border-bottom: 1px solid var(--line); }
 .step-button, .stop summary { display: grid; grid-template-columns: 4.65rem 1fr auto; gap: .4rem; align-items: baseline; width: 100%; min-height: 3.45rem; padding: .87rem .25rem; border: none; background: none; color: var(--ink); text-align: left; }
@@ -72,7 +72,7 @@ h1 { font-size: clamp(2.45rem, 6vw, 4.25rem); font-weight: 740; line-height: 1.1
 .checkmark { font-size: .86rem; color: var(--muted); }
 .checkmark:empty { display: none; }
 .current-step, .stop-body { min-width: 0; }
-.timeline .current-step, .stop-body { padding: 0 .25rem 1rem; }
+.stop-body { padding: 0 .25rem 1rem; }
 .current-body, .stop-body { line-height: 1.63; }
 .current-body > * + *, .stop-body > * + * { margin-top: .65rem; }
 .task-lines { list-style: none; padding: 0; }
@@ -146,9 +146,30 @@ footer pre { white-space: pre-wrap; font: inherit; }
   .day-layout > .route { grid-column: 1; grid-row: 1; }
   .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #food .card-grid { grid-template-columns: 1fr; }
-  #food .meal-list > li { display: grid; grid-template-columns: minmax(4rem,6rem) minmax(0,1fr); column-gap: 1rem; align-items: baseline; }
-  #food .meal-list > li > :not(.meal-time) { grid-column: 2; }
-  #food .meal-list h3 { margin-top: 0; }
+  #food .meal-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 2rem; }
+  .checklist { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 2rem; }
+}
+@media (min-width: 42rem) and (max-width: 62rem) {
+  /* 펼친 화면: 제목과 날짜를 한 줄에, 내용은 맨 위부터 */
+  .wrap { width: calc(100% - 2.5rem); }
+  .enhanced:has(#days:not([hidden])) .mast, .enhanced:has(#food:not([hidden])) .mast { position: absolute; inset: 0 0 auto; border-top: 0; }
+  .enhanced:has(#days:not([hidden])) body, .enhanced:has(#food:not([hidden])) body { border-top: 3px solid var(--ink); }
+  .enhanced:has(#days:not([hidden])) .mast-photo, .enhanced:has(#food:not([hidden])) .mast-photo { display: none; }
+  .enhanced #days > .date-bar, .enhanced #food > .date-bar { margin-inline-start: 16rem; border-top: 0; }
+  .enhanced #food > .screen-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .date-bar a { min-height: 2.8rem; }
+  .enhanced .day:not([hidden]) { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); grid-template-rows: auto auto 1fr; column-gap: 1.4rem; border-top: 1px solid var(--ink); }
+  .enhanced .day-layout { display: contents; }
+  .enhanced .day > .day-heading { grid-column: 1; grid-row: 1; border-bottom-width: 1px; }
+  .enhanced .day-layout > .route { grid-column: 1; grid-row: 2; }
+  .enhanced .day-layout > .current-step { grid-column: 2; grid-row: 1 / span 3; padding-left: 1.4rem; }
+  .enhanced .day > .source { grid-column: 1 / -1; }
+  .step-button { grid-template-columns: 4rem 1fr auto; min-height: 2.55rem; padding-block: .46rem; }
+  .step-button .step-title, .step-button[aria-current="step"] .step-title, .step-button .step-time, .step-button[aria-current="step"] .step-time { font-size: 1rem; }
+  .day-layout > .current-step { padding-top: .5rem; }
+  .day-layout > .current-step > .step-time { display: inline; font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em; margin-right: .45rem; }
+  .day-layout > .current-step > h3 { display: inline; font-size: 1.35rem; }
+  .day-layout > .current-step > .current-body { margin-top: .5rem; }
 }
 @media (orientation: landscape) and (max-height: 30rem) {
   :root { --bar: 2.75rem; }
@@ -167,10 +188,67 @@ footer pre { white-space: pre-wrap; font: inherit; }
 }
 @media print {
   .tabbar, .controls, .step-button, .current-step, .date-bar, footer { display: none !important; }
+  .step-open .mast, .step-open .day-heading, .step-open .day .route, .step-open .day > .source { display: revert !important; }
   .view[hidden], .day[hidden], .stop[hidden], #food .panel[hidden] { display: block !important; }
   .wrap { width: 100%; }
 }
 
+
+.places { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
+.places li { display: grid; grid-template-columns: 4rem minmax(0,1fr); gap: .6rem; align-items: baseline; padding: .38rem 0; border-top: 1px solid var(--line); }
+.places + .phrases { border-top: 0; }
+.places .where { color: var(--muted); font-size: .93rem; font-weight: 620; font-variant-numeric: tabular-nums; }
+.places strong a { font-size: 1.04rem; margin-right: .15rem; }
+.places a { display: inline-block; padding-block: .16rem; }
+.places a, .stop-body > p a, .current-body > p a { text-decoration-color: #92928a; }
+.step-bar { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.to-list { min-height: 44px; padding: 0 .6rem 0 0; border: 0; background: none; color: var(--ink); font-weight: 650; }
+.to-list::before { content: "‹"; margin-right: .4rem; font-size: 1.2em; }
+.day-layout > .current-step > h3 { outline: none; }
+.enhanced .view, .enhanced .day { scroll-margin-top: 40rem; }
+@media (min-width: 42rem), (min-width: 34rem) and (orientation: landscape) and (max-height: 30rem) { .step-bar { display: none; } }
+.controls { position: sticky; z-index: 3; bottom: calc(var(--bar) + env(safe-area-inset-bottom,0px)); margin-inline: -.3rem; padding: .4rem .3rem; background: var(--paper); }
+#maps .actions { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1.25rem; }
+
+/* 옆으로 넓고 세로가 짧은 화면: 머리 부분을 한 줄로 */
+@media (max-width: 62rem) {
+  :root { --bar: 3rem; }
+  .mast { border-top-width: 3px; }
+  .mast-inner { grid-template-columns: minmax(0,1fr) minmax(6rem,34%); padding-block: .4rem; }
+  .mast-copy { display: flex; align-items: baseline; gap: .7rem; }
+  .mast h1 { order: -1; margin: 0; font-size: 1.55rem; line-height: 1.3; }
+  .mast-photo { min-height: 2.6rem; }
+  .date-bar a { min-height: 2.9rem; padding-block: .25rem; }
+  .date-bar strong { font-size: 1rem; line-height: 1.25; }
+  .date-bar span { font-size: .8rem; line-height: 1.25; }
+  .day-heading { align-items: baseline; padding: .6rem 0 .45rem; }
+  .day-heading h2 { flex: 0 1 auto; font-size: 1.35rem; }
+  .step-button, .stop summary { grid-template-columns: 4.9rem 1fr auto; min-height: 2.75rem; padding-block: .56rem; }
+  .step-button[aria-current="step"] .step-time { font-size: 1.07rem; line-height: 1.46; }
+  .step-button[aria-current="step"] .step-title { font-size: 1.08rem; }
+  .current-body { line-height: 1.5; }
+  .current-body > * + * { margin-top: .45rem; }
+  .screen-title { padding: .7rem 0 .55rem; font-size: 1.45rem; }
+  .card-grid { gap: 1rem 2rem; }
+  .meal-list > li { padding: .6rem 0; }
+  .checklist li { padding-block: .3rem; }
+  .quick-facts > div { padding: .55rem 0; }
+  footer { margin-top: .8rem; padding-top: .5rem; }
+  .current-body .action { min-height: 2.5rem; }
+  .current-body > details:not([open]) { display: inline-block; margin: 0 1.3rem 0 0; border-top: 0; }
+  #maps .action { min-height: 2.75rem; }
+  .enhanced #food > .screen-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #food .date-bar { margin-bottom: .4rem; }
+}
+/* 접은 화면: 목록과 단계를 번갈아 한 화면씩 */
+@media (max-width: 41.99rem) and (orientation: portrait), (max-width: 33.99rem), (max-width: 41.99rem) and (min-height: 30.01rem) {
+  .enhanced:not(.step-open) .current-step { display: none; }
+  .enhanced.step-open .mast, .enhanced.step-open #days .date-bar, .enhanced.step-open .day-heading, .enhanced.step-open .day .route, .enhanced.step-open .day > .source, .enhanced.step-open footer { display: none; }
+  .enhanced.step-open .view { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom,0px)); }
+  .current-step > .step-time { display: inline; color: var(--accent); font-size: 1.3rem; font-weight: 700; margin-right: .5rem; }
+  .current-step > h3 { display: inline; font-size: 1.3rem; letter-spacing: -.035em; line-height: 1.35; }
+  .current-body { margin-top: .6rem; }
+}
 
 .meal-backup { margin-top: .4rem; border-top: 1px solid var(--line); }
 .meal-backup > summary, .transfer-jump a { min-height: 44px; padding-block: .65rem; font-weight: 650; cursor: pointer; }
@@ -227,7 +305,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
                 <ol class="timeline">
             <li>
               <details class="stop" data-step="sat-icn">
-                <summary><span class="step-time">출발 3시간 전</span><span class="step-title">인천공항 도착</span></summary>
+                <summary><span class="step-time">3시간 전</span><span class="step-title">출발 3시간 전, 인천공항 도착</span></summary>
                 <div class="stop-body"><p class="route-hint">출발층 전광판에서 항공사 카운터를 찾아 체크인하고 짐을 맡기세요.</p><ul class="task-lines"><li>카운터 수속은 보통 출발 60분 전에 마감해요. 탑승구에는 출발 40분 전까지 가세요.</li><li>탑승동(101~132번 게이트)이면 출국심사 뒤 셔틀트레인으로 이동해요.</li></ul><div class="actions"><a class="action" href="https://www.airport.kr/ap_ko/937/subview.do">인천공항 셔틀트레인</a><a class="action" href="#flights">항공 수속 상세</a></div></div>
               </details>
             </li>
@@ -245,7 +323,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
             </li>
             <li>
               <details class="stop" data-step="sat-stay">
-                <summary><span class="step-time">버스 하차 후</span><span class="step-title">숙소 체크인</span></summary>
+                <summary><span class="step-time">도착 뒤</span><span class="step-title">숙소 체크인</span></summary>
                 <div class="stop-body"><p class="route-hint">가고시마추오역(추오 터미널) 정류장에서 내려 숙소로 걸어가세요.</p><ul class="task-lines"><li>체크인 시간과 필요한 것(바우처, 숙박세 여부)은 예약 내용으로 확인.</li></ul><div class="actions"><a class="action" href="#stay">숙소 안내</a></div><details class="phrases"><summary>일본어 회화 · 4문장</summary><ul><li><span lang="ja">チェックインをお願いします。予約しています。</span><span class="yomi">쳇쿠인오 오네가이시마스. 요야쿠시테이마스.</span><span class="mean">체크인 부탁해요. 예약했어요.</span></li><li><span lang="ja">チェックインまで荷物を預かってもらえますか？</span><span class="yomi">쳇쿠인마데 니모츠오 아즈캇테 모라에마스카?</span><span class="mean">체크인 전까지 짐 맡아 줄 수 있나요?</span></li><li><span lang="ja">Wi-Fiのパスワードを教えてください。</span><span class="yomi">와이화이노 파스와도오 오시에테 쿠다사이.</span><span class="mean">와이파이 비밀번호 알려 주세요.</span></li><li><span lang="ja">朝ごはんを買えるコンビニは近くにありますか？</span><span class="yomi">아사고한오 카에루 콘비니와 치카쿠니 아리마스카?</span><span class="mean">아침 살 편의점이 근처에 있나요?</span></li></ul></details></div>
               </details>
             </li>
@@ -257,14 +335,8 @@ footer pre { white-space: pre-wrap; font: inherit; }
             </li>
             <li>
               <details class="stop" data-step="sat-donki">
-                <summary><span class="step-time">저녁 뒤</span><span class="step-title">돈키호테 덴몬칸점 · 짱구 선물과 간식</span></summary>
-                <div class="stop-body"><p class="route-hint">진베에에서 덴몬칸 전차 거리 쪽으로 걸어가세요. 돈키호테는 야마노쿠치초 12-15, 센테라스와 같은 큰길에 있어요.</p><ul class="task-lines"><li>25~35분만. 짱구 선물과 일본 간식.</li><li>새벽 4시까지 열어서 저녁이 길어져도 괜찮아요.</li></ul><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%B1%B1%E4%B9%8B%E5%8F%A3%E7%94%BA12-15">돈키호테 지도</a><a class="action" href="https://www.donki.com/store/shop_detail.php?add=1&amp;shop_id=355">매장 안내</a><a class="action" href="#tax">면세 절차</a></div><details class="phrases"><summary>일본어 회화 · 3문장</summary><ul><li><span lang="ja">クレヨンしんちゃんのグッズはありますか？</span><span class="yomi">쿠레용 신짱노 굿즈와 아리마스카?</span><span class="mean">짱구 굿즈 있나요?</span></li><li><span lang="ja">お土産に人気のお菓子はどれですか？</span><span class="yomi">오미야게니 닌키노 오카시와 도레데스카?</span><span class="mean">선물로 인기 있는 과자는 어느 거예요?</span></li><li><span lang="ja">免税カウンターはどこですか？</span><span class="yomi">멘제이 카운타와 도코데스카?</span><span class="mean">면세 카운터는 어디예요?</span></li></ul></details></div>
-              </details>
-            </li>
-            <li>
-              <details class="stop" data-step="sat-walk">
-                <summary><span class="step-time">쇼핑 뒤</span><span class="step-title">미나토오도리 야경</span></summary>
-                <div class="stop-body"><p class="route-hint">돈키호테에서 미나토오도리 공원으로 걸어가세요. 피곤하면 공원은 건너뛰고 숙소로 돌아가세요.</p><ul class="task-lines"><li>공원 조명을 보고 숙소로.</li></ul><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%96%87%E9%A4%A8%E9%80%9A%E9%A7%85%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82">덴몬칸 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%AA%E3%81%A8%E5%A4%A7%E9%80%9A%E3%82%8A%E5%85%AC%E5%9C%92%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%98%93%E5%B1%85%E7%94%BA">공원 지도</a></div><details class="phrases"><summary>일본어 회화 · 3문장</summary><ul><li><span lang="ja">天文館はどちらですか？</span><span class="yomi">텐몬칸와 도치라데스카?</span><span class="mean">덴몬칸은 어느 쪽이에요?</span></li><li><span lang="ja">写真を撮ってもらえますか？</span><span class="yomi">샤신오 톳테 모라에마스카?</span><span class="mean">사진 좀 찍어 주실 수 있나요?</span></li><li><span lang="ja">鹿児島中央駅まで歩いて何分ですか？</span><span class="yomi">가고시마추오에키마데 아루이테 난풍데스카?</span><span class="mean">가고시마추오역까지 걸어서 몇 분이에요?</span></li></ul></details></div>
+                <summary><span class="step-time">저녁 뒤</span><span class="step-title">돈키호테 → 미나토오도리 야경</span></summary>
+                <div class="stop-body"><ul class="places"><li><span class="where">25~35분</span><p><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%B1%B1%E4%B9%8B%E5%8F%A3%E7%94%BA12-15">돈키호테 덴몬칸점</a></strong> 짱구 선물과 일본 간식. 새벽 4시까지. <a href="https://www.donki.com/store/shop_detail.php?add=1&amp;shop_id=355">매장 안내</a></p></li><li><span class="where">그다음</span><p><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%AA%E3%81%A8%E5%A4%A7%E9%80%9A%E3%82%8A%E5%85%AC%E5%9C%92%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%98%93%E5%B1%85%E7%94%BA">미나토오도리 공원</a></strong> 조명을 보고 숙소로. 피곤하면 건너뛰세요.</p></li></ul><p>면세로 사려면 여권을 챙기세요. <a href="#tax">면세 절차</a></p><details class="phrases"><summary>일본어 회화 · 6문장</summary><ul><li><span lang="ja">クレヨンしんちゃんのグッズはありますか？</span><span class="yomi">쿠레용 신짱노 굿즈와 아리마스카?</span><span class="mean">짱구 굿즈 있나요?</span></li><li><span lang="ja">お土産に人気のお菓子はどれですか？</span><span class="yomi">오미야게니 닌키노 오카시와 도레데스카?</span><span class="mean">선물로 인기 있는 과자는 어느 거예요?</span></li><li><span lang="ja">免税カウンターはどこですか？</span><span class="yomi">멘제이 카운타와 도코데스카?</span><span class="mean">면세 카운터는 어디예요?</span></li><li><span lang="ja">天文館はどちらですか？</span><span class="yomi">텐몬칸와 도치라데스카?</span><span class="mean">덴몬칸은 어느 쪽이에요?</span></li><li><span lang="ja">写真を撮ってもらえますか？</span><span class="yomi">샤신오 톳테 모라에마스카?</span><span class="mean">사진 좀 찍어 주실 수 있나요?</span></li><li><span lang="ja">鹿児島中央駅まで歩いて何分ですか？</span><span class="yomi">가고시마추오에키마데 아루이테 난풍데스카?</span><span class="mean">가고시마추오역까지 걸어서 몇 분이에요?</span></li></ul></details></div>
               </details>
             </li></ol>
               </div>
@@ -307,7 +379,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
             <li>
               <details class="stop" data-step="sun-ferry">
                 <summary><span class="step-time">09:00</span><span class="step-title">숙소 출발 → 09:40 페리</span></summary>
-                <div class="stop-body"><p class="cost">시전 200엔 · 페리 250엔</p><p class="route-hint">추오역 앞 노면전차 정류장에서 2번 ‘鹿児島駅前’ 방면을 타세요. 水族館口에서 앞문으로 내리며 200엔을 내고, 가고시마항 승선장까지 5분 걸으세요.</p><dl class="schedule"><div><dt>09:40</dt><dd>가고시마항 출항</dd></div><div><dt>10:00</dt><dd>다음 배</dd></div></dl><p>이날은 일요일이지만 배 정비 때문에 <strong>평일 시간표</strong>로 다녀요. 출발 전 당일 운항 공지를 확인하세요. 배삯은 섬에서 내린 뒤 내세요.</p><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%20%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9C%AC%E6%B8%AF%E6%96%B0%E7%94%BA4-1">승선장 지도</a><a class="action map-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%B0%B4%E6%97%8F%E9%A4%A8%E5%8F%A3%E9%A7%85%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82&amp;destination=%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9C%AC%E6%B8%AF%E6%96%B0%E7%94%BA4-1&amp;travelmode=walking">정류장 도보</a><a class="action" href="https://www.city.kagoshima.lg.jp/sakurajima-ferry/koro-jikoku/documents/202510heijitujikokuhyou2.pdf">평일 시간표 PDF</a><a class="action" href="https://www.city.kagoshima.lg.jp/sakurajima-ferry/koro-jikoku/timetable.html">정비 기간 공지</a></div><details class="phrases"><summary>일본어 회화 · 4문장</summary><ul><li><span lang="ja">この電車は水族館口に止まりますか？</span><span class="yomi">코노 덴샤와 스이조쿠칸구치니 토마리마스카?</span><span class="mean">이 전차 스이조쿠칸구치에 서나요?</span></li><li><span lang="ja">桜島フェリーの乗り場はどこですか？</span><span class="yomi">사쿠라지마 훼리노 노리바와 도코데스카?</span><span class="mean">사쿠라지마 페리 타는 곳이 어디예요?</span></li><li><span lang="ja">桜島行きの船はこれですか？</span><span class="yomi">사쿠라지마유키노 후네와 코레데스카?</span><span class="mean">사쿠라지마 가는 배 이거예요?</span></li><li><span lang="ja">運賃は桜島で払いますか？</span><span class="yomi">운친와 사쿠라지마데 하라이마스카?</span><span class="mean">배삯은 사쿠라지마에서 내나요?</span></li></ul></details></div>
+                <div class="stop-body"><p class="cost">시전 200엔 · 페리 250엔</p><p class="route-hint">추오역 앞 노면전차 정류장에서 2번 ‘鹿児島駅前’ 방면을 타세요. 水族館口에서 앞문으로 내리며 200엔을 내고, 가고시마항 승선장까지 5분 걸으세요.</p><dl class="schedule"><div><dt>09:40</dt><dd>가고시마항 출항</dd></div><div><dt>10:00</dt><dd>다음 배</dd></div></dl><p>배 정비로 이날은 <strong>평일 시간표</strong>예요. 배삯은 섬에서 내린 뒤 내세요.</p><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%20%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9C%AC%E6%B8%AF%E6%96%B0%E7%94%BA4-1">승선장 지도</a><a class="action map-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E6%B0%B4%E6%97%8F%E9%A4%A8%E5%8F%A3%E9%A7%85%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82&amp;destination=%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9C%AC%E6%B8%AF%E6%96%B0%E7%94%BA4-1&amp;travelmode=walking">정류장 도보</a><a class="action" href="https://www.city.kagoshima.lg.jp/sakurajima-ferry/koro-jikoku/documents/202510heijitujikokuhyou2.pdf">평일 시간표 PDF</a><a class="action" href="https://www.city.kagoshima.lg.jp/sakurajima-ferry/koro-jikoku/timetable.html">정비 기간 공지</a></div><details class="phrases"><summary>일본어 회화 · 4문장</summary><ul><li><span lang="ja">この電車は水族館口に止まりますか？</span><span class="yomi">코노 덴샤와 스이조쿠칸구치니 토마리마스카?</span><span class="mean">이 전차 스이조쿠칸구치에 서나요?</span></li><li><span lang="ja">桜島フェリーの乗り場はどこですか？</span><span class="yomi">사쿠라지마 훼리노 노리바와 도코데스카?</span><span class="mean">사쿠라지마 페리 타는 곳이 어디예요?</span></li><li><span lang="ja">桜島行きの船はこれですか？</span><span class="yomi">사쿠라지마유키노 후네와 코레데스카?</span><span class="mean">사쿠라지마 가는 배 이거예요?</span></li><li><span lang="ja">運賃は桜島で払いますか？</span><span class="yomi">운친와 사쿠라지마데 하라이마스카?</span><span class="mean">배삯은 사쿠라지마에서 내나요?</span></li></ul></details></div>
               </details>
             </li>
             <li>
@@ -330,20 +402,8 @@ footer pre { white-space: pre-wrap; font: inherit; }
             </li>
             <li>
               <details class="stop" data-step="sun-gacha">
-                <summary><span class="step-time">14:40쯤</span><span class="step-title">스루가야 · 포켓몬 가챠</span></summary>
-                <div class="stop-body"><p class="route-hint">いづろ通 정류장에서 나카마치 3-15까지 걸어서 3분쯤이에요. 건물 안 ‘ガシャポンバンダイオフィシャルショップ’을 찾으세요.</p><ul class="task-lines"><li>포켓몬 파우치나 미니 피규어. 카드와 인형은 제외.</li><li>10:00~20:00. 원하는 가챠가 없으면 바로 센테라스로.</li></ul><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%BF%E6%B2%B3%E5%B1%8B%20%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E7%94%BA3-15">스루가야 지도</a><a class="action" href="https://gashapon.jp/shop/shop.php?shop_code=S90001167">가샤폰 매장 안내</a></div><details class="phrases"><summary>일본어 회화 · 2문장</summary><ul><li><span lang="ja">ポケモンのガチャはどこですか？</span><span class="yomi">포케몬노 가챠와 도코데스카?</span><span class="mean">포켓몬 가챠는 어디예요?</span></li><li><span lang="ja">両替機はどこですか？</span><span class="yomi">료가에키와 도코데스카?</span><span class="mean">동전 교환기는 어디예요?</span></li></ul></details></div>
-              </details>
-            </li>
-            <li>
-              <details class="stop" data-step="sun-mori">
-                <summary><span class="step-time">15:15쯤</span><span class="step-title">가챠가챠노모리 · 웃긴 가챠 구경</span></summary>
-                <div class="stop-body"><p class="route-hint">전차 거리 쪽 센테라스 덴몬칸으로 걸어가 2층으로 올라가세요.</p><ul class="task-lines"><li>15~20분만 구경. 10:00~20:00.</li></ul><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%BB%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9%E5%A4%A9%E6%96%87%E9%A4%A8%20%E3%82%AC%E3%83%81%E3%83%A3%E3%82%AC%E3%83%81%E3%83%A3%E3%81%AE%E6%A3%AE">센테라스 지도</a><a class="action" href="https://centerrace.com/shop/32">매장 안내</a></div></div>
-              </details>
-            </li>
-            <li>
-              <details class="stop" data-step="sun-ice">
-                <summary><span class="step-time">15:40쯤</span><span class="step-title">무자키 본점 · 시로쿠마 빙수</span></summary>
-                <div class="stop-body"><p class="route-hint">센테라스에서 센니치초 5-8로 걸어가세요.</p><ul class="task-lines"><li>11:00~19:00, 마지막 주문 18:30. 쉬는 날이 정해져 있지 않아 당일에 확인하세요.</li><li>17:30 저녁이 있으니 작은 크기가 있으면 그걸로.</li></ul><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%96%87%E9%A4%A8%E3%82%80%E3%81%98%E3%82%83%E3%81%8D%20%E6%9C%AC%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%8D%83%E6%97%A5%E7%94%BA5-8">무자키 본점 지도</a><a class="action" href="https://www.kagoshima-yokanavi.jp/gourmet/10038">영업시간</a><a class="action" href="https://mujyaki.co.jp/honten1f/">공식 홈페이지</a></div><details class="phrases"><summary>일본어 회화 · 2문장</summary><ul><li><span lang="ja">白熊をひとつください。</span><span class="yomi">시로쿠마오 히토츠 쿠다사이.</span><span class="mean">시로쿠마 하나 주세요.</span></li><li><span lang="ja">小さいサイズはありますか？</span><span class="yomi">치이사이 사이즈와 아리마스카?</span><span class="mean">작은 크기도 있나요?</span></li></ul></details></div>
+                <summary><span class="step-time">14:40쯤</span><span class="step-title">가챠 구경 → 시로쿠마 빙수</span></summary>
+                <div class="stop-body"><ul class="places"><li><span class="where">14:40</span><p><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%BF%E6%B2%B3%E5%B1%8B%20%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E7%94%BA3-15">스루가야</a></strong> いづろ通에서 걸어서 3분. 포켓몬 파우치나 미니 피규어만. <a href="https://gashapon.jp/shop/shop.php?shop_code=S90001167">반다이 가샤폰 매장</a></p></li><li><span class="where">15:15</span><p><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%BB%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9%E5%A4%A9%E6%96%87%E9%A4%A8%20%E3%82%AC%E3%83%81%E3%83%A3%E3%82%AC%E3%83%81%E3%83%A3%E3%81%AE%E6%A3%AE">가챠가챠노모리</a></strong> 센테라스 2층. 웃긴 가챠 15~20분. <a href="https://centerrace.com/shop/32">매장 안내</a></p></li><li><span class="where">15:40</span><p><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%96%87%E9%A4%A8%E3%82%80%E3%81%98%E3%82%83%E3%81%8D%20%E6%9C%AC%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%8D%83%E6%97%A5%E7%94%BA5-8">무자키 본점</a></strong> 시로쿠마는 작은 크기로. 주문은 18:30까지, 쉬는 날은 당일 확인. <a href="https://www.kagoshima-yokanavi.jp/gourmet/10038">영업시간</a> · <a href="https://mujyaki.co.jp/honten1f/">홈페이지</a></p></li></ul><details class="phrases"><summary>일본어 회화 · 4문장</summary><ul><li><span lang="ja">ポケモンのガチャはどこですか？</span><span class="yomi">포케몬노 가챠와 도코데스카?</span><span class="mean">포켓몬 가챠는 어디예요?</span></li><li><span lang="ja">両替機はどこですか？</span><span class="yomi">료가에키와 도코데스카?</span><span class="mean">동전 교환기는 어디예요?</span></li><li><span lang="ja">白熊をひとつください。</span><span class="yomi">시로쿠마오 히토츠 쿠다사이.</span><span class="mean">시로쿠마 하나 주세요.</span></li><li><span lang="ja">小さいサイズはありますか？</span><span class="yomi">치이사이 사이즈와 아리마스카?</span><span class="mean">작은 크기도 있나요?</span></li></ul></details></div>
               </details>
             </li>
             <li>
@@ -390,7 +450,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
           <article class="day" id="mon" data-day aria-labelledby="mon-overview">
             <div class="day-heading">
               <h2 id="mon-overview">쇼핑 · 시로야마</h2>
-              <span class="day-fare">교통 0엔 · 시로야마 셔틀 무료</span>
+              <span class="day-fare">교통 0엔</span>
               <span class="day-progress" data-progress role="status" hidden></span>
             </div>
             <div class="day-layout">
@@ -419,31 +479,13 @@ footer pre { white-space: pre-wrap; font: inherit; }
             <li>
               <details class="stop" data-step="mon-spa">
                 <summary><span class="step-time">14:50</span><span class="step-title">시로야마 호텔 셔틀 → 전망 온천</span></summary>
-                <div class="stop-body"><p class="cost">호텔 셔틀 왕복 무료 · 당일 입욕 3,500엔</p>
-<ol class="ride-steps">
-<li><strong>14:50까지 · 추오 터미널 1층 3번</strong><p>숙소에 쇼핑 짐을 두고 가세요. 추오역 동쪽 출구 맞은편, 솔라리아 니시테쓰 호텔이 있는 ‘鹿児島中央ターミナルビル’입니다. 역 개찰구에서는 도보 약 5분이에요.</p></li>
-<li><strong>15:00 · 시로야마 호텔 무료 셔틀 타기</strong><p>3번에서 ‘城山ホテル鹿児島’행을 타고 호텔 정문까지 앉아 계세요. 중간에 덴몬칸을 지나 15:25 도착 예정입니다.</p></li>
-<li><strong>15:25 · 호텔 3층에서 온천 접수</strong><p>4층 프런트 정문에서 내려 한 층 아래 ‘さつま乃湯’로 가세요. “日帰り入浴です”(당일 입욕입니다)라고 하면 돼요. 수건은 비치돼 있습니다.</p></li>
-<li><strong>16:30 · 4층 프런트 정문 옆에서 복귀</strong><p>16:20쯤 옷을 갈아입고 정문 옆 정류장으로 가세요. 셔틀을 타고 ‘中央ターミナルビル’에서 내리면 17:00쯤. 건물 지하 통로로 아뮤플라자 쪽까지 걸어갈 수 있어요.</p></li>
-</ol>
-<p>가는 차를 놓치거나 만석이면 15:30편(15:55 도착), 돌아오는 차를 놓치면 17:00편(추오역 쪽 17:30쯤)을 타세요. 당일 입욕이 제한되면 다음 셔틀로 돌아오세요.</p><div class="actions"><a class="action" href="https://www.shiroyama-g.co.jp/asset/access/timetable#page=3">3번 승강장 그림</a><a class="action" href="https://www.shiroyama-g.co.jp/asset/access/timetable">왕복 시간표</a><a class="action" href="https://www.shiroyama-g.co.jp/spa/satsuma">온천 요금·운영</a><a class="action" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9F%8E%E5%B1%B1%E3%83%9B%E3%83%86%E3%83%AB%E9%B9%BF%E5%85%90%E5%B3%B6+%E3%81%95%E3%81%A4%E3%81%BE%E4%B9%83%E6%B9%AF+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%96%B0%E7%85%A7%E9%99%A2%E7%94%BA41-1">온천 지도</a></div><details class="phrases"><summary>일본어 회화 · 4문장</summary><ul><li><span lang="ja">城山ホテル行きのシャトルバスはここですか？</span><span class="yomi">시로야마 호테루유키노 샤토루바스와 코코데스카?</span><span class="mean">시로야마 호텔 가는 셔틀 여기서 타나요?</span></li><li><span lang="ja">日帰り入浴です。</span><span class="yomi">히가에리 뉴요쿠데스.</span><span class="mean">당일 입욕이에요.</span></li><li><span lang="ja">タオルはありますか？</span><span class="yomi">타오루와 아리마스카?</span><span class="mean">수건 있나요?</span></li><li><span lang="ja">帰りのシャトルバスは何時ですか？</span><span class="yomi">카에리노 샤토루바스와 난지데스카?</span><span class="mean">돌아가는 셔틀은 몇 시예요?</span></li></ul></details></div></details>
+                <div class="stop-body"><p class="cost">셔틀 왕복 무료 · 당일 입욕 3,500엔</p><ul class="places"><li><span class="where">14:50</span><p>추오 터미널 1층 3번. 쇼핑 짐은 숙소에 두고.</p></li><li><span class="where">15:00</span><p>‘城山ホテル鹿児島’행 출발 → 15:25 도착</p></li><li><span class="where">15:25</span><p>호텔 3층 ‘さつま乃湯’에서 접수. 수건은 있어요.</p></li><li><span class="where">16:30</span><p>4층 정문 옆에서 셔틀 → 17:00쯤 추오 터미널</p></li></ul><p>놓치면 갈 때 15:30, 올 때 17:00편. <a href="#shiroyama-transfer">타는 법 자세히</a></p><div class="actions"><a class="action" href="https://www.shiroyama-g.co.jp/asset/access/timetable#page=3">3번 승강장 그림</a><a class="action" href="https://www.shiroyama-g.co.jp/asset/access/timetable">왕복 시간표</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9F%8E%E5%B1%B1%E3%83%9B%E3%83%86%E3%83%AB%E9%B9%BF%E5%85%90%E5%B3%B6+%E3%81%95%E3%81%A4%E3%81%BE%E4%B9%83%E6%B9%AF+%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%96%B0%E7%85%A7%E9%99%A2%E7%94%BA41-1">온천 지도</a></div><details class="phrases"><summary>일본어 회화 · 4문장</summary><ul><li><span lang="ja">城山ホテル行きのシャトルバスはここですか？</span><span class="yomi">시로야마 호테루유키노 샤토루바스와 코코데스카?</span><span class="mean">시로야마 호텔 가는 셔틀 여기서 타나요?</span></li><li><span lang="ja">日帰り入浴です。</span><span class="yomi">히가에리 뉴요쿠데스.</span><span class="mean">당일 입욕이에요.</span></li><li><span lang="ja">タオルはありますか？</span><span class="yomi">타오루와 아리마스카?</span><span class="mean">수건 있나요?</span></li><li><span lang="ja">帰りのシャトルバスは何時ですか？</span><span class="yomi">카에리노 샤토루바스와 난지데스카?</span><span class="mean">돌아가는 셔틀은 몇 시예요?</span></li></ul></details></div>
+              </details>
             </li>
             <li>
               <details class="stop" data-step="mon-kitty">
-                <summary><span class="step-time">17:10쯤</span><span class="step-title">키디랜드 · 헬로키티와 치이카와</span></summary>
-                <div class="stop-body"><p class="route-hint">추오 터미널에서 지하 통로를 지나 아뮤플라자 본관 4층으로 가세요.</p><ul class="task-lines"><li>헬로키티를 먼저 찾고, 치이카와도 꼭 보기.</li><li>키티가 없으면 본관 2층 산리오로.</li><li>두 곳 모두 10:00~20:00.</li></ul><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%20%E6%9C%AC%E9%A4%A8">아뮤플라자 지도</a><a class="action" href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000189.html">키디랜드 4층</a><a class="action" href="https://stores.sanrio.co.jp/8395200">산리오 2층</a></div><details class="phrases"><summary>일본어 회화 · 3문장</summary><ul><li><span lang="ja">ハローキティのグッズはどこですか？</span><span class="yomi">하로 키티노 굿즈와 도코데스카?</span><span class="mean">헬로키티 굿즈는 어디예요?</span></li><li><span lang="ja">ちいかわのグッズはありますか？</span><span class="yomi">치이카와노 굿즈와 아리마스카?</span><span class="mean">치이카와 굿즈 있나요?</span></li><li><span lang="ja">プレゼント用に包んでもらえますか？</span><span class="yomi">프레젠토요니 츠츤데 모라에마스카?</span><span class="mean">선물용으로 포장해 줄 수 있나요?</span></li></ul></details></div>
-              </details>
-            </li>
-            <li>
-              <details class="stop" data-step="mon-wear">
-                <summary><span class="step-time">17:45쯤</span><span class="step-title">유니클로 → GU → 가챠</span></summary>
-                <div class="stop-body"><p class="route-hint">본관 3층 유니클로를 보고 2층으로 내려가세요. GU와 #C-pla가 모두 2층이에요.</p><ul class="task-lines"><li>유니클로 먼저. GU 선물은 괜찮은 게 보일 때만.</li><li>#C-pla 가챠는 10~15분.</li><li>귤차는 여유가 있으면 지하 1층 미로엔. <strong>19:00에 닫아요.</strong></li><li>옷은 면세 대상 매장이에요. 여권을 챙기세요.</li></ul><div class="actions"><a class="action" href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000044.html">유니클로 3층</a><a class="action" href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000416.html">GU 2층</a><a class="action" href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000495.html">#C-pla 2층</a><a class="action" href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000063.html">미로엔 지하 1층</a><a class="action" href="#tax">면세 절차</a></div><details class="phrases"><summary>일본어 회화 · 3문장</summary><ul><li><span lang="ja">試着できますか？</span><span class="yomi">시차쿠 데키마스카?</span><span class="mean">입어 봐도 되나요?</span></li><li><span lang="ja">免税できますか？</span><span class="yomi">멘제이 데키마스카?</span><span class="mean">면세 되나요?</span></li><li><span lang="ja">みかんのお茶はありますか？</span><span class="yomi">미칸노 오차와 아리마스카?</span><span class="mean">귤차 있나요?</span></li></ul></details></div>
-              </details>
-            </li>
-            <li>
-              <details class="stop" data-step="mon-market">
-                <summary><span class="step-time">18:45쯤</span><span class="step-title">아뮤 광장 크리스마스 마켓</span></summary>
-                <div class="stop-body"><p class="route-hint">아뮤플라자를 나오면 앞 광장(AMU広場)이에요.</p><ul class="task-lines"><li>월요일 12:00~22:00. 먹거리 부스는 17:00부터.</li><li>저녁이 있으니 가볍게 구경만. 쇼핑백은 숙소에 두고 덴몬칸으로.</li></ul><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%20AMU%E5%BA%83%E5%A0%B4">아뮤 광장 지도</a><a class="action" href="https://www.jrkagoshimacity.com/newsevent/detail/index_cd-002426.html">마켓 안내</a></div><details class="phrases"><summary>일본어 회화 · 1문장</summary><ul><li><span lang="ja">ホットワインをひとつください。</span><span class="yomi">홋토 와인오 히토츠 쿠다사이.</span><span class="mean">따뜻한 와인 하나 주세요.</span></li></ul></details></div>
+                <summary><span class="step-time">17:10쯤</span><span class="step-title">아뮤플라자 → 크리스마스 마켓</span></summary>
+                <div class="stop-body"><ul class="places"><li><span class="where">4층</span><p><strong><a href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000189.html">키디랜드</a></strong> 헬로키티 먼저, 치이카와 필수. 키티가 없으면 <a href="https://stores.sanrio.co.jp/8395200">2층 산리오</a>.</p></li><li><span class="where">3층</span><p><strong><a href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000044.html">유니클로</a></strong> 옷은 여기부터. 여권이 있으면 면세.</p></li><li><span class="where">2층</span><p><strong><a href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000416.html">GU</a></strong> 괜찮은 선물이 보일 때만. <strong><a href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000495.html">#C-pla</a></strong> 가챠 10~15분.</p></li><li><span class="where">지하 1층</span><p><strong><a href="https://www.jrkagoshimacity.com/floor/detail/index_cd-000063.html">미로엔</a></strong> 여유 있으면 귤차. 19:00에 닫아요.</p></li><li><span class="where">광장</span><p><strong><a href="https://www.jrkagoshimacity.com/newsevent/detail/index_cd-002426.html">크리스마스 마켓</a></strong> 18:45쯤. 먹거리는 17:00부터, 22:00까지.</p></li></ul><p>쇼핑백은 숙소에 두고 저녁으로. <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%20%E6%9C%AC%E9%A4%A8">아뮤플라자 지도</a> · <a href="#tax">면세 절차</a></p><details class="phrases"><summary>일본어 회화 · 7문장</summary><ul><li><span lang="ja">ハローキティのグッズはどこですか？</span><span class="yomi">하로 키티노 굿즈와 도코데스카?</span><span class="mean">헬로키티 굿즈는 어디예요?</span></li><li><span lang="ja">ちいかわのグッズはありますか？</span><span class="yomi">치이카와노 굿즈와 아리마스카?</span><span class="mean">치이카와 굿즈 있나요?</span></li><li><span lang="ja">プレゼント用に包んでもらえますか？</span><span class="yomi">프레젠토요니 츠츤데 모라에마스카?</span><span class="mean">선물용으로 포장해 줄 수 있나요?</span></li><li><span lang="ja">試着できますか？</span><span class="yomi">시차쿠 데키마스카?</span><span class="mean">입어 봐도 되나요?</span></li><li><span lang="ja">免税できますか？</span><span class="yomi">멘제이 데키마스카?</span><span class="mean">면세 되나요?</span></li><li><span lang="ja">みかんのお茶はありますか？</span><span class="yomi">미칸노 오차와 아리마스카?</span><span class="mean">귤차 있나요?</span></li><li><span lang="ja">ホットワインをひとつください。</span><span class="yomi">홋토 와인오 히토츠 쿠다사이.</span><span class="mean">따뜻한 와인 하나 주세요.</span></li></ul></details></div>
               </details>
             </li>
             <li>
@@ -523,7 +565,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
             </li>
             <li>
               <details class="stop" data-step="tue-desk">
-                <summary><span class="step-time">공항 도착 후</span><span class="step-title">귀국편 체크인</span></summary>
+                <summary><span class="step-time">공항에서</span><span class="step-title">귀국편 체크인</span></summary>
                 <div class="stop-body"><p class="route-hint">공항버스에서 내려 ‘国際線’ 표지를 따라 국제선 1층으로 가세요. 면세 구매품은 반출 확인을 마친 뒤 위탁하세요. 항공사 카운터에서 체크인하세요.</p><ul class="task-lines"><li>카운터는 보통 출발 2시간~2시간 30분 전에 열고 60분 전에 마감해요.</li></ul><div class="actions"><a class="action" href="https://www.koj-ab.co.jp/kr/spend-international.html">국제선 터미널 안내</a><a class="action" href="#tax">면세품 절차</a></div><details class="phrases"><summary>일본어 회화 · 3문장</summary><ul><li><span lang="ja">免税品の確認をお願いします。</span><span class="yomi">멘제이힌노 카쿠닌오 오네가이시마스.</span><span class="mean">면세품 확인 부탁해요.</span></li><li><span lang="ja">この荷物を預けます。</span><span class="yomi">코노 니모츠오 아즈케마스.</span><span class="mean">이 짐 부칠게요.</span></li><li><span lang="ja">窓側の席をお願いします。</span><span class="yomi">마도가와노 세키오 오네가이시마스.</span><span class="mean">창가 자리 부탁해요. (통로는 通路側 츠로가와)</span></li></ul></details></div>
               </details>
             </li>
@@ -535,7 +577,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
             </li>
             <li>
               <details class="stop" data-step="tue-gate">
-                <summary><span class="step-time">출발 40분 전</span><span class="step-title">탑승구 도착</span></summary>
+                <summary><span class="step-time">40분 전</span><span class="step-title">출발 40분 전, 탑승구 도착</span></summary>
                 <div class="stop-body"><p class="route-hint">국제선 2층 출국심사를 지나 전광판에서 게이트 번호를 확인하고 바로 이동하세요.</p><div class="actions"><a class="action" href="https://www.koj-ab.co.jp/kr/floor-map-int.html">국제선 층별 안내</a></div></div>
               </details>
             </li></ol>
@@ -571,7 +613,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
               <h3>오조라 식당 · 아마미 게이한</h3><ul class="task-lines"><li>수속이 일찍 끝났을 때 국내선 2층. 출발 1시간 전까지 국제선 2층으로.</li><li>늦으면 보안검색 먼저. 출국대합실 소라테라스 카페.</li></ul><div class="actions"><a class="action" href="https://www.koj-ab.co.jp/shops/ozorashokudo.html">오조라 위치·메뉴</a><a class="action" href="https://www.koj-ab.co.jp/shops/8d58fcb0003e61d87c0407650963d3149a461a32.html">대안 · 소라테라스</a></div><details class="meal-backup" data-meal="tue-dinner"><summary>다른 곳에서 먹기 · 2곳</summary><ol><li><strong>야마카타야 공항식당</strong><p class="order">바삭한 면에 소스를 얹은 야키소바</p><p>오조라와 같은 국내선 2층 일반구역. 줄이 짧고 출발 1시간 전까지 국제선에 돌아갈 수 있을 때만 들르세요.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E5%BD%A2%E5%B1%8B%E9%A3%9F%E5%A0%82+%E3%82%A8%E3%82%A2%E3%83%9D%E3%83%BC%E3%83%88%E5%BA%97+%E9%B9%BF%E5%85%90%E5%B3%B6%E7%A9%BA%E6%B8%AF+%E5%9B%BD%E5%86%85%E7%B7%9A2%E9%9A%8E" class="action" aria-label="야마카타야 공항식당 지도">지도</a><a href="https://www.koj-ab.co.jp/shops/yamakataya-shokudo.html" class="action" aria-label="야마카타야 공항식당 매장 안내">매장 안내</a></div></li><li><strong>소라테라스 국제선 식당</strong><p class="order">사쓰마아게 우동</p><p>국제선 2층 보안검색 전. 국내선에 갈 시간이 부족할 때 여기서 먹으세요. 검색 줄이 길면 바로 출국심사로 가세요.</p><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=SORA+TERRACE+%E9%B9%BF%E5%85%90%E5%B3%B6%E7%A9%BA%E6%B8%AF%E5%BA%97+%E5%9B%BD%E9%9A%9B%E7%B7%9A2%E9%9A%8E+%E5%87%BA%E5%9B%BD%E5%89%8D" class="action" aria-label="소라테라스 국제선 식당 지도">지도</a><a href="https://www.koj-ab.co.jp/shops/sora-terrace.html" class="action" aria-label="소라테라스 국제선 식당 매장 안내">매장 안내</a></div></li></ol></details></li></ul></section></div>
     </section><section class="view" id="maps" data-view aria-labelledby="maps-title">
       <h2 class="screen-title" id="maps-title">지도</h2>
-      <div class="card-grid"><section class="panel"><h2>공항버스</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E3%83%93%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA11">추오 공항버스</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%208%E7%95%AA%E3%83%90%E3%82%B9%E3%81%AE%E3%82%8A%E3%81%B0">공항 지도</a></div></section><section class="panel"><h2>1일차 · 덴몬칸</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AD%9A%E4%BA%BA%E5%B3%B6%E3%81%98%E3%82%93%E3%81%B9%E3%81%88%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA18-3">진베에 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%B6%E3%81%AE%E3%81%98%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA4-29-63">야노지 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%AA%E3%81%A8%E5%A4%A7%E9%80%9A%E3%82%8A%E5%85%AC%E5%9C%92%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%98%93%E5%B1%85%E7%94%BA">공원</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%B1%B1%E4%B9%8B%E5%8F%A3%E7%94%BA12-15">돈키호테</a></div></section><section class="panel"><h2>2일차 · 사쿠라지마·덴몬칸</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%20%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9C%AC%E6%B8%AF%E6%96%B0%E7%94%BA4-1">가고시마항</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%9C%E5%B3%B6%E6%B8%AF%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%A1%9C%E5%B3%B6%E6%A8%AA%E5%B1%B1%E7%94%BA61-4">사쿠라지마항</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%9C%E5%B3%B6%E3%83%93%E3%82%B8%E3%82%BF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%A1%9C%E5%B3%B6%E6%A8%AA%E5%B1%B1%E7%94%BA1722-29">비지터센터</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B9%AF%E4%B9%8B%E5%B9%B3%E5%B1%95%E6%9C%9B%E6%89%80%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%A1%9C%E5%B3%B6%E5%B0%8F%E6%B1%A0%E7%94%BA1025">유노히라 전망대</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%B5%E3%81%8F%E3%82%8D%E3%81%AE%E5%91%B3%20%E6%97%AC%20%E7%81%AB%E3%81%AE%E5%B3%B6%E3%82%81%E3%81%90%E3%81%BF%E9%A4%A8%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%A1%9C%E5%B3%B6%E6%A8%AA%E5%B1%B1%E7%94%BA1722-48">슌</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%96%87%E9%A4%A8%20%E5%90%BE%E6%84%9B%E4%BA%BA%20%E6%9C%AC%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA9-14">와카나</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%BF%E6%B2%B3%E5%B1%8B%20%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E7%94%BA3-15">스루가야 가챠</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%BB%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9%E5%A4%A9%E6%96%87%E9%A4%A8%20%E3%82%AC%E3%83%81%E3%83%A3%E3%82%AC%E3%83%81%E3%83%A3%E3%81%AE%E6%A3%AE">센테라스 가챠</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%96%87%E9%A4%A8%E3%82%80%E3%81%98%E3%82%83%E3%81%8D%20%E6%9C%AC%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%8D%83%E6%97%A5%E7%94%BA5-8">무자키 본점</a></div></section><section class="panel"><h2>3일차 · 추오역·온천</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA1-1">아뮤플라자</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%95%E3%81%A4%E3%81%BE%E4%B9%83%E6%B9%AF%20%E5%9F%8E%E5%B1%B1%E3%83%9B%E3%83%86%E3%83%AB%E9%B9%BF%E5%85%90%E5%B3%B6%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%96%B0%E7%85%A7%E9%99%A2%E7%94%BA41-1">시로야마 온천</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BE%E3%81%88%E3%82%8F%E3%82%8A%E5%B1%8B%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%8D%83%E6%97%A5%E7%94%BA15-1">마에와리야 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%94%E3%81%A3%E3%81%BE%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E5%B1%8B%E5%8F%B0%E6%9D%91%20%E3%83%90%E3%82%B9%E3%83%81%E3%82%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA11">야타이무라</a></div></section><section class="panel"><h2>4일차 · 귀국</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%96%E3%81%BC%E3%82%93%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E9%A7%85%E5%BA%97%20AMU%20WE%202%E9%9A%8E%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82">자본라멘</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E3%83%93%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA11">추오 공항버스</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%208%E7%95%AA%E3%83%90%E3%82%B9%E3%81%AE%E3%82%8A%E3%81%B0">공항 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%82%84%E3%81%92%E6%A8%AA%E4%B8%81%20%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E9%A7%85">미야게요코초</a></div></section></div>
+      <div class="card-grid"><section class="panel"><h2>1일차 · 도착·덴몬칸</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%208%E7%95%AA%E3%83%90%E3%82%B9%E3%81%AE%E3%82%8A%E3%81%B0">공항 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AD%9A%E4%BA%BA%E5%B3%B6%E3%81%98%E3%82%93%E3%81%B9%E3%81%88%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA18-3">진베에 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%B6%E3%81%AE%E3%81%98%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA4-29-63">야노지 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%81%AA%E3%81%A8%E5%A4%A7%E9%80%9A%E3%82%8A%E5%85%AC%E5%9C%92%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%98%93%E5%B1%85%E7%94%BA">공원</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%B1%B1%E4%B9%8B%E5%8F%A3%E7%94%BA12-15">돈키호테</a></div></section><section class="panel"><h2>2일차 · 사쿠라지마·덴몬칸</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%9C%E5%B3%B6%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%20%E9%B9%BF%E5%85%90%E5%B3%B6%E6%B8%AF%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9C%AC%E6%B8%AF%E6%96%B0%E7%94%BA4-1">가고시마항</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%9C%E5%B3%B6%E6%B8%AF%E3%83%95%E3%82%A7%E3%83%AA%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%A1%9C%E5%B3%B6%E6%A8%AA%E5%B1%B1%E7%94%BA61-4">사쿠라지마항</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A1%9C%E5%B3%B6%E3%83%93%E3%82%B8%E3%82%BF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%A1%9C%E5%B3%B6%E6%A8%AA%E5%B1%B1%E7%94%BA1722-29">비지터센터</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B9%AF%E4%B9%8B%E5%B9%B3%E5%B1%95%E6%9C%9B%E6%89%80%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%A1%9C%E5%B3%B6%E5%B0%8F%E6%B1%A0%E7%94%BA1025">유노히라 전망대</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%B5%E3%81%8F%E3%82%8D%E3%81%AE%E5%91%B3%20%E6%97%AC%20%E7%81%AB%E3%81%AE%E5%B3%B6%E3%82%81%E3%81%90%E3%81%BF%E9%A4%A8%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%A1%9C%E5%B3%B6%E6%A8%AA%E5%B1%B1%E7%94%BA1722-48">슌</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%96%87%E9%A4%A8%20%E5%90%BE%E6%84%9B%E4%BA%BA%20%E6%9C%AC%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%9D%B1%E5%8D%83%E7%9F%B3%E7%94%BA9-14">와카나</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%BF%E6%B2%B3%E5%B1%8B%20%E5%A4%A9%E6%96%87%E9%A4%A8%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E7%94%BA3-15">스루가야 가챠</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%BB%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9%E5%A4%A9%E6%96%87%E9%A4%A8%20%E3%82%AC%E3%83%81%E3%83%A3%E3%82%AC%E3%83%81%E3%83%A3%E3%81%AE%E6%A3%AE">센테라스 가챠</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%96%87%E9%A4%A8%E3%82%80%E3%81%98%E3%82%83%E3%81%8D%20%E6%9C%AC%E5%BA%97%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%8D%83%E6%97%A5%E7%94%BA5-8">무자키 본점</a></div></section><section class="panel"><h2>3일차 · 추오역·온천</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%9F%E3%83%A5%E3%83%97%E3%83%A9%E3%82%B6%E9%B9%BF%E5%85%90%E5%B3%B6%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA1-1">아뮤플라자</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%95%E3%81%A4%E3%81%BE%E4%B9%83%E6%B9%AF%20%E5%9F%8E%E5%B1%B1%E3%83%9B%E3%83%86%E3%83%AB%E9%B9%BF%E5%85%90%E5%B3%B6%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E6%96%B0%E7%85%A7%E9%99%A2%E7%94%BA41-1">시로야마 온천</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BE%E3%81%88%E3%82%8F%E3%82%8A%E5%B1%8B%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%8D%83%E6%97%A5%E7%94%BA15-1">마에와리야 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%94%E3%81%A3%E3%81%BE%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E5%B1%8B%E5%8F%B0%E6%9D%91%20%E3%83%90%E3%82%B9%E3%83%81%E3%82%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA11">야타이무라</a></div></section><section class="panel"><h2>4일차 · 귀국</h2><div class="actions"><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%96%E3%81%BC%E3%82%93%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E9%A7%85%E5%BA%97%20AMU%20WE%202%E9%9A%8E%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82">자본라멘</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%E3%83%93%E3%83%AB%20%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E4%B8%AD%E5%A4%AE%E7%94%BA11">추오 공항버스</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%208%E7%95%AA%E3%83%90%E3%82%B9%E3%81%AE%E3%82%8A%E3%81%B0">공항 지도</a><a class="action map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BF%E3%82%84%E3%81%92%E6%A8%AA%E4%B8%81%20%E9%B9%BF%E5%85%90%E5%B3%B6%E4%B8%AD%E5%A4%AE%E9%A7%85">미야게요코초</a></div></section></div>
       <p class="quiet">지도와 도보 길찾기는 인터넷 연결이 필요해요.</p>
     </section>
     <section class="view" id="travel" data-view aria-labelledby="travel-title">
@@ -867,17 +909,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   const splitView = matchMedia("(min-width: 42rem), (min-width: 34rem) and (orientation: landscape) and (max-height: 30rem)");
 
-  function positionStep(day, index) {
-    const stage = day.querySelector(".current-step");
-    const parent = splitView.matches ? day.querySelector(".day-layout") : day.querySelector(".timeline").children[index];
-    if (parent && stage.parentElement !== parent) parent.append(stage);
+  const root = document.documentElement;
+  let stepOpen = false;
+
+  function setStepOpen(open) {
+    stepOpen = open;
+    root.classList.toggle("step-open", open && !views[0].hidden);
   }
 
-  splitView.addEventListener("change", () => {
-    for (const day of days) {
-      if (cursors.has(day.id)) positionStep(day, cursors.get(day.id));
-    }
-  });
+  function remember(key, open) {
+    const state = {key, open};
+    try {
+      if (open && !stepOpen) history.pushState(state, "");
+      else history.replaceState(state, "");
+    } catch { /* 저장이 막힌 환경에서는 화면만 바꾼다 */ }
+  }
+
+  function selectStep(day, index) {
+    const stop = day.querySelectorAll(".stop")[index];
+    if (!stop) return;
+    const open = stepOpen || !splitView.matches;
+    remember(stop.dataset.step, open);
+    setStepOpen(open);
+    renderStep(day, index, true);
+  }
+
+  function closeStep() {
+    if (history.state?.open) history.back();
+    else setStepOpen(false);
+  }
+
+  function rememberedStep() {
+    const key = history.state?.key;
+    const stop = key && document.querySelector('.stop[data-step="' + key + '"]');
+    if (!stop) return null;
+    const day = stop.closest("[data-day]");
+    return {day, index: [...day.querySelectorAll(".stop")].indexOf(stop)};
+  }
 
   function renderStep(day, index, follow) {
     const stops = [...day.querySelectorAll(".stop")];
@@ -885,7 +953,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const stage = day.querySelector(".current-step");
     const stop = stops[index];
     if (!stop) return;
-    positionStep(day, index);
     cursors.set(day.id, index);
     const key = stop.dataset.step;
     const done = completed.has(key);
@@ -898,23 +965,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const controls = document.createElement("div");
     controls.className = "controls";
 
-    const prev = makeButton("이전", "", () => renderStep(day, index - 1, "focus"));
+    const prev = makeButton("이전", "", () => selectStep(day, index - 1));
     prev.disabled = index === 0;
-    const next = makeButton("다음", "", () => renderStep(day, index + 1, "focus"));
+    const next = makeButton("다음", "", () => selectStep(day, index + 1));
     next.disabled = index === stops.length - 1;
     const finishLabel = done ? "완료 취소" : next.disabled ? "완료" : "완료하고 다음";
     const finish = makeButton(finishLabel, "finish", () => {
       if (done) completed.delete(key);
       else completed.add(key);
       save();
-      if (!done && !next.disabled) renderStep(day, index + 1, "focus");
+      if (!done && !next.disabled) selectStep(day, index + 1);
       else {
         renderStep(day, index);
         stage.querySelector(".finish").focus({preventScroll: true});
       }
     });
     controls.append(prev, finish, next);
-    stage.replaceChildren(time, title, content, controls);
+    const position = document.createElement("div");
+    position.className = "step-bar";
+    const count = document.createElement("span");
+    count.textContent = (index + 1) + " / " + stops.length;
+    position.append(makeButton("목록으로", "to-list", closeStep), count);
+    stage.replaceChildren(position, time, title, content, controls);
 
     stops.forEach((entry, i) => {
       const isDone = completed.has(entry.dataset.step);
@@ -923,16 +995,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       else buttons[i].removeAttribute("aria-current");
     });
     const status = day.querySelector("[data-progress]");
-    const count = stops.filter(entry => completed.has(entry.dataset.step)).length;
-    status.textContent = count + "/" + stops.length + " 완료";
+    const finished = stops.filter(entry => completed.has(entry.dataset.step)).length;
+    status.textContent = finished + "/" + stops.length + " 완료";
     if (follow) {
-      const focusTarget = splitView.matches ? title : buttons[index];
-      const scrollTarget = splitView.matches ? stage : buttons[index];
-      focusTarget.focus({preventScroll: true});
-      if (scrollTarget.getBoundingClientRect().top < 0 ||
-          controls.getBoundingClientRect().bottom > bar.getBoundingClientRect().top) {
-        scrollTarget.scrollIntoView({block: "start"});
-      }
+      title.focus({preventScroll: true});
+      if (!splitView.matches) window.scrollTo(0, 0);
+      else if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({block: "start"});
     }
   }
 
@@ -940,7 +1008,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const stage = day.querySelector(".current-step");
     day.querySelectorAll(".stop").forEach((stop, index) => {
       const summary = stop.querySelector("summary");
-      const button = makeButton("", "step-button", () => renderStep(day, index, "scroll"));
+      const button = makeButton("", "step-button", () => selectStep(day, index));
       const marker = document.createElement("span");
       marker.className = "checkmark";
       button.append(...[...summary.children].map(piece => piece.cloneNode(true)), marker);
@@ -964,7 +1032,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const target = document.getElementById(id);
     const view = target?.closest("[data-view]") || views[0];
     const requested = target?.closest("[data-day]");
+    const resumed = view === views[0] ? rememberedStep() : null;
     if (requested) selectedDay = requested;
+    else if (resumed) selectedDay = resumed.day;
     views.forEach(panel => panel.hidden = panel !== view);
 
     for (const anchor of bar.querySelectorAll("a")) {
@@ -978,8 +1048,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     days.forEach(day => day.hidden = day !== selectedDay);
     if (view === views[0]) {
       const firstPending = [...selectedDay.querySelectorAll(".stop")].findIndex(stop => !completed.has(stop.dataset.step));
-      renderStep(selectedDay, cursors.get(selectedDay.id) ?? Math.max(0, firstPending));
+      renderStep(selectedDay, resumed?.day === selectedDay ? resumed.index : cursors.get(selectedDay.id) ?? Math.max(0, firstPending));
     }
+    setStepOpen(Boolean(resumed?.day === selectedDay && history.state?.open));
     const foodDay = target?.closest("#food .panel");
     if (view.id === "food") {
       const key = foodDay?.id || "menu-" + selectedDay.id;
@@ -1006,12 +1077,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   storageNotice.hidden = storageAvailable;
   route(hashId(), Boolean(location.hash));
   window.addEventListener("hashchange", () => route(hashId(), true));
+  window.addEventListener("popstate", () => route(hashId(), false));
   document.addEventListener("click", event => {
     const anchor = event.target.closest('a[href^="#"]');
     if (!anchor || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const id = anchor.getAttribute("href").slice(1);
     if (!document.getElementById(id)) return;
     event.preventDefault();
+    if (id === views[0].id && stepOpen && !views[0].hidden && !splitView.matches) { closeStep(); return; }
     if (hashId() !== id) {
       try { history.pushState(null, "", "#" + id); }
       catch { location.hash = id; }
