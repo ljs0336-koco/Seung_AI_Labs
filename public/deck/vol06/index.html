@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Borrowed Shoes</title>
+<title>The Thinking Gap</title>
 <link rel="canonical" href="https://ljs0336-koco.github.io/Seung_AI_Labs/deck/vol06/">
-<meta property="og:title" content="The Borrowed Shoes · Vol.06">
+<meta property="og:title" content="The Thinking Gap · Vol.06">
 <meta property="og:description" content="시험은 무엇을 증명하는가 · Seung AI Labs">
 <meta property="og:url" content="https://ljs0336-koco.github.io/Seung_AI_Labs/deck/vol06/">
-<meta name="description" content="AI &amp; Learning Vol.06 — 빌린 답과 빌린 과정, 되묻는 시험. 시험은 무엇을 증명하는가. 10쪽 에디토리얼.">
+<meta name="description" content="AI &amp; Learning Vol.06 — AI는 사람을 키우는 발판인가, 생각하는 힘을 잃게 하는가. 시험은 무엇을 증명하는가. 10쪽 에디토리얼.">
 
 <!-- Fonts: Playfair Display (표지 타이틀·용어) · Noto Serif KR (제목·본문 세리프) · Pretendard (본문·라벨) · Inter (숫자·폴리오) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -805,11 +805,11 @@ ol,ul{list-style:none}
 .v6-adults{margin-top:28px;padding:28px 34px}
 
 /* ==========================================================================
-   Vol.06 전용 — 신발 자국, 재는 것 표, 채용 띠, 보지 않고 설명하기, 되묻는 시험
+   Vol.06 전용 — 발판 표지, 재는 것 표, 채용 띠, 보지 않고 설명하기, 되묻는 시험
    ========================================================================== */
-.cover-art--shoes{opacity:.26}
-.cover-art--shoes .on path{fill:currentColor}
-.cover-art--shoes .off path{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:7 7}
+.cover-art--steps{opacity:.26}
+.cover-art--steps .on *{fill:currentColor}
+.cover-art--steps .off *{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:7 7}
 #slide-2 .pull p{text-wrap:balance}
 #slide-3 .v6-big--top strong{font-size:112px}
 #slide-3 .v6-take{font-size:26px}
@@ -874,8 +874,8 @@ ol,ul{list-style:none}
 .v6-pair small{font-size:24px}
 .v6-pair span{display:block;margin-top:4px;font:500 16px/1.4 var(--f-sans);color:var(--ink-3)}
 #slide-9 .v6-imp{margin-top:22px}
-#slide-10 .v6-final{font-size:46px;margin:36px 0 34px}
-#slide-10 .v6-habits li{padding:30px 0}
+#slide-10 .v6-final{font-size:46px;margin:26px 0 18px}
+#slide-10 .v6-habits li{padding:26px 0}
 #slide-10 .v6-habits h3{font-size:32px}
 #slide-10 .v6-habits p{font-size:22px}
 #slide-10 .v6-habits .n{font:600 20px/1.6 var(--f-sans);letter-spacing:.04em}
@@ -924,12 +924,12 @@ ol,ul{list-style:none}
      ====================================================================== -->
 <section class="slide is-active" id="slide-1" aria-roledescription="slide" aria-label="01 / 10 — 표지">
   <div class="sheet">
-    <div class="cover-art cover-art--shoes" aria-hidden="true">
+    <div class="cover-art cover-art--steps" aria-hidden="true">
       <svg viewBox="0 0 800 600" preserveAspectRatio="xMaxYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs><pattern id="dots-v6" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="1.6" fill="currentColor"/></pattern></defs>
         <rect x="96" y="32" width="704" height="544" fill="url(#dots-v6)"/>
-        <path d="M 330,520 H 450 V 420 H 570 V 320 H 690 V 220 H 800" stroke="currentColor" stroke-width="3"/>
-        <g class="on" transform="translate(392,456) rotate(12)"><path d="M 0,-44 C 20,-44 25,-22 21,-2 C 19,9 -15,11 -18,0 C -25,-22 -18,-44 0,-44 Z"/><path d="M -13,18 C -4,13 10,12 16,16 C 20,34 14,46 2,46 C -11,46 -17,34 -13,18 Z"/></g><g class="on" transform="translate(512,356) rotate(12)"><path d="M 0,-44 C 20,-44 25,-22 21,-2 C 19,9 -15,11 -18,0 C -25,-22 -18,-44 0,-44 Z"/><path d="M -13,18 C -4,13 10,12 16,16 C 20,34 14,46 2,46 C -11,46 -17,34 -13,18 Z"/></g><g class="on" transform="translate(632,256) rotate(12)"><path d="M 0,-44 C 20,-44 25,-22 21,-2 C 19,9 -15,11 -18,0 C -25,-22 -18,-44 0,-44 Z"/><path d="M -13,18 C -4,13 10,12 16,16 C 20,34 14,46 2,46 C -11,46 -17,34 -13,18 Z"/></g><g class="off" transform="translate(744,150) rotate(12)"><path d="M 0,-44 C 20,-44 25,-22 21,-2 C 19,9 -15,11 -18,0 C -25,-22 -18,-44 0,-44 Z"/><path d="M -13,18 C -4,13 10,12 16,16 C 20,34 14,46 2,46 C -11,46 -17,34 -13,18 Z"/></g>
+        <g class="on"><rect x="290" y="500" width="112" height="16"/><rect x="410" y="404" width="112" height="16"/><rect x="530" y="308" width="112" height="16"/><circle cx="346" cy="486" r="14"/><circle cx="466" cy="380" r="24"/><circle cx="586" cy="272" r="36"/></g>
+        <g class="off"><rect x="650" y="212" width="112" height="16"/><circle cx="706" cy="161" r="49"/></g>
       </svg>
     </div>
 
@@ -940,9 +940,9 @@ ol,ul{list-style:none}
 
     <div class="cover-core">
       <div class="tag-row"><span class="chip">시험 · 생성형 AI</span><span class="line"></span></div>
-      <h1 class="cover-title">The Borrowed Shoes</h1>
+      <h1 class="cover-title">The Thinking<br>Gap</h1>
       <p class="cover-sub">시험은 무엇을 증명하는가</p>
-      <p class="cover-deck">답도 과정도 빌릴 수 있는 시대, 시험이 확인해야 할 것.</p>
+      <p class="cover-deck">AI는 사람을 키우는 발판인가, 생각하는 힘을 잃게 하는가.</p>
     </div>
 
     <div class="cover-bottom">
@@ -951,7 +951,7 @@ ol,ul{list-style:none}
         <ol>
           <li><span>Part 1</span>결과<em>드러난 부정행위 · 정답이 있는 감상 · 숙제와 시험</em></li>
           <li><span>Part 2</span>사람<em>되물으면 드러난다 · 보지 않고 설명하기</em></li>
-          <li><span>Part 3</span>과정<em>빌린 과정 · 되묻는 시험 · 남는 질문</em></li>
+          <li><span>Part 3</span>과정<em>맡긴 과정 · 되묻는 시험 · 남는 질문</em></li>
         </ol>
       </div>
       <div class="ledger">
@@ -988,10 +988,10 @@ ol,ul{list-style:none}
         <h2 class="headline">왜 지금,<br><em>시험</em>인가</h2>
         <div class="prose">
           <p class="dropcap">문제지를 찍어 보내면 답이 돌아온다. 2026년 11월, 세무사시험 수석 합격자가 초소형 카메라와 생성형 AI로 부정행위를 했다고 시인했다. 며칠 뒤 수능에서는 모든 수험생의 안경이 점검 대상이 됐다. <b>부정행위를 막는 기술에 관심이 쏠릴수록, 시험이 무엇을 증명하는지는 뒤로 밀린다.</b></p>
-          <p>보고서는 모두 그럴듯하고, 숙제는 모두 말끔하다. 결과물만 보고는 실력을 알 수 없다면, 실력은 어디서 드러나는가. 이번 호는 <b>결과, 사람, 과정</b>을 차례로 살핀다.</p>
+          <p>AI를 쓰며 실력이 는 사람과 AI에 맡기기만 한 사람이, 결과물에서는 똑같아 보인다. <b>시험이 확인해야 할 것은 그 차이다.</b> 이번 호는 결과, 사람, 과정을 차례로 살핀다.</p>
         </div>
         <blockquote class="pull">
-          <p>AI와 만든 결과물은 딛고 올라설 발판인가, 발에 맞지 않는 신발인가.</p>
+          <p>AI는 사람을 키우는 발판인가, 생각하는 힘을 잃게 하는가.</p>
           <cite>이번 호의 질문</cite>
         </blockquote>
       </article>
@@ -1003,7 +1003,7 @@ ol,ul{list-style:none}
         <div class="part-head"><span class="caps">Part 2</span><span>사람</span><span class="status">06 — 07</span></div>
         <ol class="toc"><li><span class="n">04</span><h4>되물으면 드러난다</h4><span class="leader"></span><span class="pg">06</span></li><li><span class="n">05</span><h4>보지 않고 설명하기</h4><span class="leader"></span><span class="pg">07</span></li></ol>
         <div class="part-head"><span class="caps">Part 3</span><span>과정</span><span class="status">08 — 10</span></div>
-        <ol class="toc"><li><span class="n">06</span><h4>빌린 과정</h4><span class="leader"></span><span class="pg">08</span></li><li><span class="n">07</span><h4>되묻는 시험</h4><span class="leader"></span><span class="pg">09</span></li><li><span class="n">08</span><h4>남는 질문과 출처</h4><span class="leader"></span><span class="pg">10</span></li></ol>
+        <ol class="toc"><li><span class="n">06</span><h4>맡긴 과정</h4><span class="leader"></span><span class="pg">08</span></li><li><span class="n">07</span><h4>되묻는 시험</h4><span class="leader"></span><span class="pg">09</span></li><li><span class="n">08</span><h4>남는 질문과 출처</h4><span class="leader"></span><span class="pg">10</span></li></ol>
       </nav>
     </div>
 
@@ -1136,9 +1136,10 @@ ol,ul{list-style:none}
             <strong>80<small>%</small></strong>
             <p>AI를 쓴 학생의 약 80%는 숙제 점수가 유난히 높고 걸린 시간은 유난히 짧았다. 연구진은 숙제를 통째로 맡긴 것으로 봤다. 시험 점수 하락도 이 학생들에게 몰렸다.</p>
           </div>
-          <p class="v6-take">AI를 쓰면서도 숙제 시간을 줄이지 않은 학생은 점수가 조금만 떨어졌다.</p>
+          <p class="v6-take">AI를 쓰면서도 숙제 시간을 줄이지 않은 학생은 점수가 조금만 떨어졌다. AI를 쓰는 방식에 따라 결과가 갈렸다.</p>
+          <p class="v6-note">AI로 더 많이 배운 경우도 있다. 하버드대 물리 수업의 실험에서, 교수진이 풀이 단계를 넣어 설계한 AI 튜터로 배운 학생은 교실 수업보다 짧은 시간에 더 많이 배웠다. 수업 직후에 잰 결과다.</p>
           <p class="v6-lede v6-lede--sm">온전히 이해하지 못한 결과물은 파일로 남아도 기억에는 남지 않는다. <b>자기 맥락을 담지 못한 글은, 이름을 적어도 자기 글이 아니다.</b></p>
-          <p class="v6-note">학생마다 AI를 쓰기 시작한 시점이 다르다는 점을 이용한 추정치이며, 실험 결과는 아니다. 숙제를 맡겼는지는 점수와 시간으로 짐작했다.</p>
+          <p class="v6-note">중국 기록은 AI를 쓰기 시작한 시점의 차이를 이용한 추정치이며, 실험 결과는 아니다.</p>
         </div>
       </div>
 
@@ -1150,7 +1151,7 @@ ol,ul{list-style:none}
 
     <footer class="folio">
       <span><b>05</b>숙제와 시험 사이</span>
-      <span class="src">출처: Strömberg, Lei &amp; Wu (2026), CEPR DP 21577 · 저자 해설: VoxChina (2026.10)</span>
+      <span class="src">출처: Strömberg, Lei &amp; Wu (2026), CEPR DP 21577 · 저자 해설: VoxChina (2026.10) · Kestin et al. (2025), Scientific Reports</span>
       <span class="pg">05 / 10</span>
     </footer>
   </div>
@@ -1227,7 +1228,7 @@ ol,ul{list-style:none}
       <ol class="v6-steps-row">
         <li><span class="v6-step-k">1 · 믿음</span><b>안다고 여긴다</b><em>결과물이 눈앞에 있다</em></li>
         <li><span class="v6-step-k">2 · 시도</span><b>보지 않고 말해 본다</b><em>화면도 대본도 없다</em></li>
-        <li class="v6-step-hot"><span class="v6-step-k">3 · 발견</span><b>막히는 곳이 보인다</b><em>아직 빌린 지식이다</em></li>
+        <li class="v6-step-hot"><span class="v6-step-k">3 · 발견</span><b>막히는 곳이 보인다</b><em>아직 자기 지식이 아니다</em></li>
         <li><span class="v6-step-k">4 · 이해</span><b>다시 배워 채운다</b><em>비로소 자기 것이 된다</em></li>
       </ol>
 
@@ -1239,7 +1240,7 @@ ol,ul{list-style:none}
         <aside class="v6-panel">
           <span class="label">강의의 경우</span>
           <h3>자료는 함께 만들어도,<br>강단에는 혼자 선다</h3>
-          <p>강의 자료는 AI와 함께 만들 수 있다. 그러나 강의까지 맡길 수는 없다. 대본을 읽지 않고 처음부터 끝까지 설명할 수 있을 때, 그 내용은 비로소 강의하는 사람의 것이 된다.</p>
+          <p>강의 자료는 AI와 함께 만들 수 있다. 그러나 강의까지 맡길 수는 없다. 대본을 읽지 않고 처음부터 끝까지 설명할 수 있을 때, 그 내용은 비로소 강의하는 사람의 것이 된다. <b>그때 AI는 발판이 된다.</b></p>
         </aside>
       </div>
     </div>
@@ -1253,9 +1254,9 @@ ol,ul{list-style:none}
 </section>
 
 <!-- ======================================================================
-     08 · 빌린 과정
+     08 · 맡긴 과정
      ====================================================================== -->
-<section class="slide" id="slide-8" aria-roledescription="slide" aria-label="08 / 10 — 빌린 과정">
+<section class="slide" id="slide-8" aria-roledescription="slide" aria-label="08 / 10 — 맡긴 과정">
   <div class="sheet">
     <header class="masthead">
       <div class="grp"><span class="sq"></span><span>AI &amp; Learning</span><span class="sep">|</span><strong class="caps">Vol. 06</strong></div>
@@ -1263,8 +1264,8 @@ ol,ul{list-style:none}
     </header>
     <div class="v6">
       <div class="title-block">
-        <div class="kicker"><span class="sq"></span><span class="num">06</span>빌린 과정</div>
-        <h2 class="headline">과정마저, <em>빌릴 수 있다</em></h2>
+        <div class="kicker"><span class="sq"></span><span class="num">06</span>맡긴 과정</div>
+        <h2 class="headline">과정마저, <em>맡길 수 있다</em></h2>
         <p class="deck">결과물을 믿기 어렵다면 과정을 보자는 말이 나온다. 그러나 AI는 과정도 돕고, 과정의 기록까지 만들 수 있다.</p>
       </div>
 
@@ -1299,7 +1300,7 @@ ol,ul{list-style:none}
     </div>
 
     <footer class="folio">
-      <span><b>08</b>빌린 과정</span>
+      <span><b>08</b>맡긴 과정</span>
       <span class="src">출처: Condrey (2026), arXiv 2601.17280 · 한국교육과정평가원 ‘교육데이터 톡톡’ 7호, 한국교육신문 보도 (2026.9)</span>
       <span class="pg">08 / 10</span>
     </footer>
@@ -1378,10 +1379,11 @@ ol,ul{list-style:none}
       <div class="v6-cols v6-cols--end">
         <div class="v6-col">
           <div class="kicker"><span class="sq"></span><span class="num">08</span>남는 질문</div>
-          <p class="v6-final">AI와 함께 만든 결과물은<br>한 단계 올라서게 한 <em>발판</em>이었는가,<br>발에 맞지 않는 <em>신발</em>이었는가.</p>
+          <p class="v6-final">AI를 쓴 뒤에,<br>혼자 할 수 있는 일이<br><em>늘었는가, 줄었는가.</em></p>
+          <p class="v6-lede v6-lede--sm">늘었다면 AI는 성장의 발판이었다.<br>줄었다면 생각하는 힘까지 AI에 맡긴 것이다.</p>
           <ol class="v6-habits">
             <li><span class="n">결과</span><div><h3>한 번 더 묻는다</h3><p>제출하기 전에, 완성한 결과물에 질문 하나를 던진다.</p></div></li>
-            <li><span class="n">사람</span><div><h3>보지 않고 말한다</h3><p>설명이 막히는 곳이, 아직 빌려 쓰는 곳이다.</p></div></li>
+            <li><span class="n">사람</span><div><h3>보지 않고 말한다</h3><p>설명이 막히는 곳이, 아직 배우지 못한 곳이다.</p></div></li>
             <li><span class="n">과정</span><div><h3>이유를 되묻는다</h3><p>누가 썼는지보다, 왜 이 방법을 골랐는지 묻는다.</p></div></li>
           </ol>
         </div>
@@ -1391,7 +1393,7 @@ ol,ul{list-style:none}
           <ol>
             <li><b>03</b> <a href="https://www.gov.uk/government/statistics/malpractice-in-gcse-as-and-a-level-summer-2025-exam-series">Ofqual (2025.12)</a> · <a href="https://www.edpl.co.kr/news/articleView.html?idxno=22121">교육플러스 (2026.11)</a> · <a href="https://www.officeforstudents.org.uk/news-blog-and-events/press-and-media/universities-should-help-students-develop-ai-skills-while-protecting-confidence-in-degrees/">OfS (2026.11)</a> · <a href="https://zdnet.co.kr/view/?no=20261115205153">지디넷코리아 (2026.11)</a> · <a href="https://www.edupress.kr/news/articleView.html?idxno=30627">에듀프레스 (2026.11)</a> · <a href="https://www.kado.net/news/articleView.html?idxno=2086338">강원도민일보 (2026.11)</a> · <a href="https://www.etnews.com/20261124000416">전자신문 (2026.11)</a> · <a href="https://www.etnews.com/20261214000350">전자신문 (2026.12)</a></li>
             <li><b>04</b> <a href="https://www.hankyung.com/article/202512028452i">한국경제 (2025.12)</a> · <a href="https://www.newsis.com/view/NISX20260917_0003793032">뉴시스 (2026.9)</a> · <a href="https://m.news.nate.com/view/20261211n01033">머니투데이 (2026.12)</a> · <a href="https://news.unn.net/news/articleView.html?idxno=602579">한국대학신문 (2026.12)</a></li>
-            <li><b>05</b> <a href="https://cepr.org/publications/dp21577">Strömberg, Lei &amp; Wu (2026), The Generative AI Learning Penalty</a> · <a href="https://voxchina.org/show-3-482.html">VoxChina 저자 해설 (2026.10)</a></li>
+            <li><b>05</b> <a href="https://cepr.org/publications/dp21577">Strömberg, Lei &amp; Wu (2026), The Generative AI Learning Penalty</a> · <a href="https://voxchina.org/show-3-482.html">VoxChina 저자 해설 (2026.10)</a> · <a href="https://doi.org/10.1038/s41598-025-97652-6">Kestin et al. (2025), Scientific Reports 15</a></li>
             <li><b>06</b> <a href="https://www.irishtimes.com/business/work/2026/07/03/job-interviews-are-becoming-ai-tests/">Irish Times (2026.7)</a> · <a href="https://finance.yahoo.com/sectors/technology/articles/asking-kid-math-test-without-151500986.html">Yahoo Finance (2026)</a></li>
             <li><b>07</b> <a href="https://doi.org/10.1207/s15516709cog2605_1">Rozenblit &amp; Keil (2002), Cognitive Science 26(5)</a> · <a href="https://doi.org/10.1037/xge0000070">Fisher, Goddu &amp; Keil (2015), JEP: General 144(3)</a></li>
             <li><b>08</b> <a href="https://arxiv.org/abs/2601.17280">Condrey (2026), arXiv</a> · <a href="https://hangyo.com/news/article.html?no=109377">한국교육신문 (2026.9)</a></li>

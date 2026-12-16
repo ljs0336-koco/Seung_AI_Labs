@@ -261,11 +261,11 @@
 .v6-adults{margin-top:28px;padding:28px 34px}
 
 /* ==========================================================================
-   Vol.06 전용 — 신발 자국, 재는 것 표, 채용 띠, 보지 않고 설명하기, 되묻는 시험
+   Vol.06 전용 — 발판 표지, 재는 것 표, 채용 띠, 보지 않고 설명하기, 되묻는 시험
    ========================================================================== */
-.cover-art--shoes{opacity:.26}
-.cover-art--shoes .on path{fill:currentColor}
-.cover-art--shoes .off path{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:7 7}
+.cover-art--steps{opacity:.26}
+.cover-art--steps .on *{fill:currentColor}
+.cover-art--steps .off *{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:7 7}
 #slide-2 .pull p{text-wrap:balance}
 #slide-3 .v6-big--top strong{font-size:112px}
 #slide-3 .v6-take{font-size:26px}
@@ -330,8 +330,8 @@
 .v6-pair small{font-size:24px}
 .v6-pair span{display:block;margin-top:4px;font:500 16px/1.4 var(--f-sans);color:var(--ink-3)}
 #slide-9 .v6-imp{margin-top:22px}
-#slide-10 .v6-final{font-size:46px;margin:36px 0 34px}
-#slide-10 .v6-habits li{padding:30px 0}
+#slide-10 .v6-final{font-size:46px;margin:26px 0 18px}
+#slide-10 .v6-habits li{padding:26px 0}
 #slide-10 .v6-habits h3{font-size:32px}
 #slide-10 .v6-habits p{font-size:22px}
 #slide-10 .v6-habits .n{font:600 20px/1.6 var(--f-sans);letter-spacing:.04em}

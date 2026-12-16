@@ -10,12 +10,12 @@ extra = (here / "vol06_extra.css").read_text(encoding="utf-8")
 out = root / "public/deck/vol06/index.html"
 
 html = base
-html = html.replace("<title>The Curated Mind</title>", "<title>The Borrowed Shoes</title>")
+html = html.replace("<title>The Curated Mind</title>", "<title>The Thinking Gap</title>")
 html = html.replace("/deck/vol02/", "/deck/vol06/")
-html = html.replace("The Curated Mind · Vol.02", "The Borrowed Shoes · Vol.06")
+html = html.replace("The Curated Mind · Vol.02", "The Thinking Gap · Vol.06")
 html = html.replace("AI의 답에는 누구의 기준이 담기는가 · Seung AI Labs", "시험은 무엇을 증명하는가 · Seung AI Labs")
 html = re.sub(r'<meta name="description" content="[^"]*">',
-              '<meta name="description" content="AI &amp; Learning Vol.06 — 빌린 답과 빌린 과정, 되묻는 시험. 시험은 무엇을 증명하는가. 10쪽 에디토리얼.">',
+              '<meta name="description" content="AI &amp; Learning Vol.06 — AI는 사람을 키우는 발판인가, 생각하는 힘을 잃게 하는가. 시험은 무엇을 증명하는가. 10쪽 에디토리얼.">',
               html)
 html = html.replace("design tokens · Vol.02 세피아 B", "design tokens · Vol.02 세피아 B 계승")
 
