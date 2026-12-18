@@ -73,9 +73,19 @@ export function makeDemo() {
     if (done.length > 10) tasks.splice(tasks.indexOf(done.sort((a, b) => a.stageAt - b.stageAt)[0]), 1);
   }
   function approve(id) { const t = tasks.find(x => x.id === id && x.stage === "사용자 확인"); if (t) advanceTo(t, "완료"); return !!t; }
+  // 돌려보내기: 사용자가 책임자에게 의견을 주면 책임자가 다시 작업한다(07 협업구조 3절). 다시 교차 검토를 거쳐 올라온다.
+  function sendBack(id) {
+    const t = tasks.find(x => x.id === id && x.stage === "사용자 확인"); if (!t) return false;
+    const at = now();
+    t.log.push({ at, who: "user", msg: "의견 · 한 번 더 손봐 주세요" }, { at, who: t.owner, msg: "의견 받아 다시 작업" });
+    t.rounds = (t.rounds || 0) + 1; t.question = "";
+    t.handoff["미해결 문제"] = "사용자 의견 반영"; t.handoff["다음 요청"] = `${nameOf(t.owner)}: 의견 반영 뒤 다시 검토 요청`;
+    t.stage = "책임자 작업"; t.stageAt = Date.now(); t.updated = at;
+    return true;
+  }
   const snapshot = () => ({ mode: "demo", generated: new Date().toISOString(), status: statusOf(), tasks: JSON.parse(JSON.stringify(tasks)),
-    note: "예시 데이터가 10초마다 한 걸음씩 흘러갑니다. 사용자 확인 칸의 업무는 직접 승인할 수 있어요." });
-  return { step, approve, snapshot };
+    note: "예시 데이터가 10초마다 한 걸음씩 흘러갑니다. 사용자 확인 칸의 업무는 직접 승인하거나 책임자에게 돌려보낼 수 있어요." });
+  return { step, approve, sendBack, snapshot };
 }
 
 // ---------- 가게(데이터 저장소) ----------
@@ -94,6 +104,7 @@ export function createStore(onChange) {
     get mode() { return mode; }, get data() { return last; },
     setAuto(v) { auto = v; }, get auto() { return auto; },
     approve(id) { if (mode !== "demo") return false; const ok = demo.approve(id); if (ok) emit(demo.snapshot()); return ok; },
+    sendBack(id) { if (mode !== "demo") return false; const ok = demo.sendBack(id); if (ok) emit(demo.snapshot()); return ok; },
     stepNow() { if (mode === "demo") { demo.step(); emit(demo.snapshot()); } },
   };
 }

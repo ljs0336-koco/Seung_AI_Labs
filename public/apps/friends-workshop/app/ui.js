@@ -166,6 +166,7 @@ export function createUI({ store, stage, director, chars, room }) {
     if (t.reviewer) who.append(document.createTextNode(` · ${t.guess ? "함께" : "검토"} ${nameOf(t.reviewer)}`));
     sm.append(who);
     if (t.updated) sm.append(el("span", "meta", `${when(t.updated)} 갱신${t.project ? " · " + t.project : ""}`));
+    if (t.basis === "날짜") sm.append(el("span", "basis", "단계는 날짜로 짐작 · 문서에 상태가 없어요"));
     if (t.question) sm.append(el("span", "q", t.question));
     d.append(sm);
     const ho = Object.entries(t.handoff || {});
@@ -174,9 +175,12 @@ export function createUI({ store, stage, director, chars, room }) {
     if (lg.length) { const ol = el("ol", "lg"); for (const l of lg) { const li = el("li"); li.append(el("time", null, when(l.at)), document.createTextNode(` ${nameOf(l.who)} — ${l.msg}`)); ol.append(li); } d.append(ol); }
     if (t.file) d.append(el("p", "file", t.file));
     if (t.stage === "사용자 확인" && store.mode === "demo") {
+      const row = el("div", "acts");
       const ok = el("button", "approve", "승인하기", { type: "button" });
       ok.onclick = e => { e.preventDefault(); if (store.approve(t.id)) toast(`${t.id} 승인 — ${nameOf(t.owner)}이(가) 완료 선반으로 옮겨요`); };
-      d.append(ok);
+      const back = el("button", "sendback", "책임자에게 돌려보내기", { type: "button" });
+      back.onclick = e => { e.preventDefault(); if (store.sendBack(t.id)) toast(`${t.id} 돌려보냄 — ${nameOf(t.owner)}이(가) 의견을 받아 다시 작업해요`); };
+      row.append(ok, back); d.append(row);
     }
     return d;
   }
