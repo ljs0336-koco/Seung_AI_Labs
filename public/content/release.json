@@ -1,5 +1,5 @@
 {
-  "revision": 25,
+  "revision": 26,
   "items": [
     {
       "id": "briefing",
@@ -44,6 +44,10 @@
     {
       "id": "bottari-gogae",
       "href": "./apps/bottari-gogae/index.html"
+    },
+    {
+      "id": "friends-workshop",
+      "href": "./apps/friends-workshop/index.html"
     },
     {
       "id": "playground",

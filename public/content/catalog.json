@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 25,
+  "revision": 26,
   "publishedAt": null,
   "siteUrl": "https://ljs0336-koco.github.io/Seung_AI_Labs/",
   "items": [
@@ -184,6 +184,16 @@
       "status": "live"
     },
     {
+      "id": "friends-workshop",
+      "kind": "link",
+      "title": "세 친구의 작업실",
+      "description": "미르·마루·모루 세 AI가 일을 나눠 하는 흐름을 보여 주는 3D 작업실",
+      "href": "./apps/friends-workshop/index.html",
+      "section": "playground",
+      "placement": "base",
+      "status": "live"
+    },
+    {
       "id": "playground",
       "kind": "router",
       "title": "AI 놀이터",
@@ -204,6 +214,10 @@
         {
           "title": "보따리 고개",
           "href": "./apps/bottari-gogae/index.html"
+        },
+        {
+          "title": "세 친구의 작업실",
+          "href": "./apps/friends-workshop/index.html"
         }
       ]
     },
