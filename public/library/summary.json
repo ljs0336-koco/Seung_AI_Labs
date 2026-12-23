@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "total": 143,
-  "reviewed": 67,
+  "total": 156,
+  "reviewed": 74,
   "special": 35,
-  "updated": "2026-12-14",
+  "updated": "2026-12-23",
   "shelves": [
     {
       "id": "A",
@@ -13,22 +13,22 @@
     {
       "id": "B",
       "label": "교사 AI 역량·연수",
-      "count": 20
+      "count": 21
     },
     {
       "id": "C",
       "label": "AI 튜터링·학습 지원",
-      "count": 20
+      "count": 22
     },
     {
       "id": "D",
       "label": "바이브코딩·AI 협업 코딩",
-      "count": 21
+      "count": 24
     },
     {
       "id": "E",
       "label": "교육용 로봇·피지컬 컴퓨팅",
-      "count": 13
+      "count": 15
     },
     {
       "id": "F",
@@ -38,12 +38,12 @@
     {
       "id": "G",
       "label": "AI의 학습 영향",
-      "count": 13
+      "count": 16
     },
     {
       "id": "H",
       "label": "책임 있는 AI·아동 안전",
-      "count": 4
+      "count": 5
     },
     {
       "id": "I",
@@ -53,116 +53,116 @@
     {
       "id": "J",
       "label": "연구방법·측정도구",
-      "count": 14
+      "count": 15
     }
   ],
   "recent": [
     {
-      "id": "143",
-      "code": "J-14",
-      "call": "J-14",
-      "title": "GLAT-CN: Nationwide Validation of the Chinese Generative AI Literacy Assessment Test among Higher Education Students",
-      "titleKo": "GLAT-CN: 중국 고등교육 학생 대상 생성형 AI 리터러시 평가 검사 중국어판의 전국 타당화",
-      "authors": "Lixiang Yan; Xiu Guan; Yingqun Liu; Xue Yang; Songjie Huang; Qi Wu; Yueqiao Jin; Wen Wen; Ruiling Ma; Dragan Gasevic; Xibin Han",
+      "id": "156",
+      "code": "E-15",
+      "call": "E-15",
+      "title": "Teaching Artificial Intelligence through Physical Robot Path Planning without Prior ROS Knowledge",
+      "titleKo": "ROS 지식 없이 실물 로봇 경로 계획으로 인공지능 가르치기",
+      "authors": "Fabricio Jailson Barth; Diego Pavan Soler; Rafael Corsi Ferrão",
       "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-143",
+      "kind": "workshop",
+      "href": "./library/index.html#no-156",
       "keywords": [
-        "생성형 AI 리터러시",
-        "수행형 평가",
-        "문항반응이론",
-        "검사 타당화",
-        "고등교육"
+        "교육용 로봇",
+        "경로 계획",
+        "A* 탐색",
+        "AI 교육",
+        "ROS 2"
       ],
       "shelves": [
-        "J",
-        "A"
+        "E",
+        "D"
       ]
     },
     {
-      "id": "142",
-      "code": "C-20",
-      "call": "C-20",
-      "title": "Detecting Student Misalignment through the Analysis of Interactions with an Educational Chatbot",
-      "titleKo": "교육용 챗봇과의 상호작용 분석을 통한 학생의 학습 활동 이탈 감지",
-      "authors": "Maria-Teresa Segarra; Grégory Smits",
+      "id": "155",
+      "code": "D-24",
+      "call": "D-24",
+      "title": "EduAgent: A Visual Feedback Agent for Teaching Python to Novices",
+      "titleKo": "EduAgent: 파이썬 초보자를 가르치는 시각 피드백 에이전트",
+      "authors": "Jinyu Cai; Xinling Du; Guang Yang; Liu Yang; Lijie Yao",
       "year": 2026,
-      "kind": "conference",
-      "href": "./library/index.html#no-142",
+      "kind": "workshop",
+      "href": "./library/index.html#no-155",
       "keywords": [
-        "교육용 챗봇",
-        "지식 그래프",
-        "지식 요소",
-        "교사 개입",
-        "학습 분석"
-      ],
-      "shelves": [
-        "C"
-      ]
-    },
-    {
-      "id": "141",
-      "code": "A-20",
-      "call": "A-20",
-      "title": "Exploring AI literacy in elementary classrooms: students’ perspectives on generative AI, fairness, and ethical use",
-      "titleKo": "초등 교실의 AI 리터러시 탐색: 생성형 AI·공정성·윤리적 사용에 대한 학생 관점",
-      "authors": "Panagiotis Kosmas; Andria Agesilaou",
-      "year": 2026,
-      "kind": "journal",
-      "href": "./library/index.html#no-141",
-      "keywords": [
-        "초등 AI 리터러시",
-        "생성형 AI",
-        "편향",
-        "공정성",
-        "AI 윤리"
-      ],
-      "shelves": [
-        "A",
-        "H"
-      ]
-    },
-    {
-      "id": "140",
-      "code": "B-20",
-      "call": "B-20",
-      "title": "An Activity-Theoretical Approach to Teacher Professional Development in Pedagogical AI Agent Design",
-      "titleKo": "교육용 AI 에이전트 설계 교사 연수에 대한 활동이론적 접근",
-      "authors": "Haiyang Xin; Qiannan Niu; Shuang Li; Yimeng Sun; Ching Sing Chai; Lingyun Huang; Gaowei Chen",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-140",
-      "keywords": [
-        "교사 연수",
-        "AI 에이전트 설계",
-        "활동이론",
-        "자기결정성이론",
-        "연수 후 참여"
-      ],
-      "shelves": [
-        "B"
-      ]
-    },
-    {
-      "id": "139",
-      "code": "D-21",
-      "call": "D-21",
-      "title": "Can AI Guide Testing Without Generating Tests? A Comparative Study of AI-Assisted Unit Testing",
-      "titleKo": "AI는 테스트를 대신 짜지 않고도 테스트를 안내할 수 있는가? AI 보조 단위 테스트 비교 연구",
-      "authors": "Zihan Fang; Ron Asoulin-Handelman; Helen Wu; Yu Huang; Gina R. Bai",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-139",
-      "keywords": [
-        "단위 테스트",
-        "피드백형 AI",
-        "프로그래밍 교육",
-        "초보 프로그래머",
-        "AI 튜터"
+        "교육용 에이전트",
+        "파이썬 입문",
+        "시각 피드백",
+        "자기주도 학습"
       ],
       "shelves": [
         "D",
         "C"
+      ]
+    },
+    {
+      "id": "154",
+      "code": "H-05",
+      "call": "H-05",
+      "title": "TutorStress: Stress-Testing LLM Teachers' Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students",
+      "titleKo": "TutorStress: 위기 학생 시뮬레이션으로 LLM 교사의 수업 역량·정서 지원·전문적 경계를 압박 시험하기",
+      "authors": "Mingzi Zhang; Xiaolong Wang; Chaoli Zhang; Yuqiu Deng; Qingsong Wen",
+      "year": 2026,
+      "kind": "conference",
+      "href": "./library/index.html#no-154",
+      "keywords": [
+        "AI 튜터 평가",
+        "정서 지원",
+        "전문적 경계",
+        "위기 학생",
+        "벤치마크"
+      ],
+      "shelves": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "153",
+      "code": "C-22",
+      "call": "C-22",
+      "title": "Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement",
+      "titleKo": "학생 참여를 유지하면서 교수법에 맞게 튜터 LLM 최적화하기",
+      "authors": "Xueyan Li; Jakub Macina; Jonas Geiping; Mrinmaya Sachan",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-153",
+      "keywords": [
+        "AI 튜터",
+        "강화학습",
+        "학생 참여",
+        "답 누설",
+        "사용자 모델"
+      ],
+      "shelves": [
+        "C"
+      ]
+    },
+    {
+      "id": "152",
+      "code": "G-16",
+      "call": "G-16",
+      "title": "Getting It Done or Learning to Do It? How Programming Students Navigate Generative AI",
+      "titleKo": "과제를 끝낼 것인가, 하는 법을 배울 것인가: 프로그래밍 전공 학생은 생성형 AI를 어떻게 다루는가",
+      "authors": "Michael Vierhauser; Iris Groher; Gordon Fraser",
+      "year": 2026,
+      "kind": "conference",
+      "href": "./library/index.html#no-152",
+      "keywords": [
+        "생성형 AI",
+        "프로그래밍 교육",
+        "AI 사용 규칙",
+        "학습 위험",
+        "평가 설계"
+      ],
+      "shelves": [
+        "G",
+        "D"
       ]
     }
   ],
@@ -3251,6 +3251,288 @@
       "shelves": [
         "J",
         "A"
+      ]
+    },
+    {
+      "id": "144",
+      "code": "C-21",
+      "call": "C-21",
+      "title": "Measuring the impact of AI tutoring, from near transfer to standardised tests: An expanded RCT in UK mathematics classrooms",
+      "titleKo": "AI 튜터링의 효과 측정, 가까운 전이에서 표준화 시험까지: 영국 수학 교실 확대 무작위 실험",
+      "authors": "LearnLM Team, Google & Eedi",
+      "year": 2026,
+      "kind": "working-paper",
+      "href": "./library/index.html#no-144",
+      "keywords": [
+        "AI 튜터링",
+        "무작위 대조 실험",
+        "표준화 시험",
+        "오개념 교정",
+        "수학교육"
+      ],
+      "shelves": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "145",
+      "code": "B-21",
+      "call": "B-21",
+      "title": "Enacted Diagnostic-Interventive Activities of Pre-Service Computer Science Teachers in a Debugging Simulation",
+      "titleKo": "디버깅 시뮬레이션에서 예비 컴퓨터교사가 실제로 한 진단·개입 활동",
+      "authors": "Maurice Kempf; Steffen Jaschke; Sven Jacobs",
+      "year": 2026,
+      "kind": "conference",
+      "href": "./library/index.html#no-145",
+      "keywords": [
+        "예비교사",
+        "디버깅",
+        "진단과 개입",
+        "가상 학생",
+        "교수내용지식"
+      ],
+      "shelves": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "146",
+      "code": "G-14",
+      "call": "G-14",
+      "title": "Feeling Easier, Working Harder: Cognitive Load in AI-Assisted Code Comprehension",
+      "titleKo": "쉽게 느끼지만 더 힘들게: AI 보조 코드 이해의 인지 부하",
+      "authors": "Maryangela White; Maximilian Rose; Matthew Buckman; Amy McDonnell; Francisco Ortega; Bianca Trinkenreich",
+      "year": 2026,
+      "kind": "conference",
+      "href": "./library/index.html#no-146",
+      "keywords": [
+        "인지 부하",
+        "코드 이해",
+        "생성형 AI",
+        "자기보고와 실제의 차이"
+      ],
+      "shelves": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "id": "147",
+      "code": "D-22",
+      "call": "D-22",
+      "title": "Beyond Correctness: How Novice Software Engineering Students Exercise Oversight of Generative AI",
+      "titleKo": "맞고 틀림을 넘어서: 초보 소프트웨어공학 학생은 생성형 AI를 어떻게 감독하는가",
+      "authors": "Ali Shakiba; Thomas Chaffey",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-147",
+      "keywords": [
+        "AI 감독",
+        "AI 일지",
+        "적합성 판단",
+        "초보 프로그래머",
+        "인간-AI 협업"
+      ],
+      "shelves": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "148",
+      "code": "E-14",
+      "call": "E-14",
+      "title": "27 Years of Robofest: Design Principles and an AI-Era Framework for Pre-College Autonomous Robotics Competitions",
+      "titleKo": "로보페스트 27년: 대학 전 단계 자율로봇 대회의 설계 원칙과 AI 시대 운영 틀",
+      "authors": "Chan-Jin Chung; Joshua Siegel; Shannan Palonis; Elmer Santos; Vijay John; Christopher Cartwright",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-148",
+      "keywords": [
+        "로봇대회",
+        "자율로봇",
+        "STEM 태도",
+        "AI 사용 공개",
+        "대회 설계"
+      ],
+      "shelves": [
+        "E",
+        "H"
+      ]
+    },
+    {
+      "id": "149",
+      "code": "G-15",
+      "call": "G-15",
+      "title": "대학 교육에서 생성형 AI 활용 학습의 효과성에 대한 메타분석: 비판적 사고를 중심으로",
+      "titleKo": "대학 교육에서 생성형 AI 활용 학습의 효과성에 대한 메타분석: 비판적 사고를 중심으로",
+      "authors": "기덕 김",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-149",
+      "keywords": [
+        "생성형 AI 활용 학습",
+        "비판적 사고",
+        "메타분석",
+        "대학 교육",
+        "PRISMA"
+      ],
+      "shelves": [
+        "G",
+        "J"
+      ]
+    },
+    {
+      "id": "150",
+      "code": "D-23",
+      "call": "D-23",
+      "title": "프로그래밍 교육을 위한 생성형 AI 모델 비교와 선택 기준: 실행 성능과 교육적 코드 품질을 중심으로",
+      "titleKo": "프로그래밍 교육을 위한 생성형 AI 모델 비교와 선택 기준: 실행 성능과 교육적 코드 품질을 중심으로",
+      "authors": "나래 최; 미량 김",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-150",
+      "keywords": [
+        "생성형 AI",
+        "프로그래밍 교육",
+        "코드 생성",
+        "교육적 코드 품질",
+        "LLM 기반 평가"
+      ],
+      "shelves": [
+        "D"
+      ]
+    },
+    {
+      "id": "151",
+      "code": "J-15",
+      "call": "J-15",
+      "title": "BERTopic을 이용한 국내 AI 교육 관련 연구동향 분석",
+      "titleKo": "BERTopic을 이용한 국내 AI 교육 관련 연구동향 분석",
+      "authors": "중석 안; 태성 김",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-151",
+      "keywords": [
+        "AI 교육",
+        "BERTopic",
+        "연구동향 분석",
+        "AI 윤리",
+        "생성형 AI"
+      ],
+      "shelves": [
+        "J",
+        "F"
+      ]
+    },
+    {
+      "id": "152",
+      "code": "G-16",
+      "call": "G-16",
+      "title": "Getting It Done or Learning to Do It? How Programming Students Navigate Generative AI",
+      "titleKo": "과제를 끝낼 것인가, 하는 법을 배울 것인가: 프로그래밍 전공 학생은 생성형 AI를 어떻게 다루는가",
+      "authors": "Michael Vierhauser; Iris Groher; Gordon Fraser",
+      "year": 2026,
+      "kind": "conference",
+      "href": "./library/index.html#no-152",
+      "keywords": [
+        "생성형 AI",
+        "프로그래밍 교육",
+        "AI 사용 규칙",
+        "학습 위험",
+        "평가 설계"
+      ],
+      "shelves": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "id": "153",
+      "code": "C-22",
+      "call": "C-22",
+      "title": "Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement",
+      "titleKo": "학생 참여를 유지하면서 교수법에 맞게 튜터 LLM 최적화하기",
+      "authors": "Xueyan Li; Jakub Macina; Jonas Geiping; Mrinmaya Sachan",
+      "year": 2026,
+      "kind": "preprint",
+      "href": "./library/index.html#no-153",
+      "keywords": [
+        "AI 튜터",
+        "강화학습",
+        "학생 참여",
+        "답 누설",
+        "사용자 모델"
+      ],
+      "shelves": [
+        "C"
+      ]
+    },
+    {
+      "id": "154",
+      "code": "H-05",
+      "call": "H-05",
+      "title": "TutorStress: Stress-Testing LLM Teachers' Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students",
+      "titleKo": "TutorStress: 위기 학생 시뮬레이션으로 LLM 교사의 수업 역량·정서 지원·전문적 경계를 압박 시험하기",
+      "authors": "Mingzi Zhang; Xiaolong Wang; Chaoli Zhang; Yuqiu Deng; Qingsong Wen",
+      "year": 2026,
+      "kind": "conference",
+      "href": "./library/index.html#no-154",
+      "keywords": [
+        "AI 튜터 평가",
+        "정서 지원",
+        "전문적 경계",
+        "위기 학생",
+        "벤치마크"
+      ],
+      "shelves": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "155",
+      "code": "D-24",
+      "call": "D-24",
+      "title": "EduAgent: A Visual Feedback Agent for Teaching Python to Novices",
+      "titleKo": "EduAgent: 파이썬 초보자를 가르치는 시각 피드백 에이전트",
+      "authors": "Jinyu Cai; Xinling Du; Guang Yang; Liu Yang; Lijie Yao",
+      "year": 2026,
+      "kind": "workshop",
+      "href": "./library/index.html#no-155",
+      "keywords": [
+        "교육용 에이전트",
+        "파이썬 입문",
+        "시각 피드백",
+        "자기주도 학습"
+      ],
+      "shelves": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "156",
+      "code": "E-15",
+      "call": "E-15",
+      "title": "Teaching Artificial Intelligence through Physical Robot Path Planning without Prior ROS Knowledge",
+      "titleKo": "ROS 지식 없이 실물 로봇 경로 계획으로 인공지능 가르치기",
+      "authors": "Fabricio Jailson Barth; Diego Pavan Soler; Rafael Corsi Ferrão",
+      "year": 2026,
+      "kind": "workshop",
+      "href": "./library/index.html#no-156",
+      "keywords": [
+        "교육용 로봇",
+        "경로 계획",
+        "A* 탐색",
+        "AI 교육",
+        "ROS 2"
+      ],
+      "shelves": [
+        "E",
+        "D"
       ]
     }
   ]

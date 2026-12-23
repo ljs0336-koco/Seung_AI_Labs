@@ -128,7 +128,10 @@ def apa(it):
         online_first = "" if it.get("volume") else " Advance online publication."
         body = f"{e(end_dot(t))} <i>{e(it['container'])}</i>{vol}{iss}{pages}.{online_first}"
     elif c == "report":
-        body = f"<i>{e(t)}</i> ({e(it['series'])} No. {e(it['number'])}). {e(it['publisher'])}."
+        if it.get("number"):
+            body = f"<i>{e(t)}</i> ({e(it['series'])} No. {e(it['number'])}). {e(it['publisher'])}."
+        else:                                      # 2026-12-16: 보고서 번호가 없는 기술보고서
+            body = f"<i>{e(end_dot(t))}</i> {e(it['publisher'])}."
     elif c == "book":
         if it.get("edition"):                      # 판차는 기울임 밖: *제목* (3rd ed.). 출판사.
             body = f"<i>{e(t)}</i> ({e(it['edition'])} ed.). {e(it['publisher'])}."
@@ -183,7 +186,7 @@ def bibtex(it, key):
               ("pages", it.get("pages", "").replace("–", "--")), ("eid", it.get("article", "")), ("doi", it.get("doi", ""))]
     elif c == "report":
         typ = "techreport"
-        f += [("institution", tex(it["publisher"])), ("type", tex(it["series"])), ("number", tex(it["number"])),
+        f += [("institution", tex(it["publisher"])), ("type", tex(it.get("series", ""))), ("number", tex(it.get("number", ""))),
               ("doi", it.get("doi", ""))]
     elif c == "book":
         typ = "book"
