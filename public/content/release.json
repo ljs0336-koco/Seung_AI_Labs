@@ -1,5 +1,5 @@
 {
-  "revision": 27,
+  "revision": 28,
   "items": [
     {
       "id": "briefing",
@@ -48,6 +48,10 @@
     {
       "id": "friends-workshop",
       "href": "./apps/friends-workshop/index.html"
+    },
+    {
+      "id": "buseureok",
+      "href": "./apps/buseureok/index.html"
     },
     {
       "id": "playground",

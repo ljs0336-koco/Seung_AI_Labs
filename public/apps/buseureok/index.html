@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#E2E8EA">
+<title>부스럭</title>
+<meta name="description" content="아주 조용한 도서관에서 남의 소리에 맞춰 과자를 몰래 먹는 80초 게임">
+<style>
+/* 글꼴: Pretendard(길형진, SIL OFL 1.1)에서 쓰는 글자만 추리고 이름을 바꿈 */
+@font-face{font-family:"Buseureok Sans";font-weight:200;font-display:swap;src:url(font/w200.woff) format("woff")}
+@font-face{font-family:"Buseureok Sans";font-weight:300;font-display:swap;src:url(font/w300.woff) format("woff")}
+@font-face{font-family:"Buseureok Sans";font-weight:400;font-display:swap;src:url(font/w400.woff) format("woff")}
+@font-face{font-family:"Buseureok Sans";font-weight:500;font-display:swap;src:url(font/w500.woff) format("woff")}
+@font-face{font-family:"Buseureok Sans";font-weight:600;font-display:swap;src:url(font/w600.woff) format("woff")}
+@font-face{font-family:"Buseureok Sans";font-weight:700;font-display:swap;src:url(font/w700.woff) format("woff")}
+@font-face{font-family:"Buseureok Sans";font-weight:800;font-display:swap;src:url(font/w800.woff) format("woff")}
+@font-face{font-family:"Buseureok Sans";font-weight:900;font-display:swap;src:url(font/w900.woff) format("woff")}
+:root{--ink:#14181A;--desk:#E2E8EA;--hot:#F0390F;--mute:#4A5559}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--desk);color:var(--ink);font-family:"Buseureok Sans",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#game{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.corner{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:0 14px;border-radius:22px;font-size:15px;font-weight:600;background:#fff;box-shadow:0 1px 5px #22343b30}
+#mute{right:14px}
+#cough{left:14px;background:var(--ink);color:#fff;font-weight:700}
+#note{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));width:min(330px,calc(100% - 28px));transform:translate(-50%,0) rotate(-1.2deg);background:#fff;padding:10px 12px 10px;box-shadow:0 8px 24px #22343b40;transition:transform .28s cubic-bezier(.2,.9,.3,1.1)}
+#note[hidden]{display:block;transform:translate(-50%,160%) rotate(5deg);visibility:hidden;transition:transform .22s ease-in,visibility 0s .22s}
+#note p{margin:0 0 8px;font-size:15.5px;line-height:1.35;font-weight:600;text-align:center}
+#note div{display:flex;gap:8px}
+#note button{flex:1;min-height:44px;border-radius:22px;font-size:16px;font-weight:700;background:var(--desk)}
+#note button:first-child{background:var(--ink);color:#fff}
+#end{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,52px);padding:18px}
+#end[hidden]{display:none}
+#end img{display:block;height:min(54vh,480px);width:auto;aspect-ratio:4/5;box-shadow:0 6px 26px #22343b2e}
+#end h1{margin:0;font-size:clamp(24px,3.4vw,38px);line-height:1.22;font-weight:900;letter-spacing:-.02em}
+#end p{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--mute)}
+#end .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#end .row button{min-height:48px;padding:0 18px;border-radius:24px;font-size:16px;font-weight:700;background:var(--desk)}
+#end .row .go{background:var(--ink);color:#fff;padding:0 26px}
+@media (max-aspect-ratio:1/1){#end{flex-direction:column;gap:14px;text-align:center}#end .row{justify-content:center;margin-top:12px}#end p{font-size:15px;margin-top:4px}}
+@media (min-aspect-ratio:1/1){#end img{height:min(84vh,620px)}#end section{max-width:360px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main id="game">
+  <h1 class="sr">부스럭</h1>
+  <canvas id="stage" tabindex="0" role="application" aria-label="과자 봉지. 위쪽 화살표로 천천히 꺼내고, 시프트와 함께 누르면 빨리 꺼냅니다. 스페이스로 씹거나 꾹 참습니다."></canvas>
+  <button id="cough" class="corner" type="button" hidden>기침 부탁하기</button>
+  <button id="mute" class="corner" type="button" aria-pressed="false">소리 끄기</button>
+  <div id="note" role="group" aria-label="옆자리에서 온 쪽지" hidden>
+    <p>한 조각만 주면, 필요할 때 기침해 줄게.</p>
+    <div><button type="button" id="give">한 조각 준다</button><button type="button" id="skip">모른 척한다</button></div>
+  </div>
+  <div id="end" hidden>
+    <img id="poster" alt="">
+    <section>
+      <h1 id="name" tabindex="-1"></h1><p id="line"></p><p id="rec"></p><p id="next">내일은 다른 손님이 옵니다.</p>
+      <div class="row"><button type="button" class="go" id="again">한 봉지 더</button><button type="button" id="save">그림 저장</button></div>
+    </section>
+  </div>
+  <p id="live" class="sr" aria-live="polite"></p>
+</main>
+<script src="core.js"></script>
+<script src="view.js"></script>
+<script src="sound.js"></script>
+<script>
+(function () {
+  'use strict';
+  const C = BUSCore, $ = id => document.getElementById(id), cv = $('stage');
+  const now = new Date(), day = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`, today = C.dayOf(now.getFullYear(), now.getMonth() + 1, now.getDate()), dayText = `${now.getMonth() + 1}월 ${now.getDate()}일`;
+  const store = { get(k) { try { return localStorage.getItem('buseureok.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('buseureok.' + k, v); } catch (e) {} } };
+  const names = ['bag_inside', 'bag_front', 'bag_shine', 'bag_strip', 'chip1', 'chip2', 'chip3'], art = {};
+  const sound = BUSSound(), lab = null;   // 주소 끝에 ?lab을 붙이면 시험용 연결이 열린다
+  let view, g, last = 0, pulled = 0, press = false, hold = false, keys = {}, note = null, cough = false, ended = false, ptr = null, hintOut = 0, hintEat = 0, hintLoud = 0, hintFake = 0, flash = { text: '', until: 0 };
+
+  const loads = names.map(n => new Promise((ok, no) => { const i = new Image(); i.onload = ok; i.onerror = no; i.src = `art/${n}.webp`; art[n] = i; }));
+  // 글꼴은 기다리지 않는다. 도착하면 다음 그림부터 바뀐다
+  if (document.fonts) for (let w = 200; w <= 900; w += 100) document.fonts.load(`${w} 40px "Buseureok Sans"`, '부스럭').catch(() => {});
+  Promise.all(loads).then(() => { view = BUSView(cv, art); fresh(); addEventListener('resize', () => view.resize()); requestAnimationFrame(loop); })
+    .catch(() => { $('live').classList.remove('sr'); $('live').textContent = '그림을 불러오지 못했어요. 새로고침해 주세요.'; });
+
+  function best() { const b = store.get('best.' + day); return b ? `오늘 최고 ${b}조각` : ''; }
+  function fresh() {
+    g = C.create(today.seed, lab && lab.guest || today.guest); flash.until = 0; view.reset(); ended = false; pulled = 0; press = hold = false; ptr = null; note = null; cough = false;
+    $('end').hidden = true; $('note').hidden = true; $('cough').hidden = true; $('mute').hidden = false; cv.focus({ preventScroll: true });
+  }
+
+  // 손가락과 마우스
+  cv.addEventListener('pointerdown', e => { if (ptr || ended) return; ptr = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} press = hold = true; sound.start(); e.preventDefault(); });
+  cv.addEventListener('pointermove', e => {
+    if (!ptr || e.pointerId !== ptr.id) return;
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const m of list.length ? list : [e]) {
+      if (g.step === 'sealed') pulled += Math.max(0, m.clientX - ptr.x) / view.L.tearPx;
+      else pulled += Math.max(0, ptr.y - m.clientY) / view.L.pullPx;
+      ptr.x = m.clientX; ptr.y = m.clientY;
+    }
+  });
+  const up = e => { if (ptr && e.pointerId === ptr.id) { ptr = null; hold = !!keys.Space; } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+
+  // 자판
+  addEventListener('keydown', e => {
+    if (ended || (e.target.closest && e.target.closest('button'))) return;
+    if (['ArrowUp', 'ArrowRight', 'Space'].includes(e.code)) { e.preventDefault(); sound.start(); if (!e.repeat) { keys[e.code] = true; if (e.code === 'Space') press = hold = true; } }
+  });
+  addEventListener('keyup', e => { delete keys[e.code]; if (e.code === 'Space') hold = !!ptr; });
+  addEventListener('blur', () => { keys = {}; hold = false; });
+
+  $('give').onclick = () => { note = 'give'; cv.focus(); }; $('skip').onclick = () => { note = 'skip'; cv.focus(); };
+  $('cough').onclick = () => { cough = true; cv.focus(); };
+  function paintMute() { $('mute').textContent = sound.on ? '소리 끄기' : '소리 켜기'; $('mute').setAttribute('aria-pressed', String(!sound.on)); }
+  $('mute').onclick = () => { sound.start(); store.set('mute', sound.toggle() ? '' : '1'); paintMute(); cv.focus(); };
+  if (store.get('mute')) { sound.toggle(false); } paintMute();
+  $('again').onclick = fresh;
+  $('save').onclick = () => { const a = document.createElement('a'); a.href = $('poster').src; a.download = `부스럭_${day}.png`; a.click(); };
+
+  /* 봉지에 찍히는 짧은 안내. 몇 번 해 보면 사라진다 */
+  function tip() {
+    if (g.phase === 'over') return '';
+    if (g.step === 'sealed') return g.tear < 0.05 ? '옆으로 뜯기  →' : g.phase === 'play' && g.t < 2.6 ? '살살…' : '';
+    if (g.inSilence) return hold ? '' : '꾹 누르고 참기';
+    if (g.t < flash.until) return flash.text;
+    if (g.step === 'bag') return hintOut < 2 ? '↑  위로 꺼내기' : '';
+    if (g.step === 'mouth') return hintEat < 3 ? '큰 소리에 맞춰 톡!' : '';
+    return '';
+  }
+
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    let dt = Math.min(0.1, (ts - last) / 1000 || 0.016); last = ts;
+    if (document.hidden) return;
+    if (lab && lab.stop) { view.draw(g, 0, best()); return; }   // 시험할 때 화면을 세워 두는 스위치
+    if (!ended) {
+      if (keys.ArrowUp || keys.ArrowRight) pulled += (keys.ShiftLeft || keys.ShiftRight ? 2.6 : 0.34) * dt;
+      const n = Math.max(1, Math.ceil(dt / 0.0168)), h = dt / n, part = pulled / n; pulled = 0;
+      for (let i = 0; i < n; i++) {
+        C.step(g, h, { pull: part, press: press && i === 0, hold, note: i ? null : note, cough: cough && i === 0 });
+        for (const ev of g.events.slice()) { view.on(ev, g); sound.event(ev); react(ev); }
+        if (g.phase === 'over') break;
+      }
+      press = false; note = null; cough = false; sound.frame(g);
+    }
+    view.tip = tip(); view.draw(g, dt, g.phase === 'ready' ? best() : '');
+    if (g.phase === 'over' && !ended) { ended = true; sound.hush(); $('note').hidden = $('cough').hidden = $('mute').hidden = true; setTimeout(finish, g.caught ? 1300 : 900); }
+  }
+  addEventListener('keydown', e => { if (e.key === 'Shift') keys.ShiftLeft = true; }); addEventListener('keyup', e => { if (e.key === 'Shift') { delete keys.ShiftLeft; delete keys.ShiftRight; } });
+
+  function react(ev) {
+    const show = (text, sec) => { flash.text = text; flash.until = g.t + sec; };
+    if (ev.type === 'out') hintOut++;
+    else if (ev.type === 'crunch') hintEat++;
+    else if (ev.type === 'note') { $('note').hidden = false; $('mute').hidden = true; say('옆자리에서 쪽지가 왔어요. 한 조각만 주면 필요할 때 기침해 줄게.'); }
+    else if (ev.type === 'given' || ev.type === 'skipped') { $('note').hidden = true; $('mute').hidden = false; $('cough').hidden = ev.type !== 'given'; }
+    else if (ev.type === 'nudge') $('cough').hidden = true;
+    else if (ev.type === 'trusted') show('의심이 풀렸다', 1.8);
+    else if (ev.type === 'fooled' && hintFake < 2) { hintFake++; show('두 번째 ‘에’가 커져야 진짜', 3.2); }
+    else if (ev.type === 'noticed') { if (hintLoud < 2 && (g.mineKind === 'pull' || g.mineKind === 'tear')) { hintLoud++; show('조금만 더 천천히', 1.8); } say(`물음표 ${ev.n}개`); if (navigator.vibrate) navigator.vibrate(35); }
+    else if (ev.type === 'caught' && navigator.vibrate) navigator.vibrate([60, 40, 120]);
+  }
+  const say = t => { $('live').textContent = t; };
+
+  function finish() {
+    if (!ended) return;
+    const [name, line] = C.nickname(g), was = +(store.get('best.' + day) || 0), state = g.caught ? `${Math.floor(g.caughtAt)}초에 들킴` : '무사히 나옴';
+    if (g.score > was) store.set('best.' + day, g.score);
+    $('poster').src = view.poster(g, { date: dayText, guest: C.GUEST_NAME[g.plan.guest], name, state }).toDataURL('image/png');
+    $('poster').alt = `이번 판에 난 소리를 차례로 찍은 포스터. ${g.score}조각, ${state}`;
+    $('name').textContent = name; $('line').textContent = line;
+    $('rec').textContent = g.score > was && was ? `오늘 최고 기록 ${was} → ${g.score}조각` : `${g.score}조각 · ${state}${was ? ` · 오늘 최고 ${Math.max(was, g.score)}조각` : ''}`;
+    $('end').hidden = false; $('name').focus({ preventScroll: true });
+  }
+  /* 시험용: input(g)대로 t초까지 돌린 뒤 멈춘다 */
+  if (lab) window.__bus = Object.assign(Object.defineProperties(lab, { g: { get: () => g }, view: { get: () => view } }), {
+    stop: false, tip, sound, fresh,
+    run(until, input) {                    // 먼저 규칙만 돌려 멈출 때를 찾고, 마지막 1.6초만 그리며 다시 간다
+      const go = (stop, from) => { fresh(); this.stop = true; for (let k = 0; k < 6000 && g.phase !== 'over' && !stop(g); k++) { C.step(g, 1 / 60, input(g)); if (g.t < from) continue; for (const ev of g.events.slice()) { view.on(ev, g); react(ev); } view.draw(g, 1 / 60, ''); } };
+      go(until, 1e9); const end = g.t; go(until, end - 1.6); view.tip = tip(); view.draw(g, 0, '');
+      return `${g.t.toFixed(2)} ${g.step} ${g.score} ${g.heat.toFixed(2)}`; } });
+})();
+</script>
+</body>
+</html>

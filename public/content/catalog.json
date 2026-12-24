@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 27,
+  "revision": 28,
   "publishedAt": null,
   "siteUrl": "https://ljs0336-koco.github.io/Seung_AI_Labs/",
   "items": [
@@ -194,6 +194,16 @@
       "status": "live"
     },
     {
+      "id": "buseureok",
+      "kind": "link",
+      "title": "부스럭",
+      "description": "조용한 도서관에서 남의 소리에 맞춰 과자를 몰래 먹는 80초 게임",
+      "href": "./apps/buseureok/index.html",
+      "section": "playground",
+      "placement": "base",
+      "status": "live"
+    },
+    {
       "id": "playground",
       "kind": "router",
       "title": "AI 놀이터",
@@ -218,6 +228,10 @@
         {
           "title": "세 친구의 작업실",
           "href": "./apps/friends-workshop/index.html"
+        },
+        {
+          "title": "부스럭",
+          "href": "./apps/buseureok/index.html"
         }
       ]
     },
