@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "total": 156,
-  "reviewed": 74,
+  "total": 161,
+  "reviewed": 77,
   "special": 35,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "shelves": [
     {
       "id": "A",
       "label": "AI 리터러시·시민성",
-      "count": 20
+      "count": 23
     },
     {
       "id": "B",
@@ -38,12 +38,12 @@
     {
       "id": "G",
       "label": "AI의 학습 영향",
-      "count": 16
+      "count": 17
     },
     {
       "id": "H",
       "label": "책임 있는 AI·아동 안전",
-      "count": 5
+      "count": 6
     },
     {
       "id": "I",
@@ -58,111 +58,111 @@
   ],
   "recent": [
     {
-      "id": "156",
-      "code": "E-15",
-      "call": "E-15",
-      "title": "Teaching Artificial Intelligence through Physical Robot Path Planning without Prior ROS Knowledge",
-      "titleKo": "ROS 지식 없이 실물 로봇 경로 계획으로 인공지능 가르치기",
-      "authors": "Fabricio Jailson Barth; Diego Pavan Soler; Rafael Corsi Ferrão",
+      "id": "161",
+      "code": "A-23",
+      "call": "A-23",
+      "title": "생성형 AI 기반 세계시민교육 프로그램이 초등학생의 인공지능 리터러시와 세계시민역량에 미치는 효과",
+      "titleKo": "생성형 AI 기반 세계시민교육 프로그램이 초등학생의 인공지능 리터러시와 세계시민역량에 미치는 효과",
+      "authors": "유미 강; 한빈 이; 귀훈 김",
       "year": 2026,
-      "kind": "workshop",
-      "href": "./library/index.html#no-156",
-      "keywords": [
-        "교육용 로봇",
-        "경로 계획",
-        "A* 탐색",
-        "AI 교육",
-        "ROS 2"
-      ],
-      "shelves": [
-        "E",
-        "D"
-      ]
-    },
-    {
-      "id": "155",
-      "code": "D-24",
-      "call": "D-24",
-      "title": "EduAgent: A Visual Feedback Agent for Teaching Python to Novices",
-      "titleKo": "EduAgent: 파이썬 초보자를 가르치는 시각 피드백 에이전트",
-      "authors": "Jinyu Cai; Xinling Du; Guang Yang; Liu Yang; Lijie Yao",
-      "year": 2026,
-      "kind": "workshop",
-      "href": "./library/index.html#no-155",
-      "keywords": [
-        "교육용 에이전트",
-        "파이썬 입문",
-        "시각 피드백",
-        "자기주도 학습"
-      ],
-      "shelves": [
-        "D",
-        "C"
-      ]
-    },
-    {
-      "id": "154",
-      "code": "H-05",
-      "call": "H-05",
-      "title": "TutorStress: Stress-Testing LLM Teachers' Instructional Competence, Emotional Support, and Professional Boundaries with Dynamic At-Risk Students",
-      "titleKo": "TutorStress: 위기 학생 시뮬레이션으로 LLM 교사의 수업 역량·정서 지원·전문적 경계를 압박 시험하기",
-      "authors": "Mingzi Zhang; Xiaolong Wang; Chaoli Zhang; Yuqiu Deng; Qingsong Wen",
-      "year": 2026,
-      "kind": "conference",
-      "href": "./library/index.html#no-154",
-      "keywords": [
-        "AI 튜터 평가",
-        "정서 지원",
-        "전문적 경계",
-        "위기 학생",
-        "벤치마크"
-      ],
-      "shelves": [
-        "H",
-        "C"
-      ]
-    },
-    {
-      "id": "153",
-      "code": "C-22",
-      "call": "C-22",
-      "title": "Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement",
-      "titleKo": "학생 참여를 유지하면서 교수법에 맞게 튜터 LLM 최적화하기",
-      "authors": "Xueyan Li; Jakub Macina; Jonas Geiping; Mrinmaya Sachan",
-      "year": 2026,
-      "kind": "preprint",
-      "href": "./library/index.html#no-153",
-      "keywords": [
-        "AI 튜터",
-        "강화학습",
-        "학생 참여",
-        "답 누설",
-        "사용자 모델"
-      ],
-      "shelves": [
-        "C"
-      ]
-    },
-    {
-      "id": "152",
-      "code": "G-16",
-      "call": "G-16",
-      "title": "Getting It Done or Learning to Do It? How Programming Students Navigate Generative AI",
-      "titleKo": "과제를 끝낼 것인가, 하는 법을 배울 것인가: 프로그래밍 전공 학생은 생성형 AI를 어떻게 다루는가",
-      "authors": "Michael Vierhauser; Iris Groher; Gordon Fraser",
-      "year": 2026,
-      "kind": "conference",
-      "href": "./library/index.html#no-152",
+      "kind": "journal",
+      "href": "./library/index.html#no-161",
       "keywords": [
         "생성형 AI",
-        "프로그래밍 교육",
-        "AI 사용 규칙",
-        "학습 위험",
-        "평가 설계"
+        "AI 리터러시",
+        "세계시민교육",
+        "세계시민역량",
+        "초등교육"
+      ],
+      "shelves": [
+        "A"
+      ]
+    },
+    {
+      "id": "160",
+      "code": "A-22",
+      "call": "A-22",
+      "title": "초등 CSCL 기반 AI융합교육 프로그램 개발 및 효과 분석",
+      "titleKo": "초등 CSCL 기반 AI융합교육 프로그램 개발 및 효과 분석",
+      "authors": "창윤 임; 동심 김; 상현 백",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-160",
+      "keywords": [
+        "CSCL",
+        "AI 융합교육",
+        "협력적 문제해결력",
+        "AI 리터러시",
+        "AI 윤리"
+      ],
+      "shelves": [
+        "A"
+      ]
+    },
+    {
+      "id": "159",
+      "code": "A-21",
+      "call": "A-21",
+      "title": "생성형 AI 기반 초등 융합수업에서의 핵심역량 발현 양상과 조건에 대한 사례연구",
+      "titleKo": "생성형 AI 기반 초등 융합수업에서의 핵심역량 발현 양상과 조건에 대한 사례연구",
+      "authors": "민 김; 창민 박",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-159",
+      "keywords": [
+        "생성형 AI",
+        "융합수업",
+        "핵심역량",
+        "생태전환교육",
+        "AI 역할 인식"
+      ],
+      "shelves": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "158",
+      "code": "G-17",
+      "call": "G-17",
+      "title": "대학생의 생성형 AI 활용이 도전적 학습경험으로 이어지기 위한 조건은?",
+      "titleKo": "대학생의 생성형 AI 활용이 도전적 학습경험으로 이어지기 위한 조건은?",
+      "authors": "지하 김; 혜주 정",
+      "year": 2026,
+      "kind": "report",
+      "href": "./library/index.html#no-158",
+      "keywords": [
+        "생성형 AI 활용 목적",
+        "도전적 학습경험",
+        "대학생",
+        "AI 활용 지침",
+        "고차원 학습"
       ],
       "shelves": [
         "G",
-        "D"
+        "F"
+      ]
+    },
+    {
+      "id": "157",
+      "code": "H-06",
+      "call": "H-06",
+      "title": "교육분야 인공지능 윤리원칙(2026) 개정안 시안",
+      "titleKo": "교육분야 인공지능 윤리원칙(2026) 개정안 시안",
+      "authors": "교육부",
+      "year": 2026,
+      "kind": "report",
+      "href": "./library/index.html#no-157",
+      "keywords": [
+        "AI 윤리",
+        "교육부",
+        "인간의 주체성",
+        "AI 판별",
+        "투명성"
+      ],
+      "shelves": [
+        "H",
+        "F"
       ]
     }
   ],
@@ -3533,6 +3533,114 @@
       "shelves": [
         "E",
         "D"
+      ]
+    },
+    {
+      "id": "157",
+      "code": "H-06",
+      "call": "H-06",
+      "title": "교육분야 인공지능 윤리원칙(2026) 개정안 시안",
+      "titleKo": "교육분야 인공지능 윤리원칙(2026) 개정안 시안",
+      "authors": "교육부",
+      "year": 2026,
+      "kind": "report",
+      "href": "./library/index.html#no-157",
+      "keywords": [
+        "AI 윤리",
+        "교육부",
+        "인간의 주체성",
+        "AI 판별",
+        "투명성"
+      ],
+      "shelves": [
+        "H",
+        "F"
+      ]
+    },
+    {
+      "id": "158",
+      "code": "G-17",
+      "call": "G-17",
+      "title": "대학생의 생성형 AI 활용이 도전적 학습경험으로 이어지기 위한 조건은?",
+      "titleKo": "대학생의 생성형 AI 활용이 도전적 학습경험으로 이어지기 위한 조건은?",
+      "authors": "지하 김; 혜주 정",
+      "year": 2026,
+      "kind": "report",
+      "href": "./library/index.html#no-158",
+      "keywords": [
+        "생성형 AI 활용 목적",
+        "도전적 학습경험",
+        "대학생",
+        "AI 활용 지침",
+        "고차원 학습"
+      ],
+      "shelves": [
+        "G",
+        "F"
+      ]
+    },
+    {
+      "id": "159",
+      "code": "A-21",
+      "call": "A-21",
+      "title": "생성형 AI 기반 초등 융합수업에서의 핵심역량 발현 양상과 조건에 대한 사례연구",
+      "titleKo": "생성형 AI 기반 초등 융합수업에서의 핵심역량 발현 양상과 조건에 대한 사례연구",
+      "authors": "민 김; 창민 박",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-159",
+      "keywords": [
+        "생성형 AI",
+        "융합수업",
+        "핵심역량",
+        "생태전환교육",
+        "AI 역할 인식"
+      ],
+      "shelves": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "160",
+      "code": "A-22",
+      "call": "A-22",
+      "title": "초등 CSCL 기반 AI융합교육 프로그램 개발 및 효과 분석",
+      "titleKo": "초등 CSCL 기반 AI융합교육 프로그램 개발 및 효과 분석",
+      "authors": "창윤 임; 동심 김; 상현 백",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-160",
+      "keywords": [
+        "CSCL",
+        "AI 융합교육",
+        "협력적 문제해결력",
+        "AI 리터러시",
+        "AI 윤리"
+      ],
+      "shelves": [
+        "A"
+      ]
+    },
+    {
+      "id": "161",
+      "code": "A-23",
+      "call": "A-23",
+      "title": "생성형 AI 기반 세계시민교육 프로그램이 초등학생의 인공지능 리터러시와 세계시민역량에 미치는 효과",
+      "titleKo": "생성형 AI 기반 세계시민교육 프로그램이 초등학생의 인공지능 리터러시와 세계시민역량에 미치는 효과",
+      "authors": "유미 강; 한빈 이; 귀훈 김",
+      "year": 2026,
+      "kind": "journal",
+      "href": "./library/index.html#no-161",
+      "keywords": [
+        "생성형 AI",
+        "AI 리터러시",
+        "세계시민교육",
+        "세계시민역량",
+        "초등교육"
+      ],
+      "shelves": [
+        "A"
       ]
     }
   ]

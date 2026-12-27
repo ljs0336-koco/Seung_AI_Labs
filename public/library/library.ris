@@ -3221,3 +3221,95 @@ KW  - AI 교육
 KW  - ROS 2
 N1  - 연구 서고 E-15 · 학회 워크숍 · 교육용 로봇·피지컬 컴퓨팅
 ER  - 
+
+TY  - BOOK
+AU  - 교육부
+TI  - 교육분야 인공지능 윤리원칙(2026) 개정안 시안
+PY  - 2026
+DA  - 2026/12/16
+PB  - 교육부
+UR  - https://eiec.kdi.re.kr/policy/materialView.do?num=291471
+KW  - AI 윤리
+KW  - 교육부
+KW  - 인간의 주체성
+KW  - AI 판별
+KW  - 투명성
+N1  - 연구 서고 H-06 · 정책 보고서 · 책임 있는 AI·아동 안전
+ER  - 
+
+TY  - RPRT
+AU  - 김, 지하
+AU  - 정, 혜주
+TI  - 대학생의 생성형 AI 활용이 도전적 학습경험으로 이어지기 위한 조건은?
+T2  - KEDI Brief
+PY  - 2026
+DA  - 2026/11/26
+PB  - 한국교육개발원
+M1  - 22
+UR  - https://www.fnnews.com/news/202611261147323869
+KW  - 생성형 AI 활용 목적
+KW  - 도전적 학습경험
+KW  - 대학생
+KW  - AI 활용 지침
+KW  - 고차원 학습
+N1  - 연구 서고 G-17 · 정책 보고서 · AI의 학습 영향
+ER  - 
+
+TY  - JOUR
+AU  - 김, 민
+AU  - 박, 창민
+TI  - 생성형 AI 기반 초등 융합수업에서의 핵심역량 발현 양상과 조건에 대한 사례연구
+T2  - 정보교육학회논문지
+PY  - 2026
+DA  - 2026/10
+PB  - 한국정보교육학회
+SP  - 1101
+EP  - 1119
+UR  - https://www.earticle.net/Article/A495308
+KW  - 생성형 AI
+KW  - 융합수업
+KW  - 핵심역량
+KW  - 생태전환교육
+KW  - AI 역할 인식
+N1  - 연구 서고 A-21 · 동료심사 저널 · AI 리터러시·시민성
+ER  - 
+
+TY  - JOUR
+AU  - 임, 창윤
+AU  - 김, 동심
+AU  - 백, 상현
+TI  - 초등 CSCL 기반 AI융합교육 프로그램 개발 및 효과 분석
+T2  - 정보교육학회논문지
+PY  - 2026
+DA  - 2026/10
+PB  - 한국정보교육학회
+SP  - 1183
+EP  - 1202
+UR  - https://www.earticle.net/Article/A495313
+KW  - CSCL
+KW  - AI 융합교육
+KW  - 협력적 문제해결력
+KW  - AI 리터러시
+KW  - AI 윤리
+N1  - 연구 서고 A-22 · 동료심사 저널 · AI 리터러시·시민성
+ER  - 
+
+TY  - JOUR
+AU  - 강, 유미
+AU  - 이, 한빈
+AU  - 김, 귀훈
+TI  - 생성형 AI 기반 세계시민교육 프로그램이 초등학생의 인공지능 리터러시와 세계시민역량에 미치는 효과
+T2  - 정보교육학회논문지
+PY  - 2026
+DA  - 2026/10
+PB  - 한국정보교육학회
+SP  - 967
+EP  - 979
+UR  - https://www.earticle.net/Article/A495299
+KW  - 생성형 AI
+KW  - AI 리터러시
+KW  - 세계시민교육
+KW  - 세계시민역량
+KW  - 초등교육
+N1  - 연구 서고 A-23 · 동료심사 저널 · AI 리터러시·시민성
+ER  - 
