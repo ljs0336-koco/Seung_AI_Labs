@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="color-scheme" content="light">
+  <title>칭다오 여행 · 겨울 2박3일</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #faf9f5;
+  --ink: #222320;
+  --muted: #595a54;
+  --line: #d2d1c8;
+  --accent: #1d5473;
+  --roof: #a63d2d;
+  --bar: 3.25rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  font: 100%/1.55 Pretendard, "Malgun Gothic", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding: .65rem 0 calc(var(--bar) + 1rem); }
+body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+button, input, summary { font: inherit; }
+button { cursor: pointer; }
+button, a, summary { touch-action: manipulation; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 64rem); margin-inline: auto; }
+.mast { border-top: 4px solid var(--ink); }
+.mast-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(6rem,32%); align-items: stretch; column-gap: .9rem; padding-block: clamp(.85rem, 3vw, 2rem); }
+.mast-copy { align-self: center; min-width: 0; }
+.mast time { color: var(--muted); font-size: .9rem; font-weight: 580; font-variant-numeric: tabular-nums; white-space: nowrap; }
+h1 { font-size: clamp(2.45rem, 6vw, 4.25rem); font-weight: 740; line-height: 1.12; letter-spacing: -.067em; margin: .13rem 0 .12rem; white-space: nowrap; }
+.mast-photo { position: relative; overflow: hidden; min-height: 5.8rem; border: 1px solid var(--line); background: #f2f4f5; }
+.mast-photo svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.tabbar { background: var(--paper); border-block: 1px solid var(--ink); }
+.tabbar .wrap { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+.tabbar a { display: grid; place-items: center; min-height: var(--bar); color: var(--muted); text-decoration: none; font-weight: 580; }
+.tabbar a[aria-current="page"] { box-shadow: inset 0 3px var(--ink); color: var(--ink); font-weight: 780; }
+.enhanced .tabbar { position: fixed; z-index: 5; inset: auto 0 0; padding-bottom: env(safe-area-inset-bottom,0px); }
+.date-bar { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid var(--ink); }
+.date-bar a { display: grid; align-content: center; min-width: 0; min-height: 3.8rem; padding: .42rem .2rem; color: var(--muted); text-align: center; text-decoration: none; }
+.date-bar a + a { border-inline-start: 1px solid var(--line); }
+.date-bar strong { font-size: 1.02rem; line-height: 1.35; font-weight: 690; letter-spacing: -.03em; }
+.date-bar span { font-size: .84rem; line-height: 1.35; }
+.date-bar a[aria-current="date"] { background: var(--ink); color: #fff; }
+.day-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .75rem; padding: 1.15rem 0 .8rem; border-bottom: 2px solid var(--ink); }
+.day-heading h2, .screen-title { flex: 1 0 100%; font-size: clamp(1.62rem,3.2vw,2.4rem); font-weight: 730; letter-spacing: -.052em; line-height: 1.22; }
+.day-fare, .day-progress { font-size: .94rem; font-variant-numeric: tabular-nums; }
+.day-fare { color: var(--muted); }
+.day-progress { margin-inline-start: auto; color: var(--muted); }
+.route > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.timeline, .meal-list, .checklist { list-style: none; padding: 0; }
+.timeline > li { border-bottom: 1px solid var(--line); }
+.step-button, .stop summary { display: grid; grid-template-columns: 4.4rem 1fr auto; gap: .4rem; align-items: baseline; width: 100%; min-height: 3.45rem; padding: .87rem .25rem; border: none; background: none; color: var(--ink); text-align: left; }
+.step-time, .meal-time, .schedule dt { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.step-time { font-size: 1.07rem; font-weight: 590; letter-spacing: -.025em; line-height: 1.46; }
+.step-title { font-size: 1.08rem; font-weight: 620; line-height: 1.45; letter-spacing: -.025em; }
+.step-button[aria-current="step"] .step-time, .step-button[aria-current="step"] .step-title { color: var(--accent); font-weight: 730; }
+.step-button[aria-current="step"] .step-time { font-size: 1.23rem; line-height: 1.24; }
+.step-button[aria-current="step"] .step-title { font-size: 1.18rem; }
+.step-button:focus-visible { outline-offset: -2px; }
+.checkmark { font-size: .86rem; color: var(--muted); }
+.checkmark:empty { display: none; }
+.current-step, .stop-body { min-width: 0; }
+.stop-body { padding: 0 .25rem 1rem; }
+.current-body, .stop-body { line-height: 1.63; }
+.current-body > * + *, .stop-body > * + * { margin-top: .65rem; }
+.task-lines { list-style: none; padding: 0; }
+.task-lines li + li { margin-top: .35rem; }
+.cost { font-weight: 700; }
+.warn { border-inline-start: 3px solid var(--roof); padding: .28rem .75rem; background: #f7f1ee; font-size: .95rem; }
+.zh-addr { font-size: .95rem; color: var(--muted); }
+.zh-addr code { color: var(--ink); font-family: inherit; font-weight: 620; }
+.schedule { display: grid; gap: .24rem; margin-block: .6rem; }
+.schedule > div { display: grid; grid-template-columns: minmax(4.2rem,auto) minmax(0,1fr); gap: .85rem; align-items: baseline; }
+.schedule dt { font-weight: 680; }
+.schedule dd { color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; align-items: center; }
+.action { display: inline-flex; min-height: 44px; align-items: center; line-height: 1.35; text-decoration: underline; text-decoration-color: #92928a; font-weight: 570; font-size: .96rem; background: none; border: 0; padding: 0; color: inherit; }
+.copy-btn { color: var(--accent); text-decoration-color: var(--accent); font-weight: 650; }
+.copy-btn.copied { color: var(--roof); text-decoration: none; }
+.controls { display: grid; grid-template-columns: minmax(2.8rem,auto) minmax(0,1fr) minmax(2.8rem,auto); align-items: center; gap: .55rem; margin-top: .45rem; position: sticky; z-index: 3; bottom: calc(var(--bar) + env(safe-area-inset-bottom,0px)); margin-inline: -.3rem; padding: .4rem .3rem; background: var(--paper); }
+.controls button { min-height: 44px; padding: .4rem .55rem; background: none; border: 0; border-radius: 0; color: var(--ink); font-size: .96rem; }
+.controls button:disabled { color: #75756f; cursor: default; }
+.controls .finish { background: var(--ink); color: #fff; font-weight: 650; }
+.day + .day, .view + .view { margin-top: 1.5rem; }
+.enhanced .day + .day, .enhanced .view + .view { margin-top: 0; }
+.source { border-bottom: 1px solid var(--line); }
+.source > summary, .reference summary, .box summary { cursor: pointer; min-height: 44px; padding: .75rem 0; font-weight: 620; }
+.source > summary { color: var(--muted); }
+.source[open] > summary { color: var(--ink); }
+.source .reference, .source > .box { max-width: 45rem; padding: .25rem 0 1.35rem; }
+.reference > * + *, .box > * + * { margin-top: .85rem; }
+.reference ul, .box ul, .box ol { padding-inline-start: 1.25rem; }
+.reference li + li, .box li + li { margin-top: .45rem; }
+.screen-title { border-top: 1px solid var(--ink); padding: 1.25rem 0 .95rem; }
+.panel { min-width: 0; }
+.panel h2, .box h2 { font-size: 1.28rem; letter-spacing: -.03em; }
+.card-grid { display: grid; gap: 1.5rem 2.5rem; }
+.panel > h2 { border-bottom: 2px solid var(--ink); padding-bottom: .5rem; }
+.map-list { list-style: none; padding: 0; }
+.map-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .6rem; min-height: 3.1rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.map-list .place-link { display: inline-flex; min-height: 44px; align-items: center; gap: .35rem; text-decoration: none; font-weight: 600; }
+.map-list .place-link::after { content: "↗"; color: var(--muted); font-size: .9rem; }
+.map-list small { display: block; color: var(--muted); font-size: .85rem; font-weight: 450; }
+.meal-list > li { border-bottom: 1px solid var(--line); padding: .9rem 0; }
+.meal-list h3 { margin: .12rem 0 .35rem; font-size: 1.17rem; line-height: 1.4; letter-spacing: -.03em; }
+.meal-time { color: var(--muted); font-weight: 640; }
+#food .date-bar { margin-bottom: 1.15rem; }
+#food .panel > h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+html:not(.enhanced) #food .panel > h2 { position: static; clip-path: none; width: auto; height: auto; }
+.notice { border-inline-start: 2px solid var(--ink); padding: .3rem .8rem; margin-bottom: .85rem; }
+.quick-facts > div { padding: .85rem 0; border-top: 1px solid var(--line); }
+.quick-facts dt { font-size: 1.06rem; font-weight: 720; }
+.quick-facts dd, .after, .quiet, .storage { color: var(--muted); }
+.quick-facts dd { margin-top: .18rem; }
+.checklist li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; padding-block: .65rem; border-top: 1px solid var(--line); }
+.checklist label { min-height: 44px; display: flex; align-items: center; gap: .7rem; cursor: pointer; }
+.checklist input { width: 1.25rem; height: 1.25rem; accent-color: var(--ink); flex: none; }
+.checklist small { display: block; color: var(--muted); font-size: .92rem; }
+.checklist .action { font-size: .9rem; }
+.budget { width: 100%; border-collapse: collapse; }
+.budget caption { text-align: left; font-weight: 720; padding-bottom: .35rem; }
+.budget td, .budget th { border-bottom: 1px solid var(--line); text-align: left; padding: .5rem .2rem; vertical-align: top; }
+.budget td { font-variant-numeric: tabular-nums; }
+footer { border-top: 1px solid var(--line); padding: 1rem 0 1.5rem; margin-top: 2rem; font-size: .9rem; }
+.enhanced footer { padding-bottom: calc(var(--bar) + 1.35rem + env(safe-area-inset-bottom,0px)); }
+footer details { margin-top: .45rem; }
+footer summary { cursor: pointer; }
+footer pre { white-space: pre-wrap; font: inherit; }
+.step-bar { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.to-list { min-height: 44px; padding: 0 .6rem 0 0; border: 0; background: none; color: var(--ink); font-weight: 650; }
+.to-list::before { content: "‹"; margin-right: .4rem; font-size: 1.2em; }
+.day-layout > .current-step > h3 { outline: none; }
+.enhanced .view, .enhanced .day { scroll-margin-top: 40rem; }
+.meal-backup { margin-top: .4rem; border-top: 1px solid var(--line); }
+.meal-backup > summary, .transfer-jump a { min-height: 44px; padding-block: .65rem; font-weight: 650; cursor: pointer; }
+.stop .meal-backup > summary { display: list-item; padding-inline: 0; }
+.meal-backup ol { margin: 0; padding-inline-start: 1.55rem; }
+.meal-backup ol > li { padding: .4rem 0 .6rem .1rem; }
+.meal-backup ol > li + li { border-top: 1px solid var(--line); }
+.meal-backup li > strong { font-size: 1.05rem; }
+.meal-backup li > .order { margin: .1rem 0 .2rem; }
+.meal-backup li > p:not(.order) { color: var(--muted); }
+.ride-steps { margin: 0; padding-inline-start: 1.45rem; }
+.ride-steps li { padding: .35rem 0 .35rem .1rem; }
+.ride-steps li + li { border-top: 1px solid var(--line); }
+.ride-steps li p { margin: .14rem 0 0; }
+.transfer-jump a { display: inline-block; }
+.phrases { border-top: 1px solid var(--line); }
+.phrases > summary { cursor: pointer; min-height: 44px; padding: .65rem 0; font-weight: 650; }
+.phrases ul { list-style: none; padding: 0 0 .6rem; margin: 0; }
+.phrases li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .5rem; }
+.phrases li + li { margin-top: .55rem; padding-top: .5rem; border-top: 1px dashed var(--line); }
+.phrases [lang="zh-Hans"] { display: block; font-size: 1.12rem; font-weight: 680; line-height: 1.45; }
+.phrases .yomi { display: block; color: var(--muted); font-size: .92rem; }
+.phrases .mean { display: block; font-size: .92rem; }
+@media (min-width: 42rem), (min-width: 34rem) and (orientation: landscape) and (max-height: 30rem) {
+  .step-bar { display: none; }
+  .mast-inner { grid-template-columns: minmax(0,1fr) 34%; }
+  .mast-photo { min-height: 7rem; }
+  .day-heading { align-items: baseline; padding-block: 1.55rem .95rem; }
+  .day-heading h2 { flex: 0 1 auto; margin-right: .4rem; }
+  .enhanced .day-layout { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: clamp(1.1rem,3.4vw,3rem); align-items: start; }
+  .day-layout > .current-step { grid-column: 2; grid-row: 1; padding: 1.1rem 0 1rem clamp(1rem,2.5vw,2.4rem); border-left: 1px solid var(--line); }
+  .day-layout > .current-step > .step-time { display: block; color: var(--accent); font-size: clamp(2.2rem,4.4vw,3.5rem); font-weight: 590; line-height: 1.08; letter-spacing: -.055em; }
+  .day-layout > .current-step > h3 { font-size: 1.48rem; margin: .2rem 0 .85rem; letter-spacing: -.04em; }
+  .day-layout > .route { grid-column: 1; grid-row: 1; }
+  .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #food .card-grid { grid-template-columns: 1fr; }
+  #food .meal-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 2rem; }
+  .checklist { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 2rem; }
+}
+@media (min-width: 42rem) and (max-width: 62rem) {
+  .wrap { width: calc(100% - 2.5rem); }
+  .enhanced:has(#days:not([hidden])) .mast, .enhanced:has(#food:not([hidden])) .mast { position: absolute; inset: 0 0 auto; border-top: 0; }
+  .enhanced:has(#days:not([hidden])) body, .enhanced:has(#food:not([hidden])) body { border-top: 3px solid var(--ink); }
+  .enhanced:has(#days:not([hidden])) .mast-photo, .enhanced:has(#food:not([hidden])) .mast-photo { display: none; }
+  .enhanced #days > .date-bar, .enhanced #food > .date-bar { margin-inline-start: 16rem; border-top: 0; }
+  .enhanced:has(#days:not([hidden])) .mast-copy, .enhanced:has(#food:not([hidden])) .mast-copy { max-width: 15.2rem; }
+  .enhanced #food > .screen-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .date-bar a { min-height: 2.8rem; }
+  .enhanced .day:not([hidden]) { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); grid-template-rows: auto auto 1fr; column-gap: 1.4rem; border-top: 1px solid var(--ink); }
+  .enhanced .day-layout { display: contents; }
+  .enhanced .day > .day-heading { grid-column: 1; grid-row: 1; border-bottom-width: 1px; }
+  .enhanced .day-layout > .route { grid-column: 1; grid-row: 2; }
+  .enhanced .day-layout > .current-step { grid-column: 2; grid-row: 1 / span 3; padding-left: 1.4rem; }
+  .enhanced .day > .source { grid-column: 1 / -1; }
+  .step-button { grid-template-columns: 4rem 1fr auto; min-height: 2.55rem; padding-block: .46rem; }
+  .step-button .step-title, .step-button[aria-current="step"] .step-title, .step-button .step-time, .step-button[aria-current="step"] .step-time { font-size: 1rem; }
+  .day-layout > .current-step { padding-top: .5rem; }
+  .day-layout > .current-step > .step-time { display: inline; font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em; margin-right: .45rem; }
+  .day-layout > .current-step > h3 { display: inline; font-size: 1.35rem; }
+  .day-layout > .current-step > .current-body { margin-top: .5rem; }
+}
+@media (orientation: landscape) and (max-height: 30rem) {
+  :root { --bar: 2.75rem; }
+  .mast-inner { display: flex; justify-content: space-between; padding: .3rem 0; }
+  .mast-copy { display: flex; flex-wrap: wrap; column-gap: 1rem; align-items: center; }
+  .mast-copy h1 { font-size: 1.4rem; order: -1; }
+  .mast-photo { display: none; }
+  .date-bar a { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: .35rem; }
+  .day-heading { padding-block: .6rem; }
+  .day-heading h2 { flex: 0 1 auto; font-size: 1.35rem; }
+  .day-heading .day-fare { font-size: .9rem; }
+  .day-layout > .current-step { padding-top: .65rem; }
+  .day-layout > .current-step > .step-time { font-size: 1.75rem; }
+  .day-layout > .current-step > h3 { font-size: 1.18rem; margin: .1rem 0 .4rem; }
+  .day-layout { gap: 1rem; }
+}
+@media (max-width: 62rem) {
+  :root { --bar: 3rem; }
+  .mast { border-top-width: 3px; }
+  .mast-inner { grid-template-columns: minmax(0,1fr) minmax(6rem,34%); padding-block: .4rem; }
+  .mast-copy { display: flex; align-items: baseline; gap: .7rem; }
+  .mast h1 { order: -1; margin: 0; font-size: 1.55rem; line-height: 1.3; }
+  .mast-photo { min-height: 2.6rem; }
+  .date-bar a { min-height: 2.9rem; padding-block: .25rem; }
+  .date-bar strong { font-size: .96rem; line-height: 1.25; }
+  .date-bar span { font-size: .78rem; line-height: 1.25; }
+  .day-heading { align-items: baseline; padding: .6rem 0 .45rem; }
+  .day-heading h2 { flex: 0 1 auto; font-size: 1.35rem; }
+  .step-button, .stop summary { grid-template-columns: 4.5rem 1fr auto; min-height: 2.75rem; padding-block: .56rem; }
+  .step-button[aria-current="step"] .step-time { font-size: 1.07rem; line-height: 1.46; }
+  .step-button[aria-current="step"] .step-title { font-size: 1.08rem; }
+  .current-body { line-height: 1.5; }
+  .current-body > * + * { margin-top: .45rem; }
+  .screen-title { padding: .7rem 0 .55rem; font-size: 1.45rem; }
+  .card-grid { gap: 1rem 2rem; }
+  .meal-list > li { padding: .6rem 0; }
+  .checklist li { padding-block: .3rem; }
+  .quick-facts > div { padding: .55rem 0; }
+  footer { margin-top: .8rem; padding-top: .5rem; }
+  .current-body .action { min-height: 2.5rem; }
+  .enhanced #food > .screen-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #food .date-bar { margin-bottom: .4rem; }
+}
+@media (max-width: 41.99rem) {
+  .mast-inner { grid-template-columns: minmax(0,1fr) 5.5rem; }
+  .mast-copy { display: block; }
+  .mast time { display: block; font-size: .84rem; margin-top: .08rem; }
+  .date-bar strong { font-size: .88rem; }
+  .date-bar span { font-size: .74rem; }
+  .step-button, .stop summary { grid-template-columns: 3.7rem minmax(0,1fr) auto; }
+}
+@media (max-width: 41.99rem) and (orientation: portrait), (max-width: 33.99rem), (max-width: 41.99rem) and (min-height: 30.01rem) {
+  .enhanced:not(.step-open) .current-step { display: none; }
+  .enhanced.step-open .mast, .enhanced.step-open #days .date-bar, .enhanced.step-open .day-heading, .enhanced.step-open .day .route, .enhanced.step-open .day > .source, .enhanced.step-open footer { display: none; }
+  .enhanced.step-open .view { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom,0px)); }
+  .current-step > .step-time { display: inline; color: var(--accent); font-size: 1.3rem; font-weight: 700; margin-right: .5rem; }
+  .current-step > h3 { display: inline; font-size: 1.3rem; letter-spacing: -.035em; line-height: 1.35; }
+  .current-body { margin-top: .6rem; }
+}
+@media print {
+  .tabbar, .controls, .step-button, .current-step, .date-bar, footer { display: none !important; }
+  .step-open .mast, .step-open .day-heading, .step-open .day .route, .step-open .day > .source { display: revert !important; }
+  .view[hidden], .day[hidden], .stop[hidden], #food .panel[hidden] { display: block !important; }
+  .wrap { width: 100%; }
+}
+@font-face {
+  font-family: Pretendard;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(../kagoshima-travel-guide/pretendard.woff2) format("woff2");
+}
+  </style>
+</head>
+<body id="top">
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="mast-copy">
+        <time>12/30–1/2 · 2박3일</time>
+        <h1>칭다오</h1>
+      </div>
+      <figure class="mast-photo" aria-label="성 미카엘 대성당 첨탑과 잔교, 겨울 바다 일러스트">
+        <svg viewBox="10 10 300 105" preserveAspectRatio="xMidYMax slice" role="img" aria-hidden="true">
+          <rect width="320" height="120" fill="#eef2f4"/>
+          <circle cx="268" cy="30" r="14" fill="#e5d6c5"/>
+          <path d="M0 78 Q70 54 155 68 T320 62 L320 120 L0 120 Z" fill="#d8e1e6"/>
+          <g fill="#222320">
+            <rect x="64" y="42" width="12" height="36"/>
+            <rect x="92" y="42" width="12" height="36"/>
+            <rect x="74" y="54" width="20" height="24"/>
+          </g>
+          <polygon points="62,42 70,18 78,42" fill="#a63d2d"/>
+          <polygon points="90,42 98,18 106,42" fill="#a63d2d"/>
+          <rect x="69" y="12" width="2" height="7" fill="#222320"/>
+          <rect x="97" y="12" width="2" height="7" fill="#222320"/>
+          <polygon points="18,78 36,64 54,78" fill="#a63d2d"/>
+          <polygon points="116,78 136,62 156,78" fill="#a63d2d"/>
+          <polygon points="150,78 168,67 186,78" fill="#b75544"/>
+          <rect x="0" y="78" width="320" height="42" fill="#1d5473"/>
+          <line x1="184" y1="88" x2="296" y2="88" stroke="#faf9f5" stroke-width="2.5"/>
+          <polygon points="274,87 286,77 298,87" fill="#a63d2d"/>
+          <rect x="280" y="81" width="12" height="6" fill="#faf9f5"/>
+          <path d="M12 99 Q42 94 72 99 T132 99 T192 99" fill="none" stroke="#faf9f5" stroke-opacity=".45" stroke-width="1.5"/>
+          <path d="M124 109 Q160 104 196 109 T268 109" fill="none" stroke="#faf9f5" stroke-opacity=".35" stroke-width="1.5"/>
+        </svg>
+      </figure>
+    </div>
+  </header>
+  <nav class="tabbar" aria-label="여행 메뉴">
+    <div class="wrap"><a href="#days">일정</a><a href="#food">식사</a><a href="#maps">지도</a><a href="#travel">교통</a><a href="#prep">준비</a></div>
+  </nav>
+  <main class="wrap">
+    <noscript><p class="notice">날짜와 장소를 펼쳐 읽을 수 있어요. 완료 체크와 주소 복사를 쓰려면 브라우저에서 열어 주세요.</p></noscript>
+
+    <!-- ==================== 1. 일정 탭 ==================== -->
+    <section class="view" id="days" data-view aria-label="날짜별 일정">
+      <nav class="date-bar" aria-label="날짜 선택">
+        <a href="#wed"><strong>전날 수</strong><span>운서역</span></a>
+        <a href="#thu"><strong>1일차 목</strong><span>구시가지</span></a>
+        <a href="#fri"><strong>2일차 금</strong><span>조망·야경</span></a>
+        <a href="#sat"><strong>3일차 토</strong><span>귀국</span></a>
+      </nav>
+
+      <!-- Day 0: 12/30 (수) -->
+      <article class="day" id="wed" data-day aria-labelledby="wed-overview">
+        <div class="day-heading">
+          <h2 id="wed-overview">전날 · 운서역 이동과 최종 점검</h2>
+          <span class="day-fare">한국시각(KST) · 기내 10kg 계량</span>
+          <span class="day-progress" data-progress role="status" hidden></span>
+        </div>
+        <div class="day-layout">
+          <div class="current-step" hidden></div>
+          <div class="route">
+            <h3>시간순 일정</h3>
+            <ol class="timeline">
+              <li>
+                <details class="stop" data-step="wed-move">
+                  <summary><span class="step-time">15:30</span><span class="step-title">불광역 → 운서역 이동</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">지하철 6호선 → DMC 환승 → 공항철도 일반 · 약 70~80분</p>
+                    <p class="route-hint">6호선(불광→역촌→응암→새절→증산→디지털미디어시티, 약 10~12분)에서 공항철도 일반열차(DMC→운서, 약 40~42분)로 환승하세요.</p>
+                    <ul class="task-lines">
+                      <li>출발 전 <strong>21인치 캐리어 + 소형 백팩 합산 10kg 이내</strong>를 최종 계량하세요.</li>
+                      <li>보조배터리(100Wh 이하·용량 표기 확인)는 반드시 백팩(기내 휴대)에 분리합니다.</li>
+                    </ul>
+                    <div class="actions"><a class="action" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD" target="_blank" rel="noopener">운서역 네이버지도</a><a class="action" href="#prep">출발 전 체크리스트</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="wed-hotel">
+                  <summary><span class="step-time">17:00</span><span class="step-title">디케이 인천 에어포트 호텔 체크인</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">운서역 도보 약 210m (약 3분) · 스탠다드 더블 A</p>
+                    <ul class="task-lines">
+                      <li>체크인 후 내일 새벽 05:26 첫차 승차 동선을 한 번 확인해 두세요.</li>
+                    </ul>
+                    <div class="actions"><a class="action" href="https://map.naver.com/p/search/%EB%94%94%EC%BC%80%EC%9D%B4%20%EC%9D%B8%EC%B2%9C%20%EC%97%90%EC%96%B4%ED%8F%AC%ED%8A%B8%20%ED%98%B8%ED%85%94" target="_blank" rel="noopener">호텔 네이버지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="wed-dinner">
+                  <summary><span class="step-time">18:30</span><span class="step-title">운서역 주변 저녁과 새벽 간식</span></summary>
+                  <div class="stop-body">
+                    <p class="route-hint">운서역 인근에서 자극적이지 않은 저녁을 먹고, 내일 새벽에 먹을 간단한 간식·물을 편의점에서 사 두세요.</p>
+                    <div class="actions"><a class="action" href="#menu-wed">전날 식사 메모</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="wed-check">
+                  <summary><span class="step-time">21:00</span><span class="step-title">취침 전 최종 점검 · 04:40 알람</span></summary>
+                  <div class="stop-body">
+                    <ul class="task-lines">
+                      <li><strong>오프라인 저장</strong>: 진에어·티웨이 e-티켓, MG 호텔 예약확인서 PDF, 여행자 보험, <strong>중국 온라인 입국신고서 QR</strong>.</li>
+                      <li><strong>앱 점검</strong>: 알리페이(칭다오 지하철 승차코드 활성화)·위챗페이·고덕지도·파파고 중국어 오프라인 팩.</li>
+                      <li>휴대폰·보조배터리 완충 후 <strong>04:40 기상 알람</strong>을 맞춥니다.</li>
+                    </ul>
+                    <div class="actions"><a class="action" href="#prep">체크리스트 확인</a><a class="action" href="#payment">결제·통신 안내</a></div>
+                  </div>
+                </details>
+              </li>
+            </ol>
+          </div>
+          <details class="source"><summary>전날 요약</summary><div class="reference"><p>12월 30일(수) 오후 운서역으로 이동해 전박합니다. 심야택시 없이 다음 날 05:26 공항철도 첫차로 인천공항 T2에 도착하기 위한 준비 일정입니다.</p></div></details>
+        </div>
+      </article>
+
+      <!-- Day 1: 12/31 (목) -->
+      <article class="day" id="thu" data-day aria-labelledby="thu-overview">
+        <div class="day-heading">
+          <h2 id="thu-overview">입국 · 구시가지 실내 위주 · 연말 야경</h2>
+          <span class="day-fare">칭다오 -1시간 · -5~7°C 강풍·비/눈 대비</span>
+          <span class="day-progress" data-progress role="status" hidden></span>
+        </div>
+        <div class="day-layout">
+          <div class="current-step" hidden></div>
+          <div class="route">
+            <h3>시간순 일정</h3>
+            <ol class="timeline">
+              <li>
+                <details class="stop" data-step="thu-arex">
+                  <summary><span class="step-time">05:26</span><span class="step-title">운서역 → 인천공항 T2 (공항철도 첫차)</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">KST · 소요 약 14~15분 (05:40~05:41 T2 도착)</p>
+                    <ul class="task-lines">
+                      <li>05:10쯤 호텔 출발 권장. 첫차를 놓치면 <strong>다음 열차는 05:43</strong>입니다.</li>
+                      <li>당일 공항철도 앱에서 첫차 시각을 한 번 더 확인하세요.</li>
+                    </ul>
+                    <div class="actions"><a class="action" href="#flights">항공 수속 안내</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-flight">
+                  <summary><span class="step-time">05:45</span><span class="step-title">인천공항 T2 수속 · 진에어 LJ 841</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">07:20 ICN T2 → 08:15 TAO 현지 (비행 약 1시간 55분)</p>
+                    <p class="warn"><strong>수속 마감 06:30 (출발 50분 전).</strong> 기내수하물 합산 10kg(세 변 합 115cm) 이내, 보조배터리는 앞좌석 아래·주머니 보관(선반 보관·기내 충전 금지).</p>
+                    <ul class="task-lines">
+                      <li>진에어 국제선은 인천공항 <strong>제2여객터미널(T2)</strong> 출발입니다.</li>
+                    </ul>
+                    <div class="actions"><a class="action" href="#flights">수하물·보조배터리 규정</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-arrive">
+                  <summary><span class="step-time">08:15</span><span class="step-title">자오둥공항 입국심사 · 통신 확인</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">이후 칭다오 현지시각(GMT+8, 한국보다 1시간 느림)</p>
+                    <ul class="task-lines">
+                      <li>한국 일반여권 <strong>30일 무비자</strong> 입국 대상. 여권 + <strong>온라인 입국신고서 QR</strong> + MG 호텔 영문/중문 주소를 준비하세요.</li>
+                      <li>로밍 또는 eSIM 데이터 연결, 알리페이·고덕지도 실행을 확인합니다.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路31号 民国酒店">호텔 중문주소 복사</button><a class="action" href="#stay">숙소 정보</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-metro">
+                  <summary><span class="step-time">09:20</span><span class="step-title">자오둥공항 → 칭다오역 (지하철 8→3호선)</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">약 80~95분 · 7위안 수준 · 알리페이 승차코드</p>
+                    <p class="route-hint">8호선 남부 구간 개통(2026.09)으로 <strong>5·4광장역 환승(약 80~85분)</strong> 또는 <strong>칭다오북역 환승(약 85~95분)</strong> 모두 가능합니다.</p>
+                    <ul class="task-lines">
+                      <li><strong>안 A(5·4광장역 환승)</strong>: 8호선(자오둥공항→5·4광장, 일반 약 55~60분) → 3호선(칭다오역 방면 7정거장, 약 18~20분).</li>
+                      <li><strong>안 B(칭다오북역 환승)</strong>: 8호선(약 30~35분) → 3호선(22정거장, 약 45분).</li>
+                      <li>눈비·강풍이 심해 캐리어 이동이 버거우면 디디(DiDi) 택시(약 50~70분)를 검토하세요.</li>
+                    </ul>
+                    <div class="actions"><a class="action" href="#metro">지하철 환승 상세</a><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%AB%99" target="_blank" rel="noopener">칭다오역 고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-bag">
+                  <summary><span class="step-time">10:50</span><span class="step-title">MG 호텔 도착 · 무료 짐 보관</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">칭다오역 G출구 도보 약 8~10분 · 24시간 프런트 무료 보관</p>
+                    <p class="zh-addr">중문명 <code>民国酒店(青岛火车站栈桥店)</code> · <code>青岛市市南区中山路31号</code></p>
+                    <ul class="task-lines">
+                      <li>예약확인서 PDF 오프라인 제시 후 짐을 맡기고, <strong>14:00 체크인</strong>과 <strong>조식 시간(통상 07:30~09:30)</strong>을 확인하세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路31号 民国酒店">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%B8%82%E5%B8%82%E5%8D%97%E5%8C%BA%E4%B8%AD%E5%B1%B1%E8%B7%AF31%E5%8F%B7" target="_blank" rel="noopener">고덕지도</a></div>
+                    <details class="phrases"><summary>프런트 중국어 · 2문장</summary><ul><li><div><span lang="zh-Hans">你好，我有预订，可以先寄存行李吗？</span><span class="yomi">니하오, 워 여우 위딩, 커이 시엔 지춘 싱리 마?</span><span class="mean">안녕하세요, 예약했는데 짐을 먼저 맡길 수 있을까요?</span></div><button type="button" class="action copy-btn" data-copy="你好，我有预订，可以先寄存行李吗？">복사</button></li><li><div><span lang="zh-Hans">请问早餐是几点到几点？</span><span class="yomi">칭원 자오찬 스 지디엔 다오 지디엔?</span><span class="mean">조식은 몇 시부터 몇 시까지인가요?</span></div><button type="button" class="action copy-btn" data-copy="请问早餐是几点到几点？">복사</button></li></ul></details>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-lunch">
+                  <summary><span class="step-time">11:30</span><span class="step-title">점심 · 춘허러우 또는 지우룽찬팅</span></summary>
+                  <div class="stop-body">
+                    <p class="route-hint">호텔에서 걸어서 5~10분. 12:00 피크 전에 들어가 단품 1~2개 + 밥/만두 조합으로 가볍게 드세요.</p>
+                    <p class="zh-addr">춘허러우 <code>春和楼(中山路146号)</code> · 지우룽찬팅 <code>九龙餐厅(大沽路6号)</code></p>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路146号 春和楼">춘허러우 복사</button><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">지우룽찬팅 복사</button><a class="action" href="#menu-thu">1일차 식사·대안</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-cathedral">
+                  <summary><span class="step-time">12:30</span><span class="step-title">성 미카엘 대성당 외관·내부</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">호텔 도보 5~7분 · 내부 08:30~17:00(16:30 마감) · 성인 10위안</p>
+                    <p class="zh-addr">중문 <code>青岛圣弥厄尔大教堂 (浙江路天主教堂)</code></p>
+                    <ul class="task-lines">
+                      <li>외부 광장은 무료. 12/31 북풍(5~6급, 돌풍 8급)이 강하므로 광장은 짧게 보고 내부 관람 후 중산루 실내 카페에서 몸을 녹이세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛圣弥厄尔大教堂">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%9C%A3%E5%BC%A5%E5%8E%84%E5%B0%94%E5%A4%A7%E6%95%99%E5%A0%82" target="_blank" rel="noopener">고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-checkin">
+                  <summary><span class="step-time">13:45</span><span class="step-title">MG 호텔 체크인 · 짧은 휴식</span></summary>
+                  <div class="stop-body">
+                    <p class="warn"><strong>다음 코스(독일 총독관저) 동절기 입장 마감은 16:00입니다.</strong> 14:00 체크인·짐 정리 후 지체 없이 14:20~14:30에 출발하세요.</p>
+                    <ul class="task-lines">
+                      <li>방한 장비를 점검하고 여권·보조배터리·우산을 챙겨 나갑니다.</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-governor">
+                  <summary><span class="step-time">14:30</span><span class="step-title">독일 총독관저 구지 박물관 (실내 중심)</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">디디 약 10~15분 · 동절기 09:00~16:30(16:00 입장 마감) · 20위안</p>
+                    <p class="zh-addr">중문 <code>青岛德国总督楼旧址博物馆 (迎宾馆)</code></p>
+                    <ul class="task-lines">
+                      <li>실내 비중이 높아 비/눈·강풍 예보가 있는 12/31 오후에 가장 쾌적한 코스입니다.</li>
+                      <li><strong>대체 실내 동선</strong>: 이동 지연으로 16:00 마감을 넘기면 중산루 역사거리 실내 상점가 또는 믹스씨(MixC) 몰로 전환하세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛德国总督楼旧址博物馆">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%BE%B7%E5%9B%BD%E6%80%BB%E7%9D%A3%E6%A5%BC%E6%97%A7%E5%9D%80%E5%8D%9A%E7%89%A9%E9%A6%86" target="_blank" rel="noopener">고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-evening">
+                  <summary><span class="step-time">16:30</span><span class="step-title">잔교 조망 → 저녁 촨거위수이자오 · 야경</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">잔교 무료 · 저녁 촨거위수이자오(먹물·황화어 물만두)</p>
+                    <p class="route-hint">잔교(<code>栈桥</code>)는 바닷바람이 매우 강합니다. 악천후면 방파제 끝까지 가지 말고 입구 조망 후 바로 저녁으로 이동하세요.</p>
+                    <ul class="task-lines">
+                      <li>저녁: <strong>촨거위수이자오(船歌鱼水饺)</strong> 대포도/중산루점(<code>海泊路24号</code>, 10:30~21:00). QR·사진 주문이 쉬워 혼밥에 최적입니다.</li>
+                      <li>식사 후 중산루·성당 연말 야경만 가볍게 보고 호텔 복귀(자정 야외 대기는 한파·심야 이동 부담으로 비권장).</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区海泊路24号 船歌鱼水饺">저녁 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%A0%88%E6%A1%A5" target="_blank" rel="noopener">잔교 고덕지도</a><a class="action" href="#menu-thu">1일차 식사 상세</a></div>
+                  </div>
+                </details>
+              </li>
+            </ol>
+          </div>
+          <details class="source"><summary>1일차 날씨·실내 전환 요약</summary><div class="reference"><p>12월 31일(목)은 -5~7°C, 구름 많음→맑음·일부 비/눈과 강한 북풍(5~6급, 돌풍 8급) 예보입니다. 야외 해안 체류를 줄이고 성당 내부·독일 총독관저(16:00 입장 마감)·중산루 카페 위주로 움직입니다.</p></div></details>
+        </div>
+      </article>
+
+      <!-- Day 2: 1/1 (금·원단) -->
+      <article class="day" id="fri" data-day aria-labelledby="fri-overview">
+        <div class="day-heading">
+          <h2 id="fri-overview">신년 · 미술관 · 소어산 · 팔대관 · 5·4광장</h2>
+          <span class="day-fare">맑음~구름 -5~2°C · 원단 공휴일 영업 확인</span>
+          <span class="day-progress" data-progress role="status" hidden></span>
+        </div>
+        <div class="day-layout">
+          <div class="current-step" hidden></div>
+          <div class="route">
+            <h3>시간순 일정</h3>
+            <ol class="timeline">
+              <li>
+                <details class="stop" data-step="fri-breakfast">
+                  <summary><span class="step-time">07:30</span><span class="step-title">MG 호텔 조식 · 방한 무장</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">조식 포함 (통상 07:30~09:30)</p>
+                    <ul class="task-lines">
+                      <li>신년 아침은 영하권(-5~2°C)입니다. 목도리·장갑·귀마개·핫팩까지 챙겨 나가세요.</li>
+                      <li>1월 1일 원단 연휴이므로 오늘 들를 식당·1903 베이커리 영업 상태를 오전 중 고덕지도에서 한 번 확인하세요.</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-art">
+                  <summary><span class="step-time">09:00</span><span class="step-title">칭다오시 미술관</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">3/4호선 런민후이탕(人民会堂)역 B출구 도보 2분 · 무료·무예약(여권 지참)</p>
+                    <p class="zh-addr">중문 <code>青岛市美术馆</code> · 09:00~17:00 (16:30 입장 마감, 원단 정상 개관)</p>
+                    <ul class="task-lines">
+                      <li>붉은 벽과 노란 기와 건축, 실내 전시가 깔끔해 겨울 오전에 제격입니다.</li>
+                      <li>임시 휴관 시 다쉐루(<code>大学路</code>)·위산루 골목 사진 촬영 후 인근 실내 카페로 이동하세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市美术馆">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%B8%82%E7%BE%8E%E6%9C%AF%E9%A6%86" target="_blank" rel="noopener">고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-hill">
+                  <summary><span class="step-time">10:15</span><span class="step-title">소어산 공원 (또는 신호산 택 1)</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">미술관 도보 약 10~15분 · 무료 개방 (06:00~20:00)</p>
+                    <p class="zh-addr">소어산 <code>小鱼山公园</code> · 대안 신호산 <code>信号山公园</code></p>
+                    <ul class="task-lines">
+                      <li>붉은 지붕 구시가지와 겨울 바다를 한눈에 조망합니다. 체력·바람을 고려해 <strong>한 곳만 선택</strong>하세요.</li>
+                      <li>바람이 너무 차면 다쉐루(<code>大学路</code>) 카페 거리 실내로 바로 전환합니다.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="小鱼山公园">소어산 복사</button><button type="button" class="action copy-btn" data-copy="信号山公园">신호산 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E5%B0%8F%E9%B1%BC%E5%B1%B1%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-lunch">
+                  <summary><span class="step-time">11:45</span><span class="step-title">점심 · 구시가지 혼밥 (또는 믹스씨)</span></summary>
+                  <div class="stop-body">
+                    <p class="route-hint">전날 못 간 <strong>지우룽찬팅(九龙餐厅)</strong> 또는 <strong>촨거위수이자오</strong> 중 선택하세요. 원단 휴무면 믹스씨(MixC) 몰 푸드코트가 가장 확실합니다.</p>
+                    <div class="actions"><a class="action" href="#menu-fri">2일차 식사·대안</a><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">지우룽찬팅 복사</button></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-badaguan">
+                  <summary><span class="step-time">13:15</span><span class="step-title">팔대관 산책 · 화스루/공주루</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">3호선 타이핑자오궁위안(太平角公园)역 도보 10분 · 거리 무료</p>
+                    <p class="zh-addr">팔대관 <code>八大关</code> · 화스루 <code>花石楼</code>(8.5위안, 08:30~17:30·원단 개관) · 공주루 <code>公主楼</code>(20위안)</p>
+                    <ul class="task-lines">
+                      <li>유럽풍 빌라 거리와 해변 산책. 추우면 <strong>화스루 실내 관람</strong> 위주로 보고 바로 이동하세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛八大关风景区 花石楼">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E8%8A%B1%E7%9F%B3%E6%A5%BC" target="_blank" rel="noopener">화스루 고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-1903">
+                  <summary><span class="step-time">15:15</span><span class="step-title">덩저우루 1903 베이커리·기념품점</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">디디 약 15~20분 · 맥주박물관 본관 휴관 대체 코스</p>
+                    <p class="warn"><strong>칭다오 맥주박물관 본관은 2026.12.01~2027.06 하순 리모델링 휴관</strong>입니다. 외부 덩저우루 56호 <strong>1903 베이커리·문화상품점</strong>은 정상 영업하며 맥주빵·기념품 구매에 좋습니다.</p>
+                    <p class="zh-addr">중문 <code>青岛市市北区登州路56号 1903面包坊</code></p>
+                    <ul class="task-lines">
+                      <li>체력이 빠지거나 1/1 단축 영업이면 과감히 생략하고 믹스씨(MixC) 몰로 직행하세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%99%BB%E5%B7%9E%E8%B7%AF56%E5%8F%B7%201903%E9%9D%A2%E5%8C%85%E5%9D%8A" target="_blank" rel="noopener">고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-mixc">
+                  <summary><span class="step-time">16:45</span><span class="step-title">5·4광장 믹스씨(MixC) 이른 저녁·보온</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">3호선 우쓰광창(五四广场)역 연결 · 실내 식사·카페</p>
+                    <p class="zh-addr">중문 <code>青岛万象城 (山东路6号甲)</code></p>
+                    <ul class="task-lines">
+                      <li>18:30 조명쇼 전까지 실내에서 식사·카페 휴식으로 체온을 충분히 채워 두세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛万象城">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도</a><a class="action" href="#menu-fri">2일차 식사 상세</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-light">
+                  <summary><span class="step-time">18:30</span><span class="step-title">5·4광장·부상만 야간 조명쇼 → 복귀</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">동절기 18:30~21:00 연속 점등 · 복귀 3호선 직통 약 18~20분</p>
+                    <p class="zh-addr">중문 <code>五四广场</code></p>
+                    <ul class="task-lines">
+                      <li>해변 야외라 매우 춥습니다. 핵심 30~40분 감상 후 <strong>3호선 우쓰광창역 → 칭다오역</strong> 직통(7정거장)으로 복귀하세요.</li>
+                      <li>호텔 복귀 후 짐 정리와 내일 <strong>09:20 출발</strong> 준비를 마칩니다.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛五四广场">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%BA%94%E5%9B%9B%E5%B9%BF%E5%9C%BA" target="_blank" rel="noopener">고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+            </ol>
+          </div>
+          <details class="source"><summary>2일차 요약·맥주박물관 대체 안내</summary><div class="reference"><p>1월 1일(금·원단)은 맑음~구름(-5~2°C) 예보로 시야가 좋아 조망·산책 코스를 집중했습니다. 맥주박물관 본관은 리모델링 휴관(2026.12.01~2027.06 하순)이므로 1903 베이커리·문화상품점으로 대체합니다.</p></div></details>
+        </div>
+      </article>
+
+      <!-- Day 3: 1/2 (토) -->
+      <article class="day" id="sat" data-day aria-labelledby="sat-overview">
+        <div class="day-heading">
+          <h2 id="sat-overview">귀국 · 09:20 출발 엄수 → 자오둥공항</h2>
+          <span class="day-fare">TW 608 (13:25) · 점심 이후 공항 출발 불가</span>
+          <span class="day-progress" data-progress role="status" hidden></span>
+        </div>
+        <div class="day-layout">
+          <div class="current-step" hidden></div>
+          <div class="route">
+            <h3>시간순 일정</h3>
+            <ol class="timeline">
+              <li>
+                <details class="stop" data-step="sat-pack">
+                  <summary><span class="step-time">07:30</span><span class="step-title">호텔 조식 · 최종 짐 정리</span></summary>
+                  <div class="stop-body">
+                    <ul class="task-lines">
+                      <li>기념품 포함 <strong>캐리어 + 백팩 합산 10kg 이하</strong> 재확인(티웨이 기내 10kg 검사 엄격).</li>
+                      <li>여권·충전기·보조배터리(기내 백팩) 객실 누락 점검.</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="sat-checkout">
+                  <summary><span class="step-time">09:00</span><span class="step-title">MG 호텔 조기 체크아웃</span></summary>
+                  <div class="stop-body">
+                    <p class="route-hint">공식 체크아웃은 12:00이지만, 13:25 귀국편 수속과 지하철 이동을 위해 <strong>09:20~09:30 출발</strong>을 엄수합니다.</p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="sat-walk">
+                  <summary><span class="step-time">09:20</span><span class="step-title">MG 호텔 → 칭다오역 도보</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">도보 약 8~10분 · 노면 결빙 시 5~10분 여유</p>
+                    <div class="actions"><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%AB%99" target="_blank" rel="noopener">칭다오역 고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="sat-metro">
+                  <summary><span class="step-time">09:35</span><span class="step-title">칭다오역 → 자오둥공항역 (3→8호선)</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">목표 도착 10:55~11:10 · 약 80~95분</p>
+                    <ol class="ride-steps">
+                      <li><strong>추천 안 A · 5·4광장역 환승 (약 80~85분)</strong><p>3호선(칭다오역→5·4광장역, 7정거장 약 18~20분) → <strong>8호선 시발역 탑승</strong>(일반 약 55~60분). 캐리어를 두고 앉아 가기 유리합니다.</p></li>
+                      <li><strong>대안 B · 칭다오북역 환승 (약 85~95분)</strong><p>3호선(22정거장 약 45분) → 8호선(일반 약 30~35분). 당일 고덕지도 실시간 배차 확인 후 선택하세요.</p></li>
+                    </ol>
+                    <div class="actions"><a class="action" href="#metro">지하철 비교표</a><button type="button" class="action copy-btn" data-copy="青岛胶东国际机场">공항 중문명 복사</button></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="sat-tao">
+                  <summary><span class="step-time">11:00</span><span class="step-title">자오둥공항(TAO) 수속 · 티웨이 TW 608</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">13:25 TAO → 16:00 ICN T1 (비행 약 1시간 35분)</p>
+                    <p class="warn"><strong>수속 마감 12:35 (출발 50분 전).</strong> 탑승 시작 13:05 / 탑승 마감 13:15. 중국 국제선 출국·보안검색 대기가 길 수 있으니 수속부터 마친 뒤 게이트 인근에서 간단히 식사하세요.</p>
+                    <ul class="task-lines">
+                      <li>액체류(100mL 이하 1L 지퍼백), 보조배터리(100Wh 이하 기내 휴대·용량 표기 확인) 보안검색 전 꺼내기 쉽게 준비.</li>
+                    </ul>
+                    <div class="actions"><a class="action" href="#flights">항공·수하물 상세</a><a class="action" href="#menu-sat">귀국일 식사</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="sat-home">
+                  <summary><span class="step-time">16:00</span><span class="step-title">인천공항 T1 도착 → 불광역 귀가</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">KST · 공항철도(T1→DMC) → 6호선 환승 · 약 90~100분</p>
+                    <ul class="task-lines">
+                      <li>한국 입국 면세 한도: 일반 800달러, 주류 별도 총 2L·400달러 이하.</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
+            </ol>
+          </div>
+          <details class="source"><summary>귀국일 핵심 시간선</summary><div class="reference"><p>09:20 호텔 출발 → 09:35 칭다오역 승차 → 10:55~11:10 공항 도착 → 12:35 티웨이 수속 마감 → 13:25 출발 → 16:00 KST 인천 T1 도착. 점심 이후 공항 출발은 불가합니다.</p></div></details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 2. 식사 탭 ==================== -->
+    <section class="view" id="food" data-view aria-labelledby="food-title">
+      <h2 class="screen-title" id="food-title">혼밥 식당과 주문</h2>
+      <nav class="date-bar menu-dates" aria-label="식사 날짜">
+        <a href="#menu-wed"><strong>전날 수</strong></a>
+        <a href="#menu-thu"><strong>1일차 목</strong></a>
+        <a href="#menu-fri"><strong>2일차 금</strong></a>
+        <a href="#menu-sat"><strong>3일차 토</strong></a>
+      </nav>
+      <div class="card-grid">
+        <section class="panel" id="menu-wed">
+          <h2>전날 수 (12/30)</h2>
+          <ul class="meal-list">
+            <li>
+              <p class="meal-time">저녁 · 18:30 (운서역)</p>
+              <h3>운서역 인근 가벼운 식사</h3>
+              <ul class="task-lines">
+                <li>내일 04:40 기상이므로 부담 적은 국밥·분식·카페 식사 추천.</li>
+                <li>편의점에서 내일 새벽 공항철도 전 먹을 간식·물을 미리 챙겨 두세요.</li>
+              </ul>
+              <div class="actions"><a class="action" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD%20%EB%A7%9B%EC%A7%91" target="_blank" rel="noopener">운서역 주변 네이버지도</a></div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" id="menu-thu">
+          <h2>1일차 목 (12/31)</h2>
+          <ul class="meal-list">
+            <li>
+              <p class="meal-time">점심 · 11:30 (중산루)</p>
+              <h3>춘허러우 (春和楼 · 중산루 총점)</h3>
+              <ul class="task-lines">
+                <li><strong>추천 주문</strong>: 바삭한 닭튀김(<span lang="zh-Hans">香酥鸡</span>) 또는 주전대창(<span lang="zh-Hans">九转大肠</span>) 단품 1개 + 밥/만두.</li>
+                <li>100년 전통 노포로 양이 넉넉합니다. 평소 11:00~21:00(지점 브레이크·연휴 시간 당일 고덕지도 확인).</li>
+                <li class="zh-addr">주소 <code>青岛市市南区中山路146号</code></li>
+              </ul>
+              <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路146号 春和楼">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%AD%E5%B1%B1%E8%B7%AF146%E5%8F%B7%20%E6%98%A5%E5%92%8C%E6%A5%BC" target="_blank" rel="noopener">고덕지도</a></div>
+              <details class="meal-backup"><summary>다른 곳에서 먹기 · 2곳</summary><ol>
+                <li><strong>지우룽찬팅 (九龙餐厅 · 다구루 총점)</strong><p class="order">매운 오징어 튀김(香辣鱿鱼条) · 바지락 볶음(辣炒蛤蜊)</p><p><code>青岛市市南区大沽路6号</code> · 11:00~14:00, 17:00~20:30. 피크(12:00~13:00) 피해 방문.</p><div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%A4%A7%E6%B2%BD%E8%B7%AF6%E5%8F%B7%20%E4%B9%9D%E9%BE%99%E9%A4%90%E5%8E%85" target="_blank" rel="noopener">고덕지도</a></div></li>
+                <li><strong>중산루 실내 식당가·카페</strong><p class="order">따뜻한 면류 또는 간단식</p><p>강풍·눈비가 심하거나 노포 대기가 길 때 호텔 주변 실내 매장으로 전환하세요.</p></li>
+              </ol></details>
+            </li>
+            <li>
+              <p class="meal-time">저녁 · 17:30 (대포도·중산루)</p>
+              <h3>촨거위수이자오 (船歌鱼水饺)</h3>
+              <ul class="task-lines">
+                <li><strong>추천 주문</strong>: 먹물 물만두(<span lang="zh-Hans">墨鱼水饺</span>) · 황화어 물만두(<span lang="zh-Hans">黄花鱼水饺</span>) 1~2판.</li>
+                <li>QR·사진 메뉴가 잘 되어 있어 첫 중국 혼밥에 부담이 가장 적습니다. 평소 10:30~21:00.</li>
+                <li class="zh-addr">주소 <code>青岛市市北区海泊路24号</code> (1호선 중산루역 D출구 도보 약 270m)</li>
+              </ul>
+              <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区海泊路24号 船歌鱼水饺">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%B5%B7%E6%B3%8A%E8%B7%AF24%E5%8F%B7%20%E8%88%B9%E6%AD%8C%E9%B1%BC%E6%B0%B4%E9%A5%BA" target="_blank" rel="noopener">고덕지도</a></div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" id="menu-fri">
+          <h2>2일차 금 (1/1 · 원단)</h2>
+          <ul class="meal-list">
+            <li>
+              <p class="meal-time">아침 · 07:30</p>
+              <h3>MG 호텔 조식</h3>
+              <ul class="task-lines"><li>객실 포함 (통상 07:30~09:30, 체크인 시 현장 확인).</li></ul>
+            </li>
+            <li>
+              <p class="meal-time">점심 · 11:45 (구시가지)</p>
+              <h3>지우룽찬팅 (九龙餐厅) 또는 촨거위수이자오</h3>
+              <ul class="task-lines">
+                <li>전날 못 간 곳으로 선택. 1/1 원단 영업 여부는 당일 오전 고덕지도에서 확인하세요.</li>
+                <li class="zh-addr">지우룽찬팅 <code>青岛市市南区大沽路6号</code> (11:00~14:00)</li>
+              </ul>
+              <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">지우룽찬팅 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%A4%A7%E6%B2%BD%E8%B7%AF6%E5%8F%B7%20%E4%B9%9D%E9%BE%99%E9%A4%90%E5%8E%85" target="_blank" rel="noopener">고덕지도</a></div>
+              <details class="meal-backup"><summary>원단 휴무·한파 시 대안</summary><ol>
+                <li><strong>믹스씨(MixC) 몰 푸드코트 (青岛万象城)</strong><p class="order">중식·면류·일식 자유 선택</p><p>3호선 우쓰광창역 연결. 연휴에도 안정적으로 영업하며 실내에서 가장 쾌적합니다.</p><div class="actions"><button type="button" class="action copy-btn" data-copy="青岛万象城">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도</a></div></li>
+              </ol></details>
+            </li>
+            <li>
+              <p class="meal-time">간식 · 15:15 (덩저우루)</p>
+              <h3>1903 베이커리 (1903面包坊)</h3>
+              <ul class="task-lines">
+                <li>맥주 효모 빵·원장 아이스크림·음료. 맥주박물관 휴관 중에도 정상 영업(1/1 단축 여부 당일 확인).</li>
+                <li class="zh-addr">주소 <code>青岛市市北区登州路56号</code></li>
+              </ul>
+              <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%99%BB%E5%B7%9E%E8%B7%AF56%E5%8F%B7%201903%E9%9D%A2%E5%8C%85%E5%9D%8A" target="_blank" rel="noopener">고덕지도</a></div>
+            </li>
+            <li>
+              <p class="meal-time">이른 저녁 · 16:45 (5·4광장)</p>
+              <h3>믹스씨(MixC) 몰 실내 식사·카페</h3>
+              <ul class="task-lines">
+                <li>18:30 부상만 조명쇼 전까지 실내에서 식사와 따뜻한 음료로 체온을 유지하세요.</li>
+                <li>지점형 촨거위수이자오나 면류·중식 브랜드가 몰 안에 다수 있습니다.</li>
+              </ul>
+              <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛万象城">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도</a></div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" id="menu-sat">
+          <h2>3일차 토 (1/2 · 귀국)</h2>
+          <ul class="meal-list">
+            <li>
+              <p class="meal-time">아침 · 07:30</p>
+              <h3>MG 호텔 조식</h3>
+              <ul class="task-lines"><li>조식 포함. 09:00 체크아웃·09:20 출발 전에 든든히 드세요.</li></ul>
+            </li>
+            <li>
+              <p class="meal-time">점심 · 11:30~12:30 (자오둥공항)</p>
+              <h3>자오둥공항(TAO) 게이트 인근 간단식</h3>
+              <ul class="task-lines">
+                <li>티웨이 TW 608 수속·출국심사·보안검색을 모두 마친 뒤 게이트 근처에서 가볍게 드세요.</li>
+                <li>탑승 시작 13:05 / 탑승 마감 13:15이므로 수속 전 외부 식사는 피합니다.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 지도 탭 ==================== -->
+    <section class="view" id="maps" data-view aria-labelledby="maps-title">
+      <h2 class="screen-title" id="maps-title">지도 · 중문 주소 복사</h2>
+      <p class="notice">중국에서는 구글맵 위치가 어긋납니다. 아래 <strong>복사</strong>를 눌러 <strong>고덕지도(高德地图)</strong>나 <strong>디디(DiDi)</strong>에 그대로 붙여 넣으세요.</p>
+      <div class="card-grid">
+        <section class="panel">
+          <h2>전날 · 한국 (네이버지도)</h2>
+          <ul class="map-list">
+            <li><a class="place-link" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD" target="_blank" rel="noopener">운서역<span></span></a><button type="button" class="action copy-btn" data-copy="운서역">복사</button></li>
+            <li><a class="place-link" href="https://map.naver.com/p/search/%EB%94%94%EC%BC%80%EC%9D%B4%20%EC%9D%B8%EC%B2%9C%20%EC%97%90%EC%96%B4%ED%8F%AC%ED%8A%B8%20%ED%98%B8%ED%85%94" target="_blank" rel="noopener">디케이 인천 에어포트 호텔</a><button type="button" class="action copy-btn" data-copy="디케이 인천 에어포트 호텔">복사</button></li>
+            <li><a class="place-link" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C2%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noopener">인천공항 T2 (출국)</a><button type="button" class="action copy-btn" data-copy="인천국제공항 제2여객터미널">복사</button></li>
+            <li><a class="place-link" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noopener">인천공항 T1 (귀국)</a><button type="button" class="action copy-btn" data-copy="인천국제공항 제1여객터미널">복사</button></li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>숙소 · 공항 · 핵심 역</h2>
+          <ul class="map-list">
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%B8%82%E5%B8%82%E5%8D%97%E5%8C%BA%E4%B8%AD%E5%B1%B1%E8%B7%AF31%E5%8F%B7" target="_blank" rel="noopener">MG 호텔 (民国酒店)</a><small>青岛市市南区中山路31号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路31号 民国酒店">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E8%83%B6%E4%B8%9C%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA" target="_blank" rel="noopener">자오둥 국제공항 (TAO)</a><small>青岛胶东国际机场</small></div><button type="button" class="action copy-btn" data-copy="青岛胶东国际机场">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%AB%99" target="_blank" rel="noopener">칭다오역 (3호선)</a><small>青岛站</small></div><button type="button" class="action copy-btn" data-copy="青岛站">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E4%BA%94%E5%9B%9B%E5%B9%BF%E5%9C%BA%E7%AB%99" target="_blank" rel="noopener">5·4광장역 (3·8호선 환승)</a><small>五四广场站</small></div><button type="button" class="action copy-btn" data-copy="五四广场站">복사</button></li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>1일차 · 구시가지 명소·식당</h2>
+          <ul class="map-list">
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%9C%A3%E5%BC%A5%E5%8E%84%E5%B0%94%E5%A4%A7%E6%95%99%E5%A0%82" target="_blank" rel="noopener">성 미카엘 대성당</a><small>青岛圣弥厄尔大教堂</small></div><button type="button" class="action copy-btn" data-copy="青岛圣弥厄尔大教堂">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%BE%B7%E5%9B%BD%E6%80%BB%E7%9D%A3%E6%A5%BC%E6%97%A7%E5%9D%80%E5%8D%9A%E7%89%A9%E9%A6%86" target="_blank" rel="noopener">독일 총독관저 구지 박물관</a><small>青岛德国总督楼旧址博物馆</small></div><button type="button" class="action copy-btn" data-copy="青岛德国总督楼旧址博物馆">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%A0%88%E6%A1%A5" target="_blank" rel="noopener">잔교</a><small>青岛栈桥</small></div><button type="button" class="action copy-btn" data-copy="青岛栈桥">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%AD%E5%B1%B1%E8%B7%AF146%E5%8F%B7%20%E6%98%A5%E5%92%8C%E6%A5%BC" target="_blank" rel="noopener">춘허러우 (春和楼)</a><small>青岛市市南区中山路146号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路146号 春和楼">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%A4%A7%E6%B2%BD%E8%B7%AF6%E5%8F%B7%20%E4%B9%9D%E9%BE%99%E9%A4%90%E5%8E%85" target="_blank" rel="noopener">지우룽찬팅 (九龙餐厅)</a><small>青岛市市南区大沽路6号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%B5%B7%E6%B3%8A%E8%B7%AF24%E5%8F%B7%20%E8%88%B9%E6%AD%8C%E9%B1%BC%E6%B0%B4%E9%A5%BA" target="_blank" rel="noopener">촨거위수이자오 (船歌鱼水饺)</a><small>青岛市市北区海泊路24号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市北区海泊路24号 船歌鱼水饺">복사</button></li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>2일차 · 미술관·팔대관·5·4광장</h2>
+          <ul class="map-list">
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%B8%82%E7%BE%8E%E6%9C%AF%E9%A6%86" target="_blank" rel="noopener">칭다오시 미술관</a><small>青岛市美术馆</small></div><button type="button" class="action copy-btn" data-copy="青岛市美术馆">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E5%B0%8F%E9%B1%BC%E5%B1%B1%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">소어산 공원</a><small>小鱼山公园</small></div><button type="button" class="action copy-btn" data-copy="小鱼山公园">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E8%8A%B1%E7%9F%B3%E6%A5%BC" target="_blank" rel="noopener">팔대관 · 화스루</a><small>青岛八大关风景区 花石楼</small></div><button type="button" class="action copy-btn" data-copy="青岛八大关风景区 花石楼">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%99%BB%E5%B7%9E%E8%B7%AF56%E5%8F%B7%201903%E9%9D%A2%E5%8C%85%E5%9D%8A" target="_blank" rel="noopener">1903 베이커리 (덩저우루)</a><small>青岛市市北区登州路56号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">믹스씨(MixC) 몰</a><small>青岛万象城 · 山东路6号甲</small></div><button type="button" class="action copy-btn" data-copy="青岛万象城">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%BA%94%E5%9B%9B%E5%B9%BF%E5%9C%BA" target="_blank" rel="noopener">5·4광장 (부상만 조명쇼)</a><small>青岛五四广场</small></div><button type="button" class="action copy-btn" data-copy="青岛五四广场">복사</button></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 교통 탭 ==================== -->
+    <section class="view" id="travel" data-view aria-labelledby="travel-title">
+      <h2 class="screen-title" id="travel-title">항공 · 지하철 · 회화</h2>
+      <div class="panel">
+        <dl class="quick-facts">
+          <div><dt>12/31 운서역 → 인천공항 T2</dt><dd>공항철도 첫차 <strong>05:26</strong> (약 14~15분, 다음 차 05:43) · 진에어 LJ 841 <strong>06:30 수속 마감</strong></dd></div>
+          <div><dt>칭다오역 ↔ 자오둥공항 (지하철)</dt><dd><strong>안 A</strong> 5·4광장역 환승 약 80~85분 (8호선 시발역 착석 유리) / <strong>안 B</strong> 칭다오북역 환승 약 85~95분 · 약 7위안</dd></div>
+          <div><dt>01/02 귀국 출발선</dt><dd><strong>09:20~09:30 호텔 출발 엄수</strong> → 10:55~11:10 공항 도착 → 티웨이 TW 608 <strong>12:35 수속 마감</strong></dd></div>
+        </dl>
+        <p class="transfer-jump"><a href="#phrases">현장 중국어 회화 · 18문장 (복사 가능)</a></p>
+      </div>
+
+      <details class="source" open><summary>칭다오 지하철 8호선·3호선 환승 비교</summary>
+        <section class="box" id="metro" aria-labelledby="metro-title">
+          <h2 id="metro-title">자오둥공항 ↔ 칭다오역 2가지 경로</h2>
+          <p>2026년 9월 22일 <strong>8호선 남부 구간(칭다오북역~5·4광장역)</strong>이 개통되어 두 환승 경로 중 편한 쪽을 선택할 수 있습니다. 8호선 대역 급행(大站快车)은 새벽 05시대·야간 21~23시대 위주이므로 낮 시간대는 일반열차 기준으로 계산합니다.</p>
+          <table class="budget">
+            <caption>공항–칭다오역 지하철 비교 (환승·대기 포함)</caption>
+            <tbody>
+              <tr><th scope="row">안 A · 5·4광장역 환승 (추천)</th><td>3호선 7정거장(18~20분) + 8호선 일반(55~60분) = <strong>약 80~85분</strong> · 귀국일 8호선 시발역 착석 유리</td></tr>
+              <tr><th scope="row">안 B · 칭다오북역 환승</th><td>3호선 22정거장(약 45분) + 8호선 일반(30~35분) = <strong>약 85~95분</strong> · 기존 경로</td></tr>
+              <tr><th scope="row">대안 · 디디(DiDi) 택시</th><td>약 50~70분 (정체 변수) · 눈비·강풍이 심할 때만 검토</td></tr>
+            </tbody>
+          </table>
+          <p class="after">알리페이 앱 → Transport(出行)에서 <strong>칭다오 지하철 승차코드(青岛地铁乘车码)</strong>를 미리 켜 두면 개찰구에서 QR만 찍고 통과할 수 있습니다.</p>
+        </section>
+      </details>
+
+      <details class="source"><summary>항공 수속 · 기내 10kg · 보조배터리</summary>
+        <section class="box" id="flights" aria-labelledby="flights-title">
+          <h2 id="flights-title">왕복 항공편과 수하물 기준</h2>
+          <ul>
+            <li><strong>출국 · 진에어 LJ 841</strong>: 12/31(목) 07:20 인천 T2 → 08:15 자오둥(현지). <strong>수속 마감 06:30(출발 50분 전)</strong>.</li>
+            <li><strong>귀국 · 티웨이 TW 608</strong>: 01/02(토) 13:25 자오둥(현지) → 16:00 인천 T1. <strong>수속 마감 12:35(출발 50분 전)</strong>, 탑승 시작 13:05 / 마감 13:15.</li>
+            <li><strong>기내수하물</strong>: 두 항공사 모두 휴대 1개(40×20×55cm, 합 115cm 이내) + 개인 소지품 1개 <strong>총합 10kg 이하</strong>. 발권 운임별 위탁 포함 여부는 보유 e-티켓 원문에서 최종 대조하세요.</li>
+            <li><strong>보조배터리 규정</strong>: <strong>100Wh 이하 최대 2개, 용량(mAh/Wh) 표기 선명, 위탁 절대 금지(기내 백팩 휴대)</strong>. 기내에서는 머리 위 선반 보관이 금지되며 앞좌석 아래·주머니에 두고 기내 충전은 하지 않습니다. <em>(인천↔칭다오 직항 국제선은 중국 국내선 CCC 의무 대상은 아니나 국내선 환승 시 CCC 각인 필수)</em></li>
+          </ul>
+        </section>
+      </details>
+
+      <details class="source"><summary>현장 중국어 회화 (복사 · 화면 보여주기)</summary>
+        <section class="box" id="phrases" aria-labelledby="phrases-title">
+          <h2 id="phrases-title">칭다오 현장 중국어</h2>
+          <p class="after">발음이 어려우면 화면의 중국어를 직원이나 기사님께 그대로 보여 주세요.</p>
+          <details class="phrases" open><summary>식당 · 혼밥 주문 · 6문장</summary><ul>
+            <li><div><span lang="zh-Hans">一位。</span><span class="yomi">이 웨이.</span><span class="mean">1명이에요.</span></div><button type="button" class="action copy-btn" data-copy="一位。">복사</button></li>
+            <li><div><span lang="zh-Hans">我要这个，一份。</span><span class="yomi">워 야오 저거, 이 펀.</span><span class="mean">이거 1인분(1개) 주세요. (메뉴 가리키며)</span></div><button type="button" class="action copy-btn" data-copy="我要这个，一份。">복사</button></li>
+            <li><div><span lang="zh-Hans">不要香菜。</span><span class="yomi">부야오 샹차이.</span><span class="mean">고수 빼 주세요.</span></div><button type="button" class="action copy-btn" data-copy="不要香菜。">복사</button></li>
+            <li><div><span lang="zh-Hans">不要太辣。</span><span class="yomi">부야오 타이 라.</span><span class="mean">너무 맵지 않게 해 주세요.</span></div><button type="button" class="action copy-btn" data-copy="不要太辣。">복사</button></li>
+            <li><div><span lang="zh-Hans">可以用支付宝吗？</span><span class="yomi">커이 융 즈푸바오 마?</span><span class="mean">알리페이로 결제할 수 있나요?</span></div><button type="button" class="action copy-btn" data-copy="可以用支付宝吗？">복사</button></li>
+            <li><div><span lang="zh-Hans">买单，谢谢。</span><span class="yomi">마이단, 시에시에.</span><span class="mean">계산해 주세요, 감사합니다.</span></div><button type="button" class="action copy-btn" data-copy="买单，谢谢。">복사</button></li>
+          </ul></details>
+          <details class="phrases"><summary>호텔 · 짐 보관 · 4문장</summary><ul>
+            <li><div><span lang="zh-Hans">你好，我有预订，可以先寄存行李吗？</span><span class="yomi">니하오, 워 여우 위딩, 커이 시엔 지춘 싱리 마?</span><span class="mean">안녕하세요, 예약했는데 짐 먼저 맡길 수 있나요?</span></div><button type="button" class="action copy-btn" data-copy="你好，我有预订，可以先寄存行李吗？">복사</button></li>
+            <li><div><span lang="zh-Hans">我要办理入住。</span><span class="yomi">워 야오 반리 루주.</span><span class="mean">체크인할게요.</span></div><button type="button" class="action copy-btn" data-copy="我要办理入住。">복사</button></li>
+            <li><div><span lang="zh-Hans">我要退房。</span><span class="yomi">워 야오 투이팡.</span><span class="mean">체크아웃할게요.</span></div><button type="button" class="action copy-btn" data-copy="我要退房。">복사</button></li>
+            <li><div><span lang="zh-Hans">请问早餐是几点到几点？</span><span class="yomi">칭원 자오찬 스 지디엔 다오 지디엔?</span><span class="mean">조식은 몇 시부터 몇 시까지인가요?</span></div><button type="button" class="action copy-btn" data-copy="请问早餐是几点到几点？">복사</button></li>
+          </ul></details>
+          <details class="phrases"><summary>지하철 · 택시 · 길 묻기 · 4문장</summary><ul>
+            <li><div><span lang="zh-Hans">请去这里。</span><span class="yomi">칭 취 저리.</span><span class="mean">여기로 가 주세요. (주소 화면 보여주며)</span></div><button type="button" class="action copy-btn" data-copy="请去这里。">복사</button></li>
+            <li><div><span lang="zh-Hans">请问地铁站在哪儿？</span><span class="yomi">칭원 디티에잔 짜이 나얼?</span><span class="mean">지하철역이 어디인가요?</span></div><button type="button" class="action copy-btn" data-copy="请问地铁站在哪儿？">복사</button></li>
+            <li><div><span lang="zh-Hans">请问洗手间在哪儿？</span><span class="yomi">칭원 시서우지엔 짜이 나얼?</span><span class="mean">화장실이 어디인가요?</span></div><button type="button" class="action copy-btn" data-copy="请问洗手间在哪儿？">복사</button></li>
+            <li><div><span lang="zh-Hans">请在这里停一下。</span><span class="yomi">칭 짜이 저리 팅 이샤.</span><span class="mean">여기서 세워 주세요.</span></div><button type="button" class="action copy-btn" data-copy="请在这里停一下。">복사</button></li>
+          </ul></details>
+          <details class="phrases"><summary>곤란할 때 · 4문장</summary><ul>
+            <li><div><span lang="zh-Hans">我是韩国人，不太会说中文。</span><span class="yomi">워 스 한궈런, 부타이 후이 슈어 중원.</span><span class="mean">저는 한국인이고 중국어를 잘 못해요.</span></div><button type="button" class="action copy-btn" data-copy="我是韩国人，不太会说中文。">복사</button></li>
+            <li><div><span lang="zh-Hans">我迷路了，请帮帮我。</span><span class="yomi">워 미루 러, 칭 방방 워.</span><span class="mean">길을 잃었어요, 도와주세요.</span></div><button type="button" class="action copy-btn" data-copy="我迷路了，请帮帮我。">복사</button></li>
+            <li><div><span lang="zh-Hans">我不舒服，附近有医院吗？</span><span class="yomi">워 부 수푸, 푸진 여우 이위엔 마?</span><span class="mean">몸이 안 좋아요, 근처에 병원이 있나요?</span></div><button type="button" class="action copy-btn" data-copy="我不舒服，附近有医院吗？">복사</button></li>
+            <li><div><span lang="zh-Hans">请帮我报警。</span><span class="yomi">칭 방 워 바오징.</span><span class="mean">경찰에 신고 좀 도와주세요.</span></div><button type="button" class="action copy-btn" data-copy="请帮我报警。">복사</button></li>
+          </ul></details>
+        </section>
+      </details>
+    </section>
+
+    <!-- ==================== 5. 준비 탭 ==================== -->
+    <section class="view" id="prep" data-view aria-labelledby="prep-title">
+      <h2 class="screen-title" id="prep-title">출발 전 체크리스트 · 정보</h2>
+      <p class="storage notice" hidden>이 화면에서는 체크 저장이 제한될 수 있어요. 일반 브라우저에서 열면 체크 상태가 유지됩니다.</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check="passport"><span><strong>여권 · 예약 PDF 4종 오프라인 저장</strong><small>진에어·티웨이 e-티켓, 디케이·MG 호텔 PDF, 여행자 보험</small></span></label><a class="action" href="#stay">요약</a></li>
+        <li><label><input type="checkbox" data-check="arrival"><span><strong>중국 온라인 입국신고서(Arrival Card) QR</strong><small>NIA 웹·12367 앱·알리페이 미니프로그램 작성 후 캡처</small></span></label></li>
+        <li><label><input type="checkbox" data-check="pay"><span><strong>알리페이 · 위챗페이 카드 등록</strong><small>여권 인증 + 네이버페이 머니카드 등 등록·테스트</small></span></label><a class="action" href="#payment">결제</a></li>
+        <li><label><input type="checkbox" data-check="metro"><span><strong>알리페이 칭다오 지하철 승차코드 활성화</strong><small>青岛地铁乘车码 사전 등록</small></span></label><a class="action" href="#metro">지하철</a></li>
+        <li><label><input type="checkbox" data-check="esim"><span><strong>중국 로밍 또는 해외망 eSIM 준비</strong><small>카카오톡·구글 접속 가능 상품 확인</small></span></label><a class="action" href="#payment">통신</a></li>
+        <li><label><input type="checkbox" data-check="apps"><span><strong>고덕지도 · 파파고 오프라인팩 · 디디 설치</strong><small>구글맵 대신 고덕지도 사용</small></span></label><a class="action" href="#maps">지도</a></li>
+        <li><label><input type="checkbox" data-check="bag"><span><strong>캐리어 + 백팩 합산 10kg 이내 계량</strong><small>21인치(115cm 이내) + 백팩 · 액체 100mL 지퍼백</small></span></label><a class="action" href="#flights">규정</a></li>
+        <li><label><input type="checkbox" data-check="battery"><span><strong>보조배터리 기내 백팩 분리 · 용량 표기 확인</strong><small>100Wh 이하 · 위탁 금지 · 선반 보관·기내 충전 금지</small></span></label></li>
+        <li><label><input type="checkbox" data-check="winter"><span><strong>강풍·영하 방한복 · 미끄럼방지 신발 · 우산</strong><small>방풍 패딩, 목도리, 장갑, 귀마개, 핫팩, 여분 양말</small></span></label><a class="action" href="#weather">날씨</a></li>
+        <li><label><input type="checkbox" data-check="misc"><span><strong>멀티 어댑터 · 상비약 · 비상 위안화</strong><small>중국 220V(A/C/I 혼용), 감기약·소화제·립밤·핸드크림</small></span></label></li>
+      </ul>
+
+      <details class="source"><summary>확정 숙소 · 항공 요약 (예약번호 제외)</summary>
+        <section class="box" id="stay" aria-labelledby="stay-title">
+          <h2 id="stay-title">숙소와 항공 정보</h2>
+          <p class="after">공개 게시본이므로 예약번호는 제외했습니다. 체크인·탑승 시 휴대폰에 오프라인 저장한 예약확인서 PDF를 제시하세요.</p>
+          <ul>
+            <li><strong>전날 숙소 (12/30)</strong>: 디케이 인천 에어포트 호텔 (스탠다드 더블 A, 17:00 체크인, 운서역 도보 약 210m).</li>
+            <li><strong>출국 항공 (12/31)</strong>: 진에어 LJ 841 · 07:20 인천 T2 → 08:15 칭다오 자오둥(TAO, 현지).</li>
+            <li><strong>칭다오 숙소 (12/31~1/2)</strong>: MG 호텔 - 청도 성 미카엘 대성당 (디럭스 킹룸, 조식·Wi-Fi 포함, 14:00 체크인 / 12:00 체크아웃, 24시간 프런트·무료 짐 보관).<br>영문: <code>No. 31, Zhongshan Road, Zhanqiao, Shinan District, Qingdao</code><br>중문: <code>青岛市市南区中山路31号 民国酒店(青岛火车站栈桥店)</code></li>
+            <li><strong>귀국 항공 (01/02)</strong>: 티웨이항공 TW 608 · 13:25 칭다오 자오둥(TAO, 현지) → 16:00 인천 T1.</li>
+          </ul>
+          <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路31号 民国酒店">MG 호텔 중문주소 복사</button></div>
+        </section>
+      </details>
+
+      <details class="source"><summary>날씨별 복장 · 실내 대체 전략</summary>
+        <section class="box" id="weather" aria-labelledby="weather-title">
+          <h2 id="weather-title">12/31~1/2 겨울 해안 날씨 대응</h2>
+          <ul>
+            <li><strong>12/31(목)</strong>: -5~7°C, 구름 많음→맑음·일부 비/눈, 강한 북풍(5~6급, 돌풍 8급). 성당 내부·독일 총독관저(16:00 입장 마감)·중산루 실내 카페 위주.</li>
+            <li><strong>01/01(금)</strong>: -5~2°C, 맑음~가끔 구름(일부 해안 약한 눈 가능). 시야가 좋아 미술관·소어산·팔대관·5·4광장 배치. 한파 시 다쉐루 카페·믹스씨 몰로 즉시 전환.</li>
+            <li><strong>01/02(토)</strong>: -5~2°C, 구름 많음~맑음. 노면 결빙 시 칭다오역 도보 5~10분 여유 확보.</li>
+          </ul>
+        </section>
+      </details>
+
+      <details class="source"><summary>결제 · 200위안 수수료 · 통신</summary>
+        <section class="box" id="payment" aria-labelledby="payment-title">
+          <h2 id="payment-title">중국 결제와 통신 요령</h2>
+          <ul>
+            <li><strong>알리페이·위챗페이</strong>: 해외 카드(네이버페이 머니카드 VISA 등)를 등록해 사용. <strong>1회 200위안 초과 결제 시 3% 수수료</strong>가 붙으므로 분할 결제 또는 네이버페이 해외 QR을 병행하세요.</li>
+            <li><strong>비상 현금</strong>: 소액 위안화나 현지 ATM 출금 가능 카드를 비상용으로 소량 챙깁니다.</li>
+            <li><strong>통신</strong>: 중국 본토 망은 구글·카카오톡 접속이 제한되므로 <strong>국내 통신사 로밍</strong> 또는 <strong>해외 경유 eSIM</strong>을 출발 전 준비하세요.</li>
+            <li><strong>무비자·입국</strong>: 한국 일반여권 관광 목적 최대 30일 무비자(2028.12.31 연장). NIA 온라인 입국신고서 QR을 출국 전 저장해 두면 입국 심사가 빠릅니다.</li>
+          </ul>
+        </section>
+      </details>
+
+      <details class="source"><summary>비상 연락 · 공식 링크</summary>
+        <section class="box" id="help" aria-labelledby="help-title">
+          <h2 id="help-title">긴급 상황 안내</h2>
+          <ul>
+            <li><strong>중국 현지 긴급 번호</strong>: 경찰 <strong>110</strong> · 소방 <strong>119</strong> · 구급 <strong>120</strong>.</li>
+            <li><strong>영사 도움</strong>: 여권 분실·사건·사고 시 <a href="https://overseas.mofa.go.kr/cn-qingdao-ko/index.do" target="_blank" rel="noopener">주칭다오 대한민국 총영사관</a> 및 <a href="https://www.0404.go.kr/" target="_blank" rel="noopener">외교부 해외안전여행(영사콜센터 24시간)</a>에서 최신 긴급 연락처를 확인하세요.</li>
+            <li><strong>칭다오 맥주박물관 휴관 공지</strong>: <a href="https://www.tsingtaomuseum.com/category/list/1778071405145923586" target="_blank" rel="noopener">공식 안내</a> (본관 2026.12.01~2027.06 하순 리모델링 휴관, 외부 1903 베이커리·문화상품점 정상 영업).</li>
+            <li>데이터 전용 eSIM으로 음성 통화가 안 되면 호텔 24시간 프런트 직원에게 도움을 요청하세요.</li>
+          </ul>
+        </section>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap quiet">
+    <p>2026-12-29 기준 공개용 정리본(예약번호 제외). 12/31~1/1 연휴 개인 식당 영업시간과 당일 기상은 고덕지도에서 재확인하세요.</p>
+    <details><summary>글꼴 출처 · 라이선스</summary>
+      <p>글꼴 · <a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">Pretendard</a> (SIL Open Font License 1.1)</p>
+      <details><summary>OFL 전문</summary><pre>Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard), with Reserved Font Name Pretendard.
+Licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL).</pre></details>
+    </details>
+  </footer>
+
+  <script>
+(() => {
+  const views = [...document.querySelectorAll("[data-view]")];
+  const days = [...document.querySelectorAll("[data-day]")];
+  const bar = document.querySelector(".tabbar");
+  const checkboxes = [...document.querySelectorAll("[data-check]")];
+  const storageNotice = document.querySelector(".storage");
+  const storageKey = "qingdao-guide-progress-v1";
+  let storageAvailable = true;
+  let saved = {};
+  try {
+    const raw = localStorage.getItem(storageKey);
+    try { saved = JSON.parse(raw || "{}") || {}; } catch { saved = {}; }
+    if (typeof saved !== "object") saved = {};
+  } catch {
+    storageAvailable = false;
+  }
+  const completed = new Set(Array.isArray(saved.steps) ? saved.steps : []);
+  const prepared = new Set(Array.isArray(saved.prep) ? saved.prep : []);
+  const cursors = new Map();
+
+  function save() {
+    if (storageAvailable) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({steps: [...completed], prep: [...prepared]}));
+      } catch {
+        storageAvailable = false;
+      }
+    }
+    if (storageNotice) storageNotice.hidden = storageAvailable;
+  }
+
+  let selectedDay = days[0];
+
+  function makeButton(label, className, handler) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.textContent = label;
+    button.addEventListener("click", handler);
+    return button;
+  }
+
+  const splitView = matchMedia("(min-width: 42rem), (min-width: 34rem) and (orientation: landscape) and (max-height: 30rem)");
+  const root = document.documentElement;
+  let stepOpen = false;
+
+  function setStepOpen(open) {
+    stepOpen = open;
+    root.classList.toggle("step-open", open && !views[0].hidden);
+  }
+
+  function remember(key, open) {
+    const state = {key, open};
+    try {
+      if (open && !stepOpen) history.pushState(state, "");
+      else history.replaceState(state, "");
+    } catch { /* ignore */ }
+  }
+
+  function selectStep(day, index) {
+    const stop = day.querySelectorAll(".stop")[index];
+    if (!stop) return;
+    const open = stepOpen || !splitView.matches;
+    remember(stop.dataset.step, open);
+    setStepOpen(open);
+    renderStep(day, index, true);
+  }
+
+  function closeStep() {
+    if (history.state?.open) history.back();
+    else setStepOpen(false);
+  }
+
+  function rememberedStep() {
+    const key = history.state?.key;
+    const stop = key && document.querySelector('.stop[data-step="' + key + '"]');
+    if (!stop) return null;
+    const day = stop.closest("[data-day]");
+    return {day, index: [...day.querySelectorAll(".stop")].indexOf(stop)};
+  }
+
+  function renderStep(day, index, follow) {
+    const stops = [...day.querySelectorAll(".stop")];
+    const buttons = [...day.querySelectorAll(".step-button")];
+    const stage = day.querySelector(".current-step");
+    const stop = stops[index];
+    if (!stop) return;
+    cursors.set(day.id, index);
+    const key = stop.dataset.step;
+    const done = completed.has(key);
+    const time = stop.querySelector(".step-time").cloneNode(true);
+    const title = document.createElement("h3");
+    title.textContent = stop.querySelector(".step-title").textContent;
+    title.tabIndex = -1;
+    const content = stop.querySelector(".stop-body").cloneNode(true);
+    content.className = "current-body";
+    const controls = document.createElement("div");
+    controls.className = "controls";
+
+    const prev = makeButton("이전", "", () => selectStep(day, index - 1));
+    prev.disabled = index === 0;
+    const next = makeButton("다음", "", () => selectStep(day, index + 1));
+    next.disabled = index === stops.length - 1;
+    const finishLabel = done ? "완료 취소" : next.disabled ? "완료" : "완료하고 다음";
+    const finish = makeButton(finishLabel, "finish", () => {
+      if (done) completed.delete(key);
+      else completed.add(key);
+      save();
+      if (!done && !next.disabled) selectStep(day, index + 1);
+      else {
+        renderStep(day, index);
+        stage.querySelector(".finish").focus({preventScroll: true});
+      }
+    });
+    controls.append(prev, finish, next);
+    const position = document.createElement("div");
+    position.className = "step-bar";
+    const count = document.createElement("span");
+    count.textContent = (index + 1) + " / " + stops.length;
+    position.append(makeButton("목록으로", "to-list", closeStep), count);
+    stage.replaceChildren(position, time, title, content, controls);
+
+    stops.forEach((entry, i) => {
+      const isDone = completed.has(entry.dataset.step);
+      buttons[i].querySelector(".checkmark").textContent = isDone ? "완료" : "";
+      if (i === index) buttons[i].setAttribute("aria-current", "step");
+      else buttons[i].removeAttribute("aria-current");
+    });
+    const status = day.querySelector("[data-progress]");
+    const finished = stops.filter(entry => completed.has(entry.dataset.step)).length;
+    status.textContent = finished + "/" + stops.length + " 완료";
+    if (follow) {
+      title.focus({preventScroll: true});
+      if (!splitView.matches) window.scrollTo(0, 0);
+      else if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({block: "start"});
+    }
+  }
+
+  days.forEach(day => {
+    const stage = day.querySelector(".current-step");
+    day.querySelectorAll(".stop").forEach((stop, index) => {
+      const summary = stop.querySelector("summary");
+      const button = makeButton("", "step-button", () => selectStep(day, index));
+      const marker = document.createElement("span");
+      marker.className = "checkmark";
+      button.append(...[...summary.children].map(piece => piece.cloneNode(true)), marker);
+      stop.before(button);
+      stop.hidden = true;
+    });
+    stage.hidden = false;
+    day.querySelector("[data-progress]").hidden = false;
+  });
+
+  checkboxes.forEach(box => {
+    box.checked = prepared.has(box.dataset.check);
+    box.addEventListener("change", () => {
+      if (box.checked) prepared.add(box.dataset.check);
+      else prepared.delete(box.dataset.check);
+      save();
+    });
+  });
+
+  async function copyText(text, btn) {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      ta.remove();
+    }
+    if (ok && btn) {
+      const orig = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = orig;
+      btn.textContent = "복사됨 ✓";
+      btn.classList.add("copied");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1600);
+    }
+  }
+
+  document.addEventListener("click", event => {
+    const copyBtn = event.target.closest("[data-copy]");
+    if (copyBtn) {
+      event.preventDefault();
+      copyText(copyBtn.dataset.copy, copyBtn);
+      return;
+    }
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const id = anchor.getAttribute("href").slice(1);
+    if (!document.getElementById(id)) return;
+    event.preventDefault();
+    if (id === views[0].id && stepOpen && !views[0].hidden && !splitView.matches) { closeStep(); return; }
+    if (hashId() !== id) {
+      try { history.pushState(null, "", "#" + id); }
+      catch { location.hash = id; }
+    }
+    route(id, true);
+  });
+
+  function route(id, scroll) {
+    const target = document.getElementById(id);
+    const view = target?.closest("[data-view]") || views[0];
+    const requested = target?.closest("[data-day]");
+    const resumed = view === views[0] ? rememberedStep() : null;
+    if (requested) selectedDay = requested;
+    else if (resumed) selectedDay = resumed.day;
+    views.forEach(panel => panel.hidden = panel !== view);
+
+    for (const anchor of bar.querySelectorAll("a")) {
+      if (anchor.getAttribute("href") === "#" + view.id) anchor.setAttribute("aria-current", "page");
+      else anchor.removeAttribute("aria-current");
+    }
+    for (const anchor of document.querySelectorAll("#days .date-bar a")) {
+      if (anchor.getAttribute("href") === "#" + selectedDay.id) anchor.setAttribute("aria-current", "date");
+      else anchor.removeAttribute("aria-current");
+    }
+    days.forEach(day => day.hidden = day !== selectedDay);
+    if (view === views[0]) {
+      const firstPending = [...selectedDay.querySelectorAll(".stop")].findIndex(stop => !completed.has(stop.dataset.step));
+      renderStep(selectedDay, resumed?.day === selectedDay ? resumed.index : cursors.get(selectedDay.id) ?? Math.max(0, firstPending));
+    }
+    setStepOpen(Boolean(resumed?.day === selectedDay && history.state?.open));
+    const foodDay = target?.closest("#food .panel");
+    if (view.id === "food") {
+      const key = foodDay?.id || "menu-" + selectedDay.id;
+      for (const panel of view.querySelectorAll(".panel")) panel.hidden = panel.id !== key;
+      for (const link of view.querySelectorAll(".menu-dates a")) {
+        if (link.hash === "#" + key) link.setAttribute("aria-current", "date");
+        else link.removeAttribute("aria-current");
+      }
+    }
+    if (target && target !== view && target !== requested && target !== foodDay) {
+      for (let ref = target.closest("details"); ref; ref = ref.parentElement.closest("details")) ref.open = true;
+      if (scroll) target.scrollIntoView({block: "start"});
+    } else if (scroll) {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function hashId() {
+    try { return decodeURIComponent(location.hash.slice(1)); }
+    catch { return ""; }
+  }
+
+  document.documentElement.classList.add("enhanced");
+  if (storageNotice) storageNotice.hidden = storageAvailable;
+  route(hashId(), Boolean(location.hash));
+  window.addEventListener("hashchange", () => route(hashId(), true));
+  window.addEventListener("popstate", () => route(hashId(), false));
+})();
+  </script>
+</body>
+</html>
