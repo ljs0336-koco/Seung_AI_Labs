@@ -459,7 +459,10 @@ def build(only_date=None):
     biz_html, biz_note = render_biz(biz, today)
     lead, more, side, reader = render_news(news)
     read_btn = '<button class="btn-read" type="button" data-read-open>전체 요약 읽기</button>' if reader else ""
-    collected = " · ".join(x for x in [f'사업공고 {biz.get("collected_at", "")}' if biz else "", f'AI 뉴스 {news.get("collected_at", "")}' if news else ""] if x)
+    # 공고를 다른 날 조사했으면 그 날짜를 함께 적는다(2026-12-29, 공고 루틴이 끊긴 날 오늘 조사처럼 보인 사례).
+    biz_date = str((biz or {}).get("date", ""))
+    biz_day = f"{int(biz_date[5:7])}/{int(biz_date[8:10])} " if biz_date and biz_date != edition else ""
+    collected = " · ".join(x for x in [f'사업공고 {biz_day}{biz.get("collected_at", "")}' if biz else "", f'AI 뉴스 {news.get("collected_at", "")}' if news else ""] if x)
     period = e((news or {}).get("period", ""))
     body = f"""
   <header class="masthead"><div class="flag"><p class="flag-tag">K-12 AI 교육팀 데일리</p><h1>AI·교육 브리핑</h1></div><div class="dateline"><time datetime="{edition}"><span class="dl-md">{today.month}.{today.day:02d}</span><span class="dl-wd">{WEEKDAY[today.weekday()]}요일 · {today.year}</span></time></div></header>
