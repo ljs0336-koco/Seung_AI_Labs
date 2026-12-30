@@ -78,12 +78,9 @@ h1 { font-size: clamp(2.45rem, 6vw, 4.25rem); font-weight: 740; line-height: 1.1
 .task-lines li + li { margin-top: .35rem; }
 .cost { font-weight: 700; }
 .warn { border-inline-start: 3px solid var(--roof); padding: .28rem .75rem; background: #f7f1ee; font-size: .95rem; }
+.shoot-note { border-inline-start: 3px solid var(--accent); padding: .28rem .75rem; background: #eef4f7; font-size: .95rem; }
 .zh-addr { font-size: .95rem; color: var(--muted); }
 .zh-addr code { color: var(--ink); font-family: inherit; font-weight: 620; }
-.schedule { display: grid; gap: .24rem; margin-block: .6rem; }
-.schedule > div { display: grid; grid-template-columns: minmax(4.2rem,auto) minmax(0,1fr); gap: .85rem; align-items: baseline; }
-.schedule dt { font-weight: 680; }
-.schedule dd { color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; gap: .15rem 1rem; align-items: center; }
 .action { display: inline-flex; min-height: 44px; align-items: center; line-height: 1.35; text-decoration: underline; text-decoration-color: #92928a; font-weight: 570; font-size: .96rem; background: none; border: 0; padding: 0; color: inherit; }
 .copy-btn { color: var(--accent); text-decoration-color: var(--accent); font-weight: 650; }
@@ -103,6 +100,7 @@ h1 { font-size: clamp(2.45rem, 6vw, 4.25rem); font-weight: 740; line-height: 1.1
 .reference ul, .box ul, .box ol { padding-inline-start: 1.25rem; }
 .reference li + li, .box li + li { margin-top: .45rem; }
 .screen-title { border-top: 1px solid var(--ink); padding: 1.25rem 0 .95rem; }
+.subhead { font-size: 1.15rem; font-weight: 720; letter-spacing: -.03em; margin: 1.25rem 0 .45rem; padding-bottom: .3rem; border-bottom: 2px solid var(--ink); }
 .panel { min-width: 0; }
 .panel h2, .box h2 { font-size: 1.28rem; letter-spacing: -.03em; }
 .card-grid { display: grid; gap: 1.5rem 2.5rem; }
@@ -319,15 +317,15 @@ footer pre { white-space: pre-wrap; font: inherit; }
     <section class="view" id="days" data-view aria-label="날짜별 일정">
       <nav class="date-bar" aria-label="날짜 선택">
         <a href="#wed"><strong>전날 수</strong><span>운서역</span></a>
-        <a href="#thu"><strong>1일차 목</strong><span>구시가지</span></a>
-        <a href="#fri"><strong>2일차 금</strong><span>조망·야경</span></a>
+        <a href="#thu"><strong>1일차 목</strong><span>눈·구시가지</span></a>
+        <a href="#fri"><strong>2일차 금</strong><span>바다·야경</span></a>
         <a href="#sat"><strong>3일차 토</strong><span>귀국</span></a>
       </nav>
 
       <!-- Day 0: 12/30 (수) -->
       <article class="day" id="wed" data-day aria-labelledby="wed-overview">
         <div class="day-heading">
-          <h2 id="wed-overview">전날 · 운서역 이동과 최종 점검</h2>
+          <h2 id="wed-overview">전날 · 운서역 이동과 촬영·짐 최종 점검</h2>
           <span class="day-fare">한국시각(KST) · 기내 10kg 계량</span>
           <span class="day-progress" data-progress role="status" hidden></span>
         </div>
@@ -341,12 +339,12 @@ footer pre { white-space: pre-wrap; font: inherit; }
                   <summary><span class="step-time">15:30</span><span class="step-title">불광역 → 운서역 이동</span></summary>
                   <div class="stop-body">
                     <p class="cost">지하철 6호선 → DMC 환승 → 공항철도 일반 · 약 70~80분</p>
-                    <p class="route-hint">6호선(불광→역촌→응암→새절→증산→디지털미디어시티, 약 10~12분)에서 공항철도 일반열차(DMC→운서, 약 40~42분)로 환승하세요.</p>
+                    <p class="route-hint">6호선(불광→역촌→응암→새절→증산→디지털미디어시티)에서 공항철도 일반열차로 환승하세요.</p>
                     <ul class="task-lines">
-                      <li>출발 전 <strong>21인치 캐리어 + 소형 백팩 합산 10kg 이내</strong>를 최종 계량하세요.</li>
-                      <li>보조배터리(100Wh 이하·용량 표기 확인)는 반드시 백팩(기내 휴대)에 분리합니다.</li>
+                      <li>출발 전 <strong>21인치 캐리어 + 소형 백팩 합산 10kg 이내</strong> 최종 확인.</li>
+                      <li>카메라·여분 배터리·보조배터리(100Wh 이하)는 반드시 기내 백팩에 넣습니다.</li>
                     </ul>
-                    <div class="actions"><a class="action" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD" target="_blank" rel="noopener">운서역 네이버지도</a><a class="action" href="#prep">출발 전 체크리스트</a></div>
+                    <div class="actions"><a class="action" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD" target="_blank" rel="noopener">운서역 네이버지도</a><a class="action" href="#prep">촬영·준비 체크리스트</a></div>
                   </div>
                 </details>
               </li>
@@ -356,7 +354,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
                   <div class="stop-body">
                     <p class="cost">운서역 도보 약 210m (약 3분) · 스탠다드 더블 A</p>
                     <ul class="task-lines">
-                      <li>체크인 후 내일 새벽 05:26 첫차 승차 동선을 한 번 확인해 두세요.</li>
+                      <li>체크인 후 내일 새벽 공항철도 첫차 동선을 확인해 두세요.</li>
                     </ul>
                     <div class="actions"><a class="action" href="https://map.naver.com/p/search/%EB%94%94%EC%BC%80%EC%9D%B4%20%EC%9D%B8%EC%B2%9C%20%EC%97%90%EC%96%B4%ED%8F%AC%ED%8A%B8%20%ED%98%B8%ED%85%94" target="_blank" rel="noopener">호텔 네이버지도</a></div>
                   </div>
@@ -366,7 +364,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
                 <details class="stop" data-step="wed-dinner">
                   <summary><span class="step-time">18:30</span><span class="step-title">운서역 주변 저녁과 새벽 간식</span></summary>
                   <div class="stop-body">
-                    <p class="route-hint">운서역 인근에서 자극적이지 않은 저녁을 먹고, 내일 새벽에 먹을 간단한 간식·물을 편의점에서 사 두세요.</p>
+                    <p class="route-hint">가벼운 저녁 후 편의점에서 새벽 간식·물을 챙겨 일찍 취침하세요.</p>
                     <div class="actions"><a class="action" href="#menu-wed">전날 식사 메모</a></div>
                   </div>
                 </details>
@@ -376,9 +374,9 @@ footer pre { white-space: pre-wrap; font: inherit; }
                   <summary><span class="step-time">21:00</span><span class="step-title">취침 전 최종 점검 · 04:40 알람</span></summary>
                   <div class="stop-body">
                     <ul class="task-lines">
-                      <li><strong>오프라인 저장</strong>: 진에어·티웨이 e-티켓, MG 호텔 예약확인서 PDF, 여행자 보험, <strong>중국 온라인 입국신고서 QR</strong>.</li>
-                      <li><strong>앱 점검</strong>: 알리페이(칭다오 지하철 승차코드 활성화)·위챗페이·고덕지도·파파고 중국어 오프라인 팩.</li>
-                      <li>휴대폰·보조배터리 완충 후 <strong>04:40 기상 알람</strong>을 맞춥니다.</li>
+                      <li><strong>오프라인 저장</strong>: 진에어·티웨이 e-티켓, MG 호텔 예약확인서 PDF, 여행자 보험, 중국 온라인 입국신고서 QR.</li>
+                      <li><strong>촬영 장비</strong>: 카메라·배터리·메모리카드·보조배터리 완충, 렌즈 클리닝 천 확인.</li>
+                      <li>알리페이(칭다오 지하철 승차코드)·위챗페이·고덕지도·파파고 오프라인 팩 점검.</li>
                     </ul>
                     <div class="actions"><a class="action" href="#prep">체크리스트 확인</a><a class="action" href="#payment">결제·통신 안내</a></div>
                   </div>
@@ -386,15 +384,15 @@ footer pre { white-space: pre-wrap; font: inherit; }
               </li>
             </ol>
           </div>
-          <details class="source"><summary>전날 요약</summary><div class="reference"><p>12월 30일(수) 오후 운서역으로 이동해 전박합니다. 심야택시 없이 다음 날 05:26 공항철도 첫차로 인천공항 T2에 도착하기 위한 준비 일정입니다.</p></div></details>
+          <details class="source"><summary>전날 요약</summary><div class="reference"><p>12월 30일(수) 오후 운서역으로 이동해 전박합니다. 영상 3편 촬영 동선을 위한 장비 충전과 10kg 수하물 점검을 마칩니다.</p></div></details>
         </div>
       </article>
 
       <!-- Day 1: 12/31 (목) -->
       <article class="day" id="thu" data-day aria-labelledby="thu-overview">
         <div class="day-heading">
-          <h2 id="thu-overview">입국 · 구시가지 실내 위주 · 연말 야경</h2>
-          <span class="day-fare">칭다오 -1시간 · -5~7°C 강풍·비/눈 대비</span>
+          <h2 id="thu-overview">눈 오는 구시가지 · 실내 · 호텔방 카운트다운</h2>
+          <span class="day-fare">칭다오 -1시간 · -6~5°C 눈비·강풍 · 잔교 제외(1/1 이동)</span>
           <span class="day-progress" data-progress role="status" hidden></span>
         </div>
         <div class="day-layout">
@@ -408,8 +406,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
                   <div class="stop-body">
                     <p class="cost">KST · 소요 약 14~15분 (05:40~05:41 T2 도착)</p>
                     <ul class="task-lines">
-                      <li>05:10쯤 호텔 출발 권장. 첫차를 놓치면 <strong>다음 열차는 05:43</strong>입니다.</li>
-                      <li>당일 공항철도 앱에서 첫차 시각을 한 번 더 확인하세요.</li>
+                      <li>첫차를 놓치면 <strong>다음 열차는 05:43</strong>입니다. 당일 AREX 시간표를 재확인하세요.</li>
                     </ul>
                     <div class="actions"><a class="action" href="#flights">항공 수속 안내</a></div>
                   </div>
@@ -419,11 +416,8 @@ footer pre { white-space: pre-wrap; font: inherit; }
                 <details class="stop" data-step="thu-flight">
                   <summary><span class="step-time">05:45</span><span class="step-title">인천공항 T2 수속 · 진에어 LJ 841</span></summary>
                   <div class="stop-body">
-                    <p class="cost">07:20 ICN T2 → 08:15 TAO 현지 (비행 약 1시간 55분)</p>
-                    <p class="warn"><strong>수속 마감 06:30 (출발 50분 전).</strong> 기내수하물 합산 10kg(세 변 합 115cm) 이내, 보조배터리는 앞좌석 아래·주머니 보관(선반 보관·기내 충전 금지).</p>
-                    <ul class="task-lines">
-                      <li>진에어 국제선은 인천공항 <strong>제2여객터미널(T2)</strong> 출발입니다.</li>
-                    </ul>
+                    <p class="cost">07:20 ICN T2(KST) → 08:15 TAO(현지) · 비행 약 1시간 55분</p>
+                    <p class="warn"><strong>수속 마감 06:30 (출발 50분 전).</strong> 기내 10kg(115cm) 이내, 보조배터리는 앞좌석 아래·주머니 보관(선반 보관·기내 충전 금지).</p>
                     <div class="actions"><a class="action" href="#flights">수하물·보조배터리 규정</a></div>
                   </div>
                 </details>
@@ -434,8 +428,8 @@ footer pre { white-space: pre-wrap; font: inherit; }
                   <div class="stop-body">
                     <p class="cost">이후 칭다오 현지시각(GMT+8, 한국보다 1시간 느림)</p>
                     <ul class="task-lines">
-                      <li>한국 일반여권 <strong>30일 무비자</strong> 입국 대상. 여권 + <strong>온라인 입국신고서 QR</strong> + MG 호텔 영문/중문 주소를 준비하세요.</li>
-                      <li>로밍 또는 eSIM 데이터 연결, 알리페이·고덕지도 실행을 확인합니다.</li>
+                      <li>한국 일반여권 <strong>30일 무비자</strong>. 여권 + 온라인 입국신고서 QR + MG 호텔 영문/중문 주소를 준비하세요.</li>
+                      <li>로밍 또는 eSIM 데이터 연결, 알리페이·고덕지도 실행을 점검합니다.</li>
                     </ul>
                     <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路31号 民国酒店">호텔 중문주소 복사</button><a class="action" href="#stay">숙소 정보</a></div>
                   </div>
@@ -448,11 +442,9 @@ footer pre { white-space: pre-wrap; font: inherit; }
                     <p class="cost">약 80~95분 · 7위안 수준 · 알리페이 승차코드</p>
                     <p class="route-hint">8호선 남부 구간 개통(2026.09)으로 <strong>5·4광장역 환승(약 80~85분)</strong> 또는 <strong>칭다오북역 환승(약 85~95분)</strong> 모두 가능합니다.</p>
                     <ul class="task-lines">
-                      <li><strong>안 A(5·4광장역 환승)</strong>: 8호선(자오둥공항→5·4광장, 일반 약 55~60분) → 3호선(칭다오역 방면 7정거장, 약 18~20분).</li>
-                      <li><strong>안 B(칭다오북역 환승)</strong>: 8호선(약 30~35분) → 3호선(22정거장, 약 45분).</li>
                       <li>눈비·강풍이 심해 캐리어 이동이 버거우면 디디(DiDi) 택시(약 50~70분)를 검토하세요.</li>
                     </ul>
-                    <div class="actions"><a class="action" href="#metro">지하철 환승 상세</a><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%AB%99" target="_blank" rel="noopener">칭다오역 고덕지도</a></div>
+                    <div class="actions"><a class="action" href="#metro">지하철 환승 비교</a><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%AB%99" target="_blank" rel="noopener">칭다오역 고덕지도</a></div>
                   </div>
                 </details>
               </li>
@@ -461,88 +453,116 @@ footer pre { white-space: pre-wrap; font: inherit; }
                   <summary><span class="step-time">10:50</span><span class="step-title">MG 호텔 도착 · 무료 짐 보관</span></summary>
                   <div class="stop-body">
                     <p class="cost">칭다오역 G출구 도보 약 8~10분 · 24시간 프런트 무료 보관</p>
-                    <p class="zh-addr">중문명 <code>民国酒店(青岛火车站栈桥店)</code> · <code>青岛市市南区中山路31号</code></p>
+                    <p class="zh-addr">중문 <code>民国酒店(青岛火车站栈桥店)</code> · <code>青岛市市南区中山路31号</code></p>
                     <ul class="task-lines">
-                      <li>예약확인서 PDF 오프라인 제시 후 짐을 맡기고, <strong>14:00 체크인</strong>과 <strong>조식 시간(통상 07:30~09:30)</strong>을 확인하세요.</li>
+                      <li>예약확인서 PDF 오프라인 제시 후 짐 보관, 14:00 체크인·조식 시간(통상 07:30~09:30)을 확인하세요.</li>
                     </ul>
                     <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路31号 民国酒店">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%B8%82%E5%B8%82%E5%8D%97%E5%8C%BA%E4%B8%AD%E5%B1%B1%E8%B7%AF31%E5%8F%B7" target="_blank" rel="noopener">고덕지도</a></div>
-                    <details class="phrases"><summary>프런트 중국어 · 2문장</summary><ul><li><div><span lang="zh-Hans">你好，我有预订，可以先寄存行李吗？</span><span class="yomi">니하오, 워 여우 위딩, 커이 시엔 지춘 싱리 마?</span><span class="mean">안녕하세요, 예약했는데 짐을 먼저 맡길 수 있을까요?</span></div><button type="button" class="action copy-btn" data-copy="你好，我有预订，可以先寄存行李吗？">복사</button></li><li><div><span lang="zh-Hans">请问早餐是几点到几点？</span><span class="yomi">칭원 자오찬 스 지디엔 다오 지디엔?</span><span class="mean">조식은 몇 시부터 몇 시까지인가요?</span></div><button type="button" class="action copy-btn" data-copy="请问早餐是几点到几点？">복사</button></li></ul></details>
+                    <details class="phrases"><summary>프런트 중국어 · 2문장</summary><ul><li><div><span lang="zh-Hans">你好，我有预订，可以先寄存行李吗？</span><span class="yomi">니하오, 워 여우 위딩, 커이 시엔 지춘 싱리 마?</span><span class="mean">안녕하세요, 예약했는데 짐 먼저 맡길 수 있을까요?</span></div><button type="button" class="action copy-btn" data-copy="你好，我有预订，可以先寄存行李吗？">복사</button></li><li><div><span lang="zh-Hans">请问早餐是几点到几点？</span><span class="yomi">칭원 자오찬 스 지디엔 다오 지디엔?</span><span class="mean">조식은 몇 시부터 몇 시까지인가요?</span></div><button type="button" class="action copy-btn" data-copy="请问早餐是几点到几点？">복사</button></li></ul></details>
                   </div>
                 </details>
               </li>
               <li>
                 <details class="stop" data-step="thu-lunch">
-                  <summary><span class="step-time">11:30</span><span class="step-title">점심 · 춘허러우 또는 지우룽찬팅</span></summary>
+                  <summary><span class="step-time">11:30</span><span class="step-title">만둣집 점심 · 촨거위수이자오</span></summary>
                   <div class="stop-body">
-                    <p class="route-hint">호텔에서 걸어서 5~10분. 12:00 피크 전에 들어가 단품 1~2개 + 밥/만두 조합으로 가볍게 드세요.</p>
-                    <p class="zh-addr">춘허러우 <code>春和楼(中山路146号)</code> · 지우룽찬팅 <code>九龙餐厅(大沽路6号)</code></p>
-                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路146号 春和楼">춘허러우 복사</button><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">지우룽찬팅 복사</button><a class="action" href="#menu-thu">1일차 식사·대안</a></div>
+                    <p class="shoot-note"><strong>촬영 포인트</strong>: 기존 만둣집 방문 계획 유지 · 먹물·황화어 물만두 혼밥 및 따뜻한 실내 컷 확보.</p>
+                    <p class="zh-addr">중문 <code>船歌鱼水饺 (青岛市市北区海泊路24号)</code> · 평소 10:30~21:00</p>
+                    <ul class="task-lines">
+                      <li>QR·사진 주문이 쉬워 첫 중국 혼밥과 촬영 모두 부담이 적습니다.</li>
+                      <li>대기·악천후 시 호텔 인근 상가 실내 식당으로 전환하세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区海泊路24号 船歌鱼水饺">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%B5%B7%E6%B3%8A%E8%B7%AF24%E5%8F%B7%20%E8%88%B9%E6%AD%8C%E9%B1%BC%E6%B0%B4%E9%A5%BA" target="_blank" rel="noopener">고덕지도</a><a class="action" href="#menu-thu">1일차 식사</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-pichai">
+                  <summary><span class="step-time">12:45</span><span class="step-title">피차이위안 · 눈비 컷만 짧게 촬영</span></summary>
+                  <div class="stop-body">
+                    <p class="shoot-note"><strong>촬영 포인트</strong>: 골목 분위기·처마 빗물/눈발 위주로 <strong>짧게 컷만 확보</strong>(12:45~13:20).</p>
+                    <p class="zh-addr">중문 <code>劈柴院 (青岛市市南区中山路149号)</code> · 도보 이동</p>
+                    <ul class="task-lines">
+                      <li>비/눈이 거세면 처마 아래에서만 짧게 찍고 바로 카페로 이동하세요. 렌즈 물방울 닦을 천을 챙기세요.</li>
+                    </ul>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路149号 劈柴院">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%8A%88%E6%9F%B4%E9%99%A2" target="_blank" rel="noopener">고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-cafe">
+                  <summary><span class="step-time">13:20</span><span class="step-title">중산루 실내 카페 (체온 회복·백업)</span></summary>
+                  <div class="stop-body">
+                    <p class="route-hint">체크인 전 40분간 따뜻한 음료로 체온을 회복하고 오전 촬영본 백업·배터리 상태를 확인하세요.</p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="thu-checkin">
+                  <summary><span class="step-time">14:00</span><span class="step-title">MG 호텔 체크인 및 촬영 장비 정비</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">14:00~15:00 · 정각 체크인</p>
+                    <ul class="task-lines">
+                      <li>젖은 겉옷·신발을 정비하고 15:15 성당 필수 컷 촬영 장비를 세팅하세요.</li>
+                      <li>기온이 0°C 아래로 떨어지거나 눈비가 강하면 <strong>짐벌 대신 핸드헬드</strong>로 전환합니다.</li>
+                    </ul>
                   </div>
                 </details>
               </li>
               <li>
                 <details class="stop" data-step="thu-cathedral">
-                  <summary><span class="step-time">12:30</span><span class="step-title">성 미카엘 대성당 외관·내부</span></summary>
+                  <summary><span class="step-time">15:15</span><span class="step-title">★ 성 미카엘 대성당 외부 필수 컷 (2편 첫 장면)</span></summary>
                   <div class="stop-body">
-                    <p class="cost">호텔 도보 5~7분 · 내부 08:30~17:00(16:30 마감) · 성인 10위안</p>
-                    <p class="zh-addr">중문 <code>青岛圣弥厄尔大教堂 (浙江路天主教堂)</code></p>
+                    <p class="warn"><strong>★ 2편 첫 장면 필수 컷 (15:15~16:00).</strong> 오후 눈 예보에 맞춰 성당 외관·광장 분위기를 반드시 확보합니다.</p>
+                    <p class="zh-addr">중문 <code>青岛圣弥厄尔大教堂 (浙江路天主教堂)</code> · 호텔 도보 5~7분</p>
                     <ul class="task-lines">
-                      <li>외부 광장은 무료. 12/31 북풍(5~6급, 돌풍 8급)이 강하므로 광장은 짧게 보고 내부 관람 후 중산루 실내 카페에서 몸을 녹이세요.</li>
+                      <li>강풍·눈이 매우 거세면 핸드헬드로 핵심 외관 컷만 신속히 확보하세요.</li>
+                      <li>내부 관람(선택): 평소 08:30~17:00(16:30 마감), 성인 약 10위안(연휴 변동 현장 확인).</li>
                     </ul>
                     <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛圣弥厄尔大教堂">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%9C%A3%E5%BC%A5%E5%8E%84%E5%B0%94%E5%A4%A7%E6%95%99%E5%A0%82" target="_blank" rel="noopener">고덕지도</a></div>
                   </div>
                 </details>
               </li>
               <li>
-                <details class="stop" data-step="thu-checkin">
-                  <summary><span class="step-time">13:45</span><span class="step-title">MG 호텔 체크인 · 짧은 휴식</span></summary>
+                <details class="stop" data-step="thu-rest">
+                  <summary><span class="step-time">16:15</span><span class="step-title">호텔 휴식 (31일 잔교 제외 → 1/1 이동)</span></summary>
                   <div class="stop-body">
-                    <p class="warn"><strong>다음 코스(독일 총독관저) 동절기 입장 마감은 16:00입니다.</strong> 14:00 체크인·짐 정리 후 지체 없이 14:20~14:30에 출발하세요.</p>
-                    <ul class="task-lines">
-                      <li>방한 장비를 점검하고 여권·보조배터리·우산을 챙겨 나갑니다.</li>
-                    </ul>
+                    <p class="route-hint"><strong>잔교는 1/1(금) 10:00으로 이동했습니다.</strong> 16:15~17:45는 무리하지 않고 객실에서 쉬며 촬영본 정리·충전을 진행하세요.</p>
                   </div>
                 </details>
               </li>
               <li>
-                <details class="stop" data-step="thu-governor">
-                  <summary><span class="step-time">14:30</span><span class="step-title">독일 총독관저 구지 박물관 (실내 중심)</span></summary>
+                <details class="stop" data-step="thu-dinner">
+                  <summary><span class="step-time">18:00</span><span class="step-title">저녁 식사 &amp; 현지 맥주</span></summary>
                   <div class="stop-body">
-                    <p class="cost">디디 약 10~15분 · 동절기 09:00~16:30(16:00 입장 마감) · 20위안</p>
-                    <p class="zh-addr">중문 <code>青岛德国总督楼旧址博物馆 (迎宾馆)</code></p>
-                    <ul class="task-lines">
-                      <li>실내 비중이 높아 비/눈·강풍 예보가 있는 12/31 오후에 가장 쾌적한 코스입니다.</li>
-                      <li><strong>대체 실내 동선</strong>: 이동 지연으로 16:00 마감을 넘기면 중산루 역사거리 실내 상점가 또는 믹스씨(MixC) 몰로 전환하세요.</li>
-                    </ul>
-                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛德国总督楼旧址博物馆">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%BE%B7%E5%9B%BD%E6%80%BB%E7%9D%A3%E6%A5%BC%E6%97%A7%E5%9D%80%E5%8D%9A%E7%89%A9%E9%A6%86" target="_blank" rel="noopener">고덕지도</a></div>
+                    <p class="route-hint">중산루·숙소 인근 실내 식당에서 저녁과 칭다오 현지 맥주를 즐기세요(18:00~19:30).</p>
+                    <p class="zh-addr">후보: <strong>춘허러우</strong> <code>春和楼(中山路146号)</code> · <strong>지우룽찬팅</strong> <code>九龙餐厅(大沽路6号)</code></p>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路146号 春和楼">춘허러우 복사</button><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">지우룽찬팅 복사</button><a class="action" href="#menu-thu">1일차 식사 상세</a></div>
                   </div>
                 </details>
               </li>
               <li>
-                <details class="stop" data-step="thu-evening">
-                  <summary><span class="step-time">16:30</span><span class="step-title">잔교 조망 → 저녁 촨거위수이자오 · 야경</span></summary>
+                <details class="stop" data-step="thu-countdown">
+                  <summary><span class="step-time">20:00</span><span class="step-title">★ 호텔방 카운트다운 (자정 외출 취소)</span></summary>
                   <div class="stop-body">
-                    <p class="cost">잔교 무료 · 저녁 촨거위수이자오(먹물·황화어 물만두)</p>
-                    <p class="route-hint">잔교(<code>栈桥</code>)는 바닷바람이 매우 강합니다. 악천후면 방파제 끝까지 가지 말고 입구 조망 후 바로 저녁으로 이동하세요.</p>
+                    <p class="shoot-note"><strong>자정 외출 취소.</strong> 저녁·맥주 후 귀가해 따뜻한 객실에서 연말 카운트다운을 촬영·휴식합니다.</p>
                     <ul class="task-lines">
-                      <li>저녁: <strong>촨거위수이자오(船歌鱼水饺)</strong> 대포도/중산루점(<code>海泊路24号</code>, 10:30~21:00). QR·사진 주문이 쉬워 혼밥에 최적입니다.</li>
-                      <li>식사 후 중산루·성당 연말 야경만 가볍게 보고 호텔 복귀(자정 야외 대기는 한파·심야 이동 부담으로 비권장).</li>
+                      <li>취침 전 내일(1/1) 영하권 <strong>핸드헬드 촬영용 배터리·보조배터리·메모리카드</strong>를 점검하세요.</li>
                     </ul>
-                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区海泊路24号 船歌鱼水饺">저녁 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%A0%88%E6%A1%A5" target="_blank" rel="noopener">잔교 고덕지도</a><a class="action" href="#menu-thu">1일차 식사 상세</a></div>
                   </div>
                 </details>
               </li>
             </ol>
           </div>
-          <details class="source"><summary>1일차 날씨·실내 전환 요약</summary><div class="reference"><p>12월 31일(목)은 -5~7°C, 구름 많음→맑음·일부 비/눈과 강한 북풍(5~6급, 돌풍 8급) 예보입니다. 야외 해안 체류를 줄이고 성당 내부·독일 총독관저(16:00 입장 마감)·중산루 카페 위주로 움직입니다.</p></div></details>
+          <details class="source"><summary>1일차 촬영 콘셉트·변경 요약</summary><div class="reference"><p><strong>콘셉트: 눈 오는 구시가지 + 실내.</strong> 15:15 성 미카엘 대성당 외부(2편 첫 장면)를 최우선 필수 컷으로 확보하고, 31일 잔교와 자정 외출은 제외했습니다. 0°C 이하·눈비 시 짐벌 대신 핸드헬드로 전환합니다.</p></div></details>
         </div>
       </article>
 
       <!-- Day 2: 1/1 (금·원단) -->
       <article class="day" id="fri" data-day aria-labelledby="fri-overview">
         <div class="day-heading">
-          <h2 id="fri-overview">신년 · 미술관 · 소어산 · 팔대관 · 5·4광장</h2>
-          <span class="day-fare">맑음~구름 -5~2°C · 원단 공휴일 영업 확인</span>
+          <h2 id="fri-overview">바다 · 석양 · 야경 · 혼술 채점 (거의 핸드헬드)</h2>
+          <span class="day-fare">맑음 -5~0°C · 짐벌 최소화(0°C 이상 장비) · 소어산 제외</span>
           <span class="day-progress" data-progress role="status" hidden></span>
         </div>
         <div class="day-layout">
@@ -552,118 +572,135 @@ footer pre { white-space: pre-wrap; font: inherit; }
             <ol class="timeline">
               <li>
                 <details class="stop" data-step="fri-breakfast">
-                  <summary><span class="step-time">07:30</span><span class="step-title">MG 호텔 조식 · 방한 무장</span></summary>
+                  <summary><span class="step-time">07:30</span><span class="step-title">MG 호텔 조식 · 방한·배터리 보온</span></summary>
                   <div class="stop-body">
-                    <p class="cost">조식 포함 (통상 07:30~09:30)</p>
+                    <p class="warn"><strong>장비 주의(-5~0°C 영하권):</strong> 짐벌은 0°C 이상 장비이므로 오늘은 <strong>거의 핸드헬드(손 촬영)</strong> 기준입니다. 여분 배터리는 저온 방전 방지를 위해 반드시 몸쪽 주머니에 보관하세요.</p>
                     <ul class="task-lines">
-                      <li>신년 아침은 영하권(-5~2°C)입니다. 목도리·장갑·귀마개·핫팩까지 챙겨 나가세요.</li>
-                      <li>1월 1일 원단 연휴이므로 오늘 들를 식당·1903 베이커리 영업 상태를 오전 중 고덕지도에서 한 번 확인하세요.</li>
+                      <li>07:30~09:20 조식(포함) 및 방한 완전 무장(미끄럼 방지 신발 필수).</li>
+                      <li>1/1 원단 연휴이므로 오늘 점심 후보 영업 여부를 오전 중 고덕지도에서 확인하세요.</li>
                     </ul>
                   </div>
                 </details>
               </li>
               <li>
-                <details class="stop" data-step="fri-art">
-                  <summary><span class="step-time">09:00</span><span class="step-title">칭다오시 미술관</span></summary>
+                <details class="stop" data-step="fri-zhanqiao">
+                  <summary><span class="step-time">10:00</span><span class="step-title">★ 잔교 (31일에서 이동 · 겨울 바다 컷)</span></summary>
                   <div class="stop-body">
-                    <p class="cost">3/4호선 런민후이탕(人民会堂)역 B출구 도보 2분 · 무료·무예약(여권 지참)</p>
-                    <p class="zh-addr">중문 <code>青岛市美术馆</code> · 09:00~17:00 (16:30 입장 마감, 원단 정상 개관)</p>
+                    <p class="shoot-note"><strong>촬영 포인트(10:00~10:45)</strong>: 맑은 겨울 바다 배경의 잔교 컷. 해풍이 강하므로 핸드헬드 위주로 촬영합니다.</p>
+                    <p class="zh-addr">중문 <code>青岛栈桥</code> · 호텔 인근 칭다오역 방면 도보</p>
                     <ul class="task-lines">
-                      <li>붉은 벽과 노란 기와 건축, 실내 전시가 깔끔해 겨울 오전에 제격입니다.</li>
-                      <li>임시 휴관 시 다쉐루(<code>大学路</code>)·위산루 골목 사진 촬영 후 인근 실내 카페로 이동하세요.</li>
+                      <li>강풍이 너무 세면 방파제 끝까지 가지 말고 초입에서 핵심 컷만 짧게 찍고 이동하세요.</li>
                     </ul>
-                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市美术馆">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%B8%82%E7%BE%8E%E6%9C%AF%E9%A6%86" target="_blank" rel="noopener">고덕지도</a></div>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛栈桥">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%A0%88%E6%A1%A5" target="_blank" rel="noopener">고덕지도</a></div>
                   </div>
                 </details>
               </li>
               <li>
-                <details class="stop" data-step="fri-hill">
-                  <summary><span class="step-time">10:15</span><span class="step-title">소어산 공원 (또는 신호산 택 1)</span></summary>
+                <details class="stop" data-step="fri-xinhaoshan">
+                  <summary><span class="step-time">11:00</span><span class="step-title">★ 신호산 공원 (분기: 결빙 시 대학로 대체)</span></summary>
                   <div class="stop-body">
-                    <p class="cost">미술관 도보 약 10~15분 · 무료 개방 (06:00~20:00)</p>
-                    <p class="zh-addr">소어산 <code>小鱼山公园</code> · 대안 신호산 <code>信号山公园</code></p>
+                    <p class="cost">무료 개방 (06:00~20:30) · 11:00~12:15 · 소어산 제외</p>
+                    <p class="warn"><strong>결빙 분기:</strong> 오르막 길이 얼었으면 무리하지 말고 <strong>대학로(<code>大学路</code>)로 대체</strong>해 산책·촬영하세요.</p>
+                    <p class="zh-addr">신호산 <code>青岛市市南区龙山路16号甲 信号山公园</code> (4호선 信号山역 B2출구)<br>대체 대학로 <code>青岛市市南区大学路与鱼山路交叉口</code> (3/4호선 人民会堂역 B출구 도보 2분)</p>
                     <ul class="task-lines">
-                      <li>붉은 지붕 구시가지와 겨울 바다를 한눈에 조망합니다. 체력·바람을 고려해 <strong>한 곳만 선택</strong>하세요.</li>
-                      <li>바람이 너무 차면 다쉐루(<code>大学路</code>) 카페 거리 실내로 바로 전환합니다.</li>
+                      <li>붉은 지붕 구시가지와 겨울 바다 조망을 핸드헬드로 담습니다.</li>
                     </ul>
-                    <div class="actions"><button type="button" class="action copy-btn" data-copy="小鱼山公园">소어산 복사</button><button type="button" class="action copy-btn" data-copy="信号山公园">신호산 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E5%B0%8F%E9%B1%BC%E5%B1%B1%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">고덕지도</a></div>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区龙山路16号甲 信号山公园">신호산 복사</button><button type="button" class="action copy-btn" data-copy="青岛市市南区大学路与鱼山路交叉口">대학로 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%BF%A1%E5%8F%B7%E5%B1%B1%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">신호산 지도</a><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%A4%A7%E5%AD%A6%E8%B7%AF%E7%BD%91%E7%BA%A2%E5%A2%99" target="_blank" rel="noopener">대학로 지도</a></div>
                   </div>
                 </details>
               </li>
               <li>
                 <details class="stop" data-step="fri-lunch">
-                  <summary><span class="step-time">11:45</span><span class="step-title">점심 · 구시가지 혼밥 (또는 믹스씨)</span></summary>
+                  <summary><span class="step-time">12:20</span><span class="step-title">점심 · 구시가지·인민회당 주변</span></summary>
                   <div class="stop-body">
-                    <p class="route-hint">전날 못 간 <strong>지우룽찬팅(九龙餐厅)</strong> 또는 <strong>촨거위수이자오</strong> 중 선택하세요. 원단 휴무면 믹스씨(MixC) 몰 푸드코트가 가장 확실합니다.</p>
+                    <p class="route-hint">12:20~13:30 혼밥 친화 식당(지우룽찬팅·춘허러우 등, 1/1 영업 고덕지도 확인). 연휴 휴무면 실내 카페·푸드코트를 이용하세요.</p>
                     <div class="actions"><a class="action" href="#menu-fri">2일차 식사·대안</a><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">지우룽찬팅 복사</button></div>
                   </div>
                 </details>
               </li>
               <li>
                 <details class="stop" data-step="fri-badaguan">
-                  <summary><span class="step-time">13:15</span><span class="step-title">팔대관 산책 · 화스루/공주루</span></summary>
+                  <summary><span class="step-time">13:45</span><span class="step-title">팔대관 짧게 산책 (핸드헬드)</span></summary>
                   <div class="stop-body">
-                    <p class="cost">3호선 타이핑자오궁위안(太平角公园)역 도보 10분 · 거리 무료</p>
-                    <p class="zh-addr">팔대관 <code>八大关</code> · 화스루 <code>花石楼</code>(8.5위안, 08:30~17:30·원단 개관) · 공주루 <code>公主楼</code>(20위안)</p>
+                    <p class="cost">3호선 타이핑자오궁위안(太平角公园)역 도보 10분 · 13:45~15:00</p>
+                    <p class="zh-addr">팔대관 <code>青岛八大关风景区</code> · 선택 실내: 화스루 <code>花石楼</code>(8.5위안) · 공주루 <code>公主楼</code>(20위안)</p>
                     <ul class="task-lines">
-                      <li>유럽풍 빌라 거리와 해변 산책. 추우면 <strong>화스루 실내 관람</strong> 위주로 보고 바로 이동하세요.</li>
+                      <li>유럽풍 골목·건축물 위주로 <strong>짧게 산책하며 핸드헬드 촬영</strong>. 체력·기온 저하 시 단축하고 믹스씨 몰로 바로 이동하세요.</li>
                     </ul>
-                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛八大关风景区 花石楼">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E8%8A%B1%E7%9F%B3%E6%A5%BC" target="_blank" rel="noopener">화스루 고덕지도</a></div>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛八大关风景区 花石楼">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E8%8A%B1%E7%9F%B3%E6%A5%BC" target="_blank" rel="noopener">고덕지도</a></div>
                   </div>
                 </details>
               </li>
               <li>
-                <details class="stop" data-step="fri-1903">
-                  <summary><span class="step-time">15:15</span><span class="step-title">덩저우루 1903 베이커리·기념품점</span></summary>
+                <details class="stop" data-step="fri-mixc-rest">
+                  <summary><span class="step-time">15:00</span><span class="step-title">5·4광장 이동 · 믹스씨 실내 휴식·보온</span></summary>
                   <div class="stop-body">
-                    <p class="cost">디디 약 15~20분 · 맥주박물관 본관 휴관 대체 코스</p>
-                    <p class="warn"><strong>칭다오 맥주박물관 본관은 2026.12.01~2027.06 하순 리모델링 휴관</strong>입니다. 외부 덩저우루 56호 <strong>1903 베이커리·문화상품점</strong>은 정상 영업하며 맥주빵·기념품 구매에 좋습니다.</p>
-                    <p class="zh-addr">중문 <code>青岛市市北区登州路56号 1903面包坊</code></p>
-                    <ul class="task-lines">
-                      <li>체력이 빠지거나 1/1 단축 영업이면 과감히 생략하고 믹스씨(MixC) 몰로 직행하세요.</li>
-                    </ul>
-                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%99%BB%E5%B7%9E%E8%B7%AF56%E5%8F%B7%201903%E9%9D%A2%E5%8C%85%E5%9D%8A" target="_blank" rel="noopener">고덕지도</a></div>
-                  </div>
-                </details>
-              </li>
-              <li>
-                <details class="stop" data-step="fri-mixc">
-                  <summary><span class="step-time">16:45</span><span class="step-title">5·4광장 믹스씨(MixC) 이른 저녁·보온</span></summary>
-                  <div class="stop-body">
-                    <p class="cost">3호선 우쓰광창(五四广场)역 연결 · 실내 식사·카페</p>
+                    <p class="cost">3호선 우쓰광창(五四广场)역 · 15:00~16:15</p>
                     <p class="zh-addr">중문 <code>青岛万象城 (山东路6号甲)</code></p>
                     <ul class="task-lines">
-                      <li>18:30 조명쇼 전까지 실내에서 식사·카페 휴식으로 체온을 충분히 채워 두세요.</li>
+                      <li>16:54 석양 촬영 전까지 실내 카페에서 체온과 <strong>배터리 온도</strong>를 충분히 회복합니다.</li>
+                      <li><em>선택 코스</em>: 동선 부담이 크지 않을 때만 낮에 덩저우루 <strong>1903 베이커리</strong>(<code>登州路56号</code>, 맥주박물관 휴관 대체)를 추가하세요.</li>
                     </ul>
-                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛万象城">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도</a><a class="action" href="#menu-fri">2일차 식사 상세</a></div>
+                    <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛万象城">믹스씨 복사</button><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">1903(선택) 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">믹스씨 지도</a></div>
                   </div>
                 </details>
               </li>
               <li>
-                <details class="stop" data-step="fri-light">
-                  <summary><span class="step-time">18:30</span><span class="step-title">5·4광장·부상만 야간 조명쇼 → 복귀</span></summary>
+                <details class="stop" data-step="fri-sunset">
+                  <summary><span class="step-time">16:54</span><span class="step-title">★ 석양 촬영 (전후 16:20~17:15)</span></summary>
                   <div class="stop-body">
-                    <p class="cost">동절기 18:30~21:00 연속 점등 · 복귀 3호선 직통 약 18~20분</p>
-                    <p class="zh-addr">중문 <code>五四广场</code></p>
+                    <p class="shoot-note"><strong>★ 16:54 석양 시점.</strong> 5·4광장 해변 산책로에서 바다와 도심 스카이라인의 매직아워를 핸드헬드로 담습니다.</p>
                     <ul class="task-lines">
-                      <li>해변 야외라 매우 춥습니다. 핵심 30~40분 감상 후 <strong>3호선 우쓰광창역 → 칭다오역</strong> 직통(7정거장)으로 복귀하세요.</li>
-                      <li>호텔 복귀 후 짐 정리와 내일 <strong>09:20 출발</strong> 준비를 마칩니다.</li>
+                      <li>해풍이 매서우니 16:20쯤 미리 자리 잡고 일몰 직후 바로 실내로 들어가세요.</li>
                     </ul>
                     <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛五四广场">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%BA%94%E5%9B%9B%E5%B9%BF%E5%9C%BA" target="_blank" rel="noopener">고덕지도</a></div>
                   </div>
                 </details>
               </li>
+              <li>
+                <details class="stop" data-step="fri-dinner">
+                  <summary><span class="step-time">17:20</span><span class="step-title">이른 저녁 및 실내 대기 (믹스씨 몰)</span></summary>
+                  <div class="stop-body">
+                    <p class="route-hint">17:20~18:40 믹스씨 몰에서 식사·휴식하며 19:00 조명 쇼 전까지 몸을 녹이세요.</p>
+                    <div class="actions"><a class="action" href="#menu-fri">2일차 식사 상세</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-light">
+                  <summary><span class="step-time">19:00</span><span class="step-title">★ 부상만(5·4광장) 조명 쇼 (18:45~19:30)</span></summary>
+                  <div class="stop-body">
+                    <p class="shoot-note"><strong>★ 19:00 핵심 야경 촬영.</strong> 동절기(10/9~익년 4/15) 매일 18:30~21:00 연속 점등.</p>
+                    <ul class="task-lines">
+                      <li>해변 야외라 매우 추우므로 핵심 컷 확보 후 19:30경 철수합니다. 기상 악화 시 실내 전망·쇼핑몰 대기.</li>
+                    </ul>
+                    <div class="actions"><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%BA%94%E5%9B%9B%E5%B9%BF%E5%9C%BA" target="_blank" rel="noopener">5·4광장 고덕지도</a></div>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details class="stop" data-step="fri-drink">
+                  <summary><span class="step-time">19:40</span><span class="step-title">★ 복귀 및 혼술 채점 (19:40~21:30)</span></summary>
+                  <div class="stop-body">
+                    <p class="cost">3호선 직통(우쓰광창역 → 칭다오역, 7정거장 약 18~20분)</p>
+                    <p class="shoot-note"><strong>★ 혼술 채점 촬영</strong>: 호텔 인근 또는 객실에서 칭다오 현지 맥주·안주 기록 촬영.</p>
+                    <ul class="task-lines">
+                      <li>마무리 후 캐리어 정리 및 내일 <strong>09:20 출발</strong> 준비를 끝내세요.</li>
+                    </ul>
+                  </div>
+                </details>
+              </li>
             </ol>
           </div>
-          <details class="source"><summary>2일차 요약·맥주박물관 대체 안내</summary><div class="reference"><p>1월 1일(금·원단)은 맑음~구름(-5~2°C) 예보로 시야가 좋아 조망·산책 코스를 집중했습니다. 맥주박물관 본관은 리모델링 휴관(2026.12.01~2027.06 하순)이므로 1903 베이커리·문화상품점으로 대체합니다.</p></div></details>
+          <details class="source"><summary>2일차 촬영 콘셉트·장비 요약</summary><div class="reference"><p><strong>콘셉트: 바다 + 야경(거의 핸드헬드).</strong> 10:00 잔교 → 11:00 신호산(결빙 시 대학로) → 팔대관 짧게 → 16:54 석양 → 19:00 조명 쇼 → 혼술 채점 순으로 연결됩니다. 소어산은 제외했고 1903 베이커리는 선택입니다.</p></div></details>
         </div>
       </article>
 
       <!-- Day 3: 1/2 (토) -->
       <article class="day" id="sat" data-day aria-labelledby="sat-overview">
         <div class="day-heading">
-          <h2 id="sat-overview">귀국 · 09:20 출발 엄수 → 자오둥공항</h2>
-          <span class="day-fare">TW 608 (13:25) · 점심 이후 공항 출발 불가</span>
+          <h2 id="sat-overview">귀국 · 09:20 출발 엄수 (아침 바닷가 제외)</h2>
+          <span class="day-fare">TW 608 (13:25) · 강풍·시간 빠듯해 아침 바닷가 제외</span>
           <span class="day-progress" data-progress role="status" hidden></span>
         </div>
         <div class="day-layout">
@@ -673,11 +710,11 @@ footer pre { white-space: pre-wrap; font: inherit; }
             <ol class="timeline">
               <li>
                 <details class="stop" data-step="sat-pack">
-                  <summary><span class="step-time">07:30</span><span class="step-title">호텔 조식 · 최종 짐 정리</span></summary>
+                  <summary><span class="step-time">07:30</span><span class="step-title">호텔 조식 · 짐·메모리카드 최종 점검</span></summary>
                   <div class="stop-body">
                     <ul class="task-lines">
-                      <li>기념품 포함 <strong>캐리어 + 백팩 합산 10kg 이하</strong> 재확인(티웨이 기내 10kg 검사 엄격).</li>
-                      <li>여권·충전기·보조배터리(기내 백팩) 객실 누락 점검.</li>
+                      <li><strong>21인치 캐리어 + 백팩 합산 10kg 이하</strong> 재확인(티웨이 기내 10kg 검사 엄격).</li>
+                      <li>여권·충전기·보조배터리(기내 백팩)·<strong>촬영 메모리카드</strong> 누락 확인.</li>
                     </ul>
                   </div>
                 </details>
@@ -686,27 +723,27 @@ footer pre { white-space: pre-wrap; font: inherit; }
                 <details class="stop" data-step="sat-checkout">
                   <summary><span class="step-time">09:00</span><span class="step-title">MG 호텔 조기 체크아웃</span></summary>
                   <div class="stop-body">
-                    <p class="route-hint">공식 체크아웃은 12:00이지만, 13:25 귀국편 수속과 지하철 이동을 위해 <strong>09:20~09:30 출발</strong>을 엄수합니다.</p>
+                    <p class="warn"><strong>아침 바닷가 일정 제외.</strong> 공식 체크아웃은 12:00이지만 공항 이동을 위해 09:00~09:15 조기 체크아웃합니다.</p>
                   </div>
                 </details>
               </li>
               <li>
                 <details class="stop" data-step="sat-walk">
-                  <summary><span class="step-time">09:20</span><span class="step-title">MG 호텔 → 칭다오역 도보</span></summary>
+                  <summary><span class="step-time">09:20</span><span class="step-title">호텔 출발 → 칭다오역 도보</span></summary>
                   <div class="stop-body">
-                    <p class="cost">도보 약 8~10분 · 노면 결빙 시 5~10분 여유</p>
+                    <p class="cost">도보 약 8~10분 · 노면 결빙 시 5~10분 여유 확보</p>
                     <div class="actions"><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%AB%99" target="_blank" rel="noopener">칭다오역 고덕지도</a></div>
                   </div>
                 </details>
               </li>
               <li>
                 <details class="stop" data-step="sat-metro">
-                  <summary><span class="step-time">09:35</span><span class="step-title">칭다오역 → 자오둥공항역 (3→8호선)</span></summary>
+                  <summary><span class="step-time">09:30</span><span class="step-title">칭다오역 → 자오둥공항역 (3→8호선)</span></summary>
                   <div class="stop-body">
                     <p class="cost">목표 도착 10:55~11:10 · 약 80~95분</p>
                     <ol class="ride-steps">
-                      <li><strong>추천 안 A · 5·4광장역 환승 (약 80~85분)</strong><p>3호선(칭다오역→5·4광장역, 7정거장 약 18~20분) → <strong>8호선 시발역 탑승</strong>(일반 약 55~60분). 캐리어를 두고 앉아 가기 유리합니다.</p></li>
-                      <li><strong>대안 B · 칭다오북역 환승 (약 85~95분)</strong><p>3호선(22정거장 약 45분) → 8호선(일반 약 30~35분). 당일 고덕지도 실시간 배차 확인 후 선택하세요.</p></li>
+                      <li><strong>안 A · 5·4광장역 환승 (약 80~85분 · 착석 유리)</strong><p>3호선(칭다오역→5·4광장역, 7정거장 약 18~20분) → <strong>8호선 시발역 탑승</strong>(일반 약 55~60분).</p></li>
+                      <li><strong>안 B · 칭다오북역 환승 (약 85~95분 · 기존안)</strong><p>3호선(22정거장 약 45분) → 8호선(일반 약 30~35분 / 직달 약 28분). 당일 고덕지도 실시간 배차 확인 후 선택.</p></li>
                     </ol>
                     <div class="actions"><a class="action" href="#metro">지하철 비교표</a><button type="button" class="action copy-btn" data-copy="青岛胶东国际机场">공항 중문명 복사</button></div>
                   </div>
@@ -716,11 +753,8 @@ footer pre { white-space: pre-wrap; font: inherit; }
                 <details class="stop" data-step="sat-tao">
                   <summary><span class="step-time">11:00</span><span class="step-title">자오둥공항(TAO) 수속 · 티웨이 TW 608</span></summary>
                   <div class="stop-body">
-                    <p class="cost">13:25 TAO → 16:00 ICN T1 (비행 약 1시간 35분)</p>
-                    <p class="warn"><strong>수속 마감 12:35 (출발 50분 전).</strong> 탑승 시작 13:05 / 탑승 마감 13:15. 중국 국제선 출국·보안검색 대기가 길 수 있으니 수속부터 마친 뒤 게이트 인근에서 간단히 식사하세요.</p>
-                    <ul class="task-lines">
-                      <li>액체류(100mL 이하 1L 지퍼백), 보조배터리(100Wh 이하 기내 휴대·용량 표기 확인) 보안검색 전 꺼내기 쉽게 준비.</li>
-                    </ul>
+                    <p class="cost">13:25 TAO(현지) → 16:00 ICN T1(KST) · 비행 약 1시간 35분</p>
+                    <p class="warn"><strong>수속 마감 12:35 (출발 50분 전).</strong> 탑승 시작 13:05 / 마감 13:15. 수속·보안검색을 마친 뒤 게이트 인근에서 간단히 식사하세요.</p>
                     <div class="actions"><a class="action" href="#flights">항공·수하물 상세</a><a class="action" href="#menu-sat">귀국일 식사</a></div>
                   </div>
                 </details>
@@ -729,7 +763,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
                 <details class="stop" data-step="sat-home">
                   <summary><span class="step-time">16:00</span><span class="step-title">인천공항 T1 도착 → 불광역 귀가</span></summary>
                   <div class="stop-body">
-                    <p class="cost">KST · 공항철도(T1→DMC) → 6호선 환승 · 약 90~100분</p>
+                    <p class="cost">KST · 공항철도(T1→DMC) → 6호선 환승 · 귀가 완료</p>
                     <ul class="task-lines">
                       <li>한국 입국 면세 한도: 일반 800달러, 주류 별도 총 2L·400달러 이하.</li>
                     </ul>
@@ -738,14 +772,14 @@ footer pre { white-space: pre-wrap; font: inherit; }
               </li>
             </ol>
           </div>
-          <details class="source"><summary>귀국일 핵심 시간선</summary><div class="reference"><p>09:20 호텔 출발 → 09:35 칭다오역 승차 → 10:55~11:10 공항 도착 → 12:35 티웨이 수속 마감 → 13:25 출발 → 16:00 KST 인천 T1 도착. 점심 이후 공항 출발은 불가합니다.</p></div></details>
+          <details class="source"><summary>귀국일 핵심 시간선</summary><div class="reference"><p>09:20 호텔 출발(아침 바닷가 제외) → 09:30 칭다오역 승차 → 10:55~11:10 공항 도착 → 12:35 티웨이 수속 마감 → 13:25 출발 → 16:00 KST 인천 T1 도착.</p></div></details>
         </div>
       </article>
     </section>
 
     <!-- ==================== 2. 식사 탭 ==================== -->
     <section class="view" id="food" data-view aria-labelledby="food-title">
-      <h2 class="screen-title" id="food-title">혼밥 식당과 주문</h2>
+      <h2 class="screen-title" id="food-title">혼밥 식당과 혼술 메모</h2>
       <nav class="date-bar menu-dates" aria-label="식사 날짜">
         <a href="#menu-wed"><strong>전날 수</strong></a>
         <a href="#menu-thu"><strong>1일차 목</strong></a>
@@ -760,10 +794,9 @@ footer pre { white-space: pre-wrap; font: inherit; }
               <p class="meal-time">저녁 · 18:30 (운서역)</p>
               <h3>운서역 인근 가벼운 식사</h3>
               <ul class="task-lines">
-                <li>내일 04:40 기상이므로 부담 적은 국밥·분식·카페 식사 추천.</li>
-                <li>편의점에서 내일 새벽 공항철도 전 먹을 간식·물을 미리 챙겨 두세요.</li>
+                <li>다음 날 04:40 기상이므로 부담 적은 식사 후 새벽 간식·물을 준비합니다.</li>
               </ul>
-              <div class="actions"><a class="action" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD%20%EB%A7%9B%EC%A7%91" target="_blank" rel="noopener">운서역 주변 네이버지도</a></div>
+              <div class="actions"><a class="action" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD%20%EB%A7%9B%EC%A7%91" target="_blank" rel="noopener">운서역 네이버지도</a></div>
             </li>
           </ul>
         </section>
@@ -772,28 +805,24 @@ footer pre { white-space: pre-wrap; font: inherit; }
           <h2>1일차 목 (12/31)</h2>
           <ul class="meal-list">
             <li>
-              <p class="meal-time">점심 · 11:30 (중산루)</p>
-              <h3>춘허러우 (春和楼 · 중산루 총점)</h3>
-              <ul class="task-lines">
-                <li><strong>추천 주문</strong>: 바삭한 닭튀김(<span lang="zh-Hans">香酥鸡</span>) 또는 주전대창(<span lang="zh-Hans">九转大肠</span>) 단품 1개 + 밥/만두.</li>
-                <li>100년 전통 노포로 양이 넉넉합니다. 평소 11:00~21:00(지점 브레이크·연휴 시간 당일 고덕지도 확인).</li>
-                <li class="zh-addr">주소 <code>青岛市市南区中山路146号</code></li>
-              </ul>
-              <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路146号 春和楼">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%AD%E5%B1%B1%E8%B7%AF146%E5%8F%B7%20%E6%98%A5%E5%92%8C%E6%A5%BC" target="_blank" rel="noopener">고덕지도</a></div>
-              <details class="meal-backup"><summary>다른 곳에서 먹기 · 2곳</summary><ol>
-                <li><strong>지우룽찬팅 (九龙餐厅 · 다구루 총점)</strong><p class="order">매운 오징어 튀김(香辣鱿鱼条) · 바지락 볶음(辣炒蛤蜊)</p><p><code>青岛市市南区大沽路6号</code> · 11:00~14:00, 17:00~20:30. 피크(12:00~13:00) 피해 방문.</p><div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%A4%A7%E6%B2%BD%E8%B7%AF6%E5%8F%B7%20%E4%B9%9D%E9%BE%99%E9%A4%90%E5%8E%85" target="_blank" rel="noopener">고덕지도</a></div></li>
-                <li><strong>중산루 실내 식당가·카페</strong><p class="order">따뜻한 면류 또는 간단식</p><p>강풍·눈비가 심하거나 노포 대기가 길 때 호텔 주변 실내 매장으로 전환하세요.</p></li>
-              </ol></details>
-            </li>
-            <li>
-              <p class="meal-time">저녁 · 17:30 (대포도·중산루)</p>
+              <p class="meal-time">점심 · 11:30 (만둣집 · 실내 촬영)</p>
               <h3>촨거위수이자오 (船歌鱼水饺)</h3>
               <ul class="task-lines">
-                <li><strong>추천 주문</strong>: 먹물 물만두(<span lang="zh-Hans">墨鱼水饺</span>) · 황화어 물만두(<span lang="zh-Hans">黄花鱼水饺</span>) 1~2판.</li>
-                <li>QR·사진 메뉴가 잘 되어 있어 첫 중국 혼밥에 부담이 가장 적습니다. 평소 10:30~21:00.</li>
+                <li><strong>추천 주문</strong>: 먹물 물만두(<span lang="zh-Hans">墨鱼水饺</span>) · 황화어 물만두(<span lang="zh-Hans">黄花鱼水饺</span>).</li>
+                <li>QR·사진 메뉴가 잘 되어 있어 혼밥·실내 촬영 모두 부담이 적습니다. 평소 10:30~21:00.</li>
                 <li class="zh-addr">주소 <code>青岛市市北区海泊路24号</code> (1호선 중산루역 D출구 도보 약 270m)</li>
               </ul>
               <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区海泊路24号 船歌鱼水饺">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%B5%B7%E6%B3%8A%E8%B7%AF24%E5%8F%B7%20%E8%88%B9%E6%AD%8C%E9%B1%BC%E6%B0%B4%E9%A5%BA" target="_blank" rel="noopener">고덕지도</a></div>
+            </li>
+            <li>
+              <p class="meal-time">저녁 &amp; 맥주 · 18:00 (중산루·숙소 인근)</p>
+              <h3>춘허러우 (春和楼) 또는 지우룽찬팅 (九龙餐厅)</h3>
+              <ul class="task-lines">
+                <li><strong>춘허러우</strong>: 바삭한 닭튀김(<span lang="zh-Hans">香酥鸡</span>)·주전대창(<span lang="zh-Hans">九转大肠</span>), 단품 1개+밥/만두 추천. <code>中山路146号</code> (영업시간 지점 확인).</li>
+                <li><strong>지우룽찬팅</strong>: 매운 오징어 튀김(<span lang="zh-Hans">香辣鱿鱼条</span>)·바지락 볶음(<span lang="zh-Hans">辣炒蛤蜊</span>). <code>大沽路6号</code> (저녁 17:00~20:30).</li>
+                <li>저녁·맥주 후 호텔로 돌아가 <strong>객실 카운트다운</strong>(자정 외출 취소).</li>
+              </ul>
+              <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路146号 春和楼">춘허러우 복사</button><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">지우룽찬팅 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%AD%E5%B1%B1%E8%B7%AF146%E5%8F%B7%20%E6%98%A5%E5%92%8C%E6%A5%BC" target="_blank" rel="noopener">춘허러우 지도</a></div>
             </li>
           </ul>
         </section>
@@ -804,37 +833,35 @@ footer pre { white-space: pre-wrap; font: inherit; }
             <li>
               <p class="meal-time">아침 · 07:30</p>
               <h3>MG 호텔 조식</h3>
-              <ul class="task-lines"><li>객실 포함 (통상 07:30~09:30, 체크인 시 현장 확인).</li></ul>
+              <ul class="task-lines"><li>객실 포함 (통상 07:30~09:30).</li></ul>
             </li>
             <li>
-              <p class="meal-time">점심 · 11:45 (구시가지)</p>
-              <h3>지우룽찬팅 (九龙餐厅) 또는 촨거위수이자오</h3>
+              <p class="meal-time">점심 · 12:20 (구시가지·인민회당 주변)</p>
+              <h3>지우룽찬팅 또는 인근 혼밥 식당</h3>
               <ul class="task-lines">
-                <li>전날 못 간 곳으로 선택. 1/1 원단 영업 여부는 당일 오전 고덕지도에서 확인하세요.</li>
-                <li class="zh-addr">지우룽찬팅 <code>青岛市市南区大沽路6号</code> (11:00~14:00)</li>
+                <li>1/1 원단 영업 여부는 당일 오전 고덕지도에서 확인하세요.</li>
+                <li class="zh-addr">지우룽찬팅 <code>青岛市市南区大沽路6号</code> (점심 11:00~14:00)</li>
               </ul>
               <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">지우룽찬팅 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%A4%A7%E6%B2%BD%E8%B7%AF6%E5%8F%B7%20%E4%B9%9D%E9%BE%99%E9%A4%90%E5%8E%85" target="_blank" rel="noopener">고덕지도</a></div>
-              <details class="meal-backup"><summary>원단 휴무·한파 시 대안</summary><ol>
-                <li><strong>믹스씨(MixC) 몰 푸드코트 (青岛万象城)</strong><p class="order">중식·면류·일식 자유 선택</p><p>3호선 우쓰광창역 연결. 연휴에도 안정적으로 영업하며 실내에서 가장 쾌적합니다.</p><div class="actions"><button type="button" class="action copy-btn" data-copy="青岛万象城">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도</a></div></li>
+              <details class="meal-backup"><summary>원단 휴무·한파 시 대안 &amp; 선택 코스</summary><ol>
+                <li><strong>믹스씨(MixC) 몰 푸드코트 (青岛万象城)</strong><p class="order">중식·면류·일식 자유 선택</p><p>3호선 우쓰광창역 연결. 연휴에도 안정적으로 영업합니다.</p><div class="actions"><button type="button" class="action copy-btn" data-copy="青岛万象城">복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도</a></div></li>
+                <li><strong>1903 베이커리 (1903面包坊 · 선택)</strong><p class="order">맥주빵·브런치·음료</p><p><code>登州路56号</code> · 맥주박물관 휴관 대체. 낮 시간 동선 여유가 있을 때만 들르세요.</p><div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">복사</button></div></li>
               </ol></details>
             </li>
             <li>
-              <p class="meal-time">간식 · 15:15 (덩저우루)</p>
-              <h3>1903 베이커리 (1903面包坊)</h3>
+              <p class="meal-time">이른 저녁 · 17:20 (5·4광장)</p>
+              <h3>믹스씨(MixC) 몰 실내 식사·보온</h3>
               <ul class="task-lines">
-                <li>맥주 효모 빵·원장 아이스크림·음료. 맥주박물관 휴관 중에도 정상 영업(1/1 단축 여부 당일 확인).</li>
-                <li class="zh-addr">주소 <code>青岛市市北区登州路56号</code></li>
-              </ul>
-              <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">중문 주소 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%99%BB%E5%B7%9E%E8%B7%AF56%E5%8F%B7%201903%E9%9D%A2%E5%8C%85%E5%9D%8A" target="_blank" rel="noopener">고덕지도</a></div>
-            </li>
-            <li>
-              <p class="meal-time">이른 저녁 · 16:45 (5·4광장)</p>
-              <h3>믹스씨(MixC) 몰 실내 식사·카페</h3>
-              <ul class="task-lines">
-                <li>18:30 부상만 조명쇼 전까지 실내에서 식사와 따뜻한 음료로 체온을 유지하세요.</li>
-                <li>지점형 촨거위수이자오나 면류·중식 브랜드가 몰 안에 다수 있습니다.</li>
+                <li>16:54 석양 촬영 직후 믹스씨 몰에서 식사·휴식하며 19:00 조명 쇼까지 체온을 유지하세요.</li>
               </ul>
               <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛万象城">중문명 복사</button><a class="action" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">고덕지도</a></div>
+            </li>
+            <li>
+              <p class="meal-time">밤 · 19:40~21:30 (★ 촬영)</p>
+              <h3>★ 혼술 채점 (칭다오 맥주·안주)</h3>
+              <ul class="task-lines">
+                <li>조명 쇼 후 3호선 직통 복귀 → 호텔 인근 또는 객실에서 칭다오 현지 맥주·안주 혼술 채점 기록 촬영.</li>
+              </ul>
             </li>
           </ul>
         </section>
@@ -845,14 +872,13 @@ footer pre { white-space: pre-wrap; font: inherit; }
             <li>
               <p class="meal-time">아침 · 07:30</p>
               <h3>MG 호텔 조식</h3>
-              <ul class="task-lines"><li>조식 포함. 09:00 체크아웃·09:20 출발 전에 든든히 드세요.</li></ul>
+              <ul class="task-lines"><li>조식 포함. 09:00 조기 체크아웃·09:20 출발 전에 드세요.</li></ul>
             </li>
             <li>
               <p class="meal-time">점심 · 11:30~12:30 (자오둥공항)</p>
               <h3>자오둥공항(TAO) 게이트 인근 간단식</h3>
               <ul class="task-lines">
-                <li>티웨이 TW 608 수속·출국심사·보안검색을 모두 마친 뒤 게이트 근처에서 가볍게 드세요.</li>
-                <li>탑승 시작 13:05 / 탑승 마감 13:15이므로 수속 전 외부 식사는 피합니다.</li>
+                <li>티웨이 TW 608 수속·보안검색을 먼저 마친 뒤 게이트 인근에서 가볍게 드세요(탑승 시작 13:05).</li>
               </ul>
             </li>
           </ul>
@@ -863,12 +889,12 @@ footer pre { white-space: pre-wrap; font: inherit; }
     <!-- ==================== 3. 지도 탭 ==================== -->
     <section class="view" id="maps" data-view aria-labelledby="maps-title">
       <h2 class="screen-title" id="maps-title">지도 · 중문 주소 복사</h2>
-      <p class="notice">중국에서는 구글맵 위치가 어긋납니다. 아래 <strong>복사</strong>를 눌러 <strong>고덕지도(高德地图)</strong>나 <strong>디디(DiDi)</strong>에 그대로 붙여 넣으세요.</p>
+      <p class="notice">중국에서는 구글맵 위치가 어긋납니다. <strong>복사</strong>를 눌러 <strong>고덕지도(高德地图)</strong>나 <strong>디디(DiDi)</strong>에 바로 붙여 넣으세요.</p>
       <div class="card-grid">
         <section class="panel">
           <h2>전날 · 한국 (네이버지도)</h2>
           <ul class="map-list">
-            <li><a class="place-link" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD" target="_blank" rel="noopener">운서역<span></span></a><button type="button" class="action copy-btn" data-copy="운서역">복사</button></li>
+            <li><a class="place-link" href="https://map.naver.com/p/search/%EC%9A%B4%EC%84%9C%EC%97%AD" target="_blank" rel="noopener">운서역</a><button type="button" class="action copy-btn" data-copy="운서역">복사</button></li>
             <li><a class="place-link" href="https://map.naver.com/p/search/%EB%94%94%EC%BC%80%EC%9D%B4%20%EC%9D%B8%EC%B2%9C%20%EC%97%90%EC%96%B4%ED%8F%AC%ED%8A%B8%20%ED%98%B8%ED%85%94" target="_blank" rel="noopener">디케이 인천 에어포트 호텔</a><button type="button" class="action copy-btn" data-copy="디케이 인천 에어포트 호텔">복사</button></li>
             <li><a class="place-link" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C2%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noopener">인천공항 T2 (출국)</a><button type="button" class="action copy-btn" data-copy="인천국제공항 제2여객터미널">복사</button></li>
             <li><a class="place-link" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD%20%EC%A0%9C1%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90" target="_blank" rel="noopener">인천공항 T1 (귀국)</a><button type="button" class="action copy-btn" data-copy="인천국제공항 제1여객터미널">복사</button></li>
@@ -886,26 +912,26 @@ footer pre { white-space: pre-wrap; font: inherit; }
         </section>
 
         <section class="panel">
-          <h2>1일차 · 구시가지 명소·식당</h2>
+          <h2>1일차 · 눈·구시가지 촬영·식당</h2>
           <ul class="map-list">
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%9C%A3%E5%BC%A5%E5%8E%84%E5%B0%94%E5%A4%A7%E6%95%99%E5%A0%82" target="_blank" rel="noopener">성 미카엘 대성당</a><small>青岛圣弥厄尔大教堂</small></div><button type="button" class="action copy-btn" data-copy="青岛圣弥厄尔大教堂">복사</button></li>
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%BE%B7%E5%9B%BD%E6%80%BB%E7%9D%A3%E6%A5%BC%E6%97%A7%E5%9D%80%E5%8D%9A%E7%89%A9%E9%A6%86" target="_blank" rel="noopener">독일 총독관저 구지 박물관</a><small>青岛德国总督楼旧址博物馆</small></div><button type="button" class="action copy-btn" data-copy="青岛德国总督楼旧址博物馆">복사</button></li>
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%A0%88%E6%A1%A5" target="_blank" rel="noopener">잔교</a><small>青岛栈桥</small></div><button type="button" class="action copy-btn" data-copy="青岛栈桥">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%B5%B7%E6%B3%8A%E8%B7%AF24%E5%8F%B7%20%E8%88%B9%E6%AD%8C%E9%B1%BC%E6%B0%B4%E9%A5%BA" target="_blank" rel="noopener">촨거위수이자오 (만둣집)</a><small>青岛市市北区海泊路24号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市北区海泊路24号 船歌鱼水饺">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%8A%88%E6%9F%B4%E9%99%A2" target="_blank" rel="noopener">피차이위안 (눈비 컷)</a><small>青岛市市南区中山路149号 劈柴院</small></div><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路149号 劈柴院">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%9C%A3%E5%BC%A5%E5%8E%84%E5%B0%94%E5%A4%A7%E6%95%99%E5%A0%82" target="_blank" rel="noopener">★ 성 미카엘 대성당 (15:15)</a><small>青岛圣弥厄尔大教堂</small></div><button type="button" class="action copy-btn" data-copy="青岛圣弥厄尔大教堂">복사</button></li>
             <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%AD%E5%B1%B1%E8%B7%AF146%E5%8F%B7%20%E6%98%A5%E5%92%8C%E6%A5%BC" target="_blank" rel="noopener">춘허러우 (春和楼)</a><small>青岛市市南区中山路146号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路146号 春和楼">복사</button></li>
             <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%A4%A7%E6%B2%BD%E8%B7%AF6%E5%8F%B7%20%E4%B9%9D%E9%BE%99%E9%A4%90%E5%8E%85" target="_blank" rel="noopener">지우룽찬팅 (九龙餐厅)</a><small>青岛市市南区大沽路6号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市南区大沽路6号 九龙餐厅">복사</button></li>
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%B5%B7%E6%B3%8A%E8%B7%AF24%E5%8F%B7%20%E8%88%B9%E6%AD%8C%E9%B1%BC%E6%B0%B4%E9%A5%BA" target="_blank" rel="noopener">촨거위수이자오 (船歌鱼水饺)</a><small>青岛市市北区海泊路24号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市北区海泊路24号 船歌鱼水饺">복사</button></li>
           </ul>
         </section>
 
         <section class="panel">
-          <h2>2일차 · 미술관·팔대관·5·4광장</h2>
+          <h2>2일차 · 바다·석양·야경</h2>
           <ul class="map-list">
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%B8%82%E7%BE%8E%E6%9C%AF%E9%A6%86" target="_blank" rel="noopener">칭다오시 미술관</a><small>青岛市美术馆</small></div><button type="button" class="action copy-btn" data-copy="青岛市美术馆">복사</button></li>
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E5%B0%8F%E9%B1%BC%E5%B1%B1%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">소어산 공원</a><small>小鱼山公园</small></div><button type="button" class="action copy-btn" data-copy="小鱼山公园">복사</button></li>
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E8%8A%B1%E7%9F%B3%E6%A5%BC" target="_blank" rel="noopener">팔대관 · 화스루</a><small>青岛八大关风景区 花石楼</small></div><button type="button" class="action copy-btn" data-copy="青岛八大关风景区 花石楼">복사</button></li>
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%99%BB%E5%B7%9E%E8%B7%AF56%E5%8F%B7%201903%E9%9D%A2%E5%8C%85%E5%9D%8A" target="_blank" rel="noopener">1903 베이커리 (덩저우루)</a><small>青岛市市北区登州路56号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E6%A0%88%E6%A1%A5" target="_blank" rel="noopener">★ 잔교 (10:00)</a><small>青岛栈桥</small></div><button type="button" class="action copy-btn" data-copy="青岛栈桥">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%BF%A1%E5%8F%B7%E5%B1%B1%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">★ 신호산 공원 (11:00)</a><small>青岛市市南区龙山路16号甲 信号山公园</small></div><button type="button" class="action copy-btn" data-copy="青岛市市南区龙山路16号甲 信号山公园">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E5%A4%A7%E5%AD%A6%E8%B7%AF%E7%BD%91%E7%BA%A2%E5%A2%99" target="_blank" rel="noopener">대학로 (신호산 결빙 대체)</a><small>青岛市市南区大学路与鱼山路交叉口</small></div><button type="button" class="action copy-btn" data-copy="青岛市市南区大学路与鱼山路交叉口">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E8%8A%B1%E7%9F%B3%E6%A5%BC" target="_blank" rel="noopener">팔대관 · 화스루 (짧게)</a><small>青岛八大关风景区 花石楼</small></div><button type="button" class="action copy-btn" data-copy="青岛八大关风景区 花石楼">복사</button></li>
             <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%B8%87%E8%B1%A1%E5%9F%8E" target="_blank" rel="noopener">믹스씨(MixC) 몰</a><small>青岛万象城 · 山东路6号甲</small></div><button type="button" class="action copy-btn" data-copy="青岛万象城">복사</button></li>
-            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%BA%94%E5%9B%9B%E5%B9%BF%E5%9C%BA" target="_blank" rel="noopener">5·4광장 (부상만 조명쇼)</a><small>青岛五四广场</small></div><button type="button" class="action copy-btn" data-copy="青岛五四广场">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E4%BA%94%E5%9B%9B%E5%B9%BF%E5%9C%BA" target="_blank" rel="noopener">★ 5·4광장 (16:54 석양·19:00 조명 쇼)</a><small>青岛五四广场</small></div><button type="button" class="action copy-btn" data-copy="青岛五四广场">복사</button></li>
+            <li><div><a class="place-link" href="https://ditu.amap.com/search?query=%E9%9D%92%E5%B2%9B%E7%99%BB%E5%B7%9E%E8%B7%AF56%E5%8F%B7%201903%E9%9D%A2%E5%8C%85%E5%9D%8A" target="_blank" rel="noopener">1903 베이커리 (선택)</a><small>青岛市市北区登州路56号</small></div><button type="button" class="action copy-btn" data-copy="青岛市市北区登州路56号 1903面包坊">복사</button></li>
           </ul>
         </section>
       </div>
@@ -918,7 +944,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
         <dl class="quick-facts">
           <div><dt>12/31 운서역 → 인천공항 T2</dt><dd>공항철도 첫차 <strong>05:26</strong> (약 14~15분, 다음 차 05:43) · 진에어 LJ 841 <strong>06:30 수속 마감</strong></dd></div>
           <div><dt>칭다오역 ↔ 자오둥공항 (지하철)</dt><dd><strong>안 A</strong> 5·4광장역 환승 약 80~85분 (8호선 시발역 착석 유리) / <strong>안 B</strong> 칭다오북역 환승 약 85~95분 · 약 7위안</dd></div>
-          <div><dt>01/02 귀국 출발선</dt><dd><strong>09:20~09:30 호텔 출발 엄수</strong> → 10:55~11:10 공항 도착 → 티웨이 TW 608 <strong>12:35 수속 마감</strong></dd></div>
+          <div><dt>01/02 귀국 출발선</dt><dd><strong>09:20 호텔 출발 엄수</strong>(아침 바닷가 제외) → 10:55~11:10 공항 도착 → 티웨이 TW 608 <strong>12:35 수속 마감</strong></dd></div>
         </dl>
         <p class="transfer-jump"><a href="#phrases">현장 중국어 회화 · 18문장 (복사 가능)</a></p>
       </div>
@@ -926,7 +952,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
       <details class="source" open><summary>칭다오 지하철 8호선·3호선 환승 비교</summary>
         <section class="box" id="metro" aria-labelledby="metro-title">
           <h2 id="metro-title">자오둥공항 ↔ 칭다오역 2가지 경로</h2>
-          <p>2026년 9월 22일 <strong>8호선 남부 구간(칭다오북역~5·4광장역)</strong>이 개통되어 두 환승 경로 중 편한 쪽을 선택할 수 있습니다. 8호선 대역 급행(大站快车)은 새벽 05시대·야간 21~23시대 위주이므로 낮 시간대는 일반열차 기준으로 계산합니다.</p>
+          <p>2026년 9월 22일 <strong>8호선 남부 구간(칭다오북역~5·4광장역)</strong>이 개통되어 두 환승 경로 중 편한 쪽을 선택할 수 있습니다. 대역 급행(大站快车)은 새벽 05시대·야간 21~23시대 위주이므로 낮 시간대는 일반열차 기준으로 계산합니다.</p>
           <table class="budget">
             <caption>공항–칭다오역 지하철 비교 (환승·대기 포함)</caption>
             <tbody>
@@ -935,7 +961,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
               <tr><th scope="row">대안 · 디디(DiDi) 택시</th><td>약 50~70분 (정체 변수) · 눈비·강풍이 심할 때만 검토</td></tr>
             </tbody>
           </table>
-          <p class="after">알리페이 앱 → Transport(出行)에서 <strong>칭다오 지하철 승차코드(青岛地铁乘车码)</strong>를 미리 켜 두면 개찰구에서 QR만 찍고 통과할 수 있습니다.</p>
+          <p class="after">알리페이 앱 → Transport(出行)에서 <strong>칭다오 지하철 승차코드(青岛地铁乘车码)</strong>를 미리 켜 두면 QR만 찍고 통과할 수 있습니다.</p>
         </section>
       </details>
 
@@ -945,8 +971,8 @@ footer pre { white-space: pre-wrap; font: inherit; }
           <ul>
             <li><strong>출국 · 진에어 LJ 841</strong>: 12/31(목) 07:20 인천 T2 → 08:15 자오둥(현지). <strong>수속 마감 06:30(출발 50분 전)</strong>.</li>
             <li><strong>귀국 · 티웨이 TW 608</strong>: 01/02(토) 13:25 자오둥(현지) → 16:00 인천 T1. <strong>수속 마감 12:35(출발 50분 전)</strong>, 탑승 시작 13:05 / 마감 13:15.</li>
-            <li><strong>기내수하물</strong>: 두 항공사 모두 휴대 1개(40×20×55cm, 합 115cm 이내) + 개인 소지품 1개 <strong>총합 10kg 이하</strong>. 발권 운임별 위탁 포함 여부는 보유 e-티켓 원문에서 최종 대조하세요.</li>
-            <li><strong>보조배터리 규정</strong>: <strong>100Wh 이하 최대 2개, 용량(mAh/Wh) 표기 선명, 위탁 절대 금지(기내 백팩 휴대)</strong>. 기내에서는 머리 위 선반 보관이 금지되며 앞좌석 아래·주머니에 두고 기내 충전은 하지 않습니다. <em>(인천↔칭다오 직항 국제선은 중국 국내선 CCC 의무 대상은 아니나 국내선 환승 시 CCC 각인 필수)</em></li>
+            <li><strong>기내수하물</strong>: 두 항공사 모두 휴대 1개(40×20×55cm, 합 115cm 이내) + 개인 소지품 1개 <strong>총합 10kg 이하</strong>.</li>
+            <li><strong>보조배터리·카메라 배터리</strong>: <strong>100Wh 이하, 용량 표기 선명, 위탁 절대 금지(기내 백팩 휴대)</strong>. 기내에서는 머리 위 선반 보관이 금지되며 앞좌석 아래·주머니에 두고 기내 충전은 하지 않습니다.</li>
           </ul>
         </section>
       </details>
@@ -955,11 +981,11 @@ footer pre { white-space: pre-wrap; font: inherit; }
         <section class="box" id="phrases" aria-labelledby="phrases-title">
           <h2 id="phrases-title">칭다오 현장 중국어</h2>
           <p class="after">발음이 어려우면 화면의 중국어를 직원이나 기사님께 그대로 보여 주세요.</p>
-          <details class="phrases" open><summary>식당 · 혼밥 주문 · 6문장</summary><ul>
+          <details class="phrases" open><summary>식당 · 혼밥·맥주 주문 · 6문장</summary><ul>
             <li><div><span lang="zh-Hans">一位。</span><span class="yomi">이 웨이.</span><span class="mean">1명이에요.</span></div><button type="button" class="action copy-btn" data-copy="一位。">복사</button></li>
             <li><div><span lang="zh-Hans">我要这个，一份。</span><span class="yomi">워 야오 저거, 이 펀.</span><span class="mean">이거 1인분(1개) 주세요. (메뉴 가리키며)</span></div><button type="button" class="action copy-btn" data-copy="我要这个，一份。">복사</button></li>
-            <li><div><span lang="zh-Hans">不要香菜。</span><span class="yomi">부야오 샹차이.</span><span class="mean">고수 빼 주세요.</span></div><button type="button" class="action copy-btn" data-copy="不要香菜。">복사</button></li>
-            <li><div><span lang="zh-Hans">不要太辣。</span><span class="yomi">부야오 타이 라.</span><span class="mean">너무 맵지 않게 해 주세요.</span></div><button type="button" class="action copy-btn" data-copy="不要太辣。">복사</button></li>
+            <li><div><span lang="zh-Hans">请给我一杯青岛啤酒。</span><span class="yomi">칭 게이 워 이 베이 칭다오 피지우.</span><span class="mean">칭다오 맥주 한 잔 주세요.</span></div><button type="button" class="action copy-btn" data-copy="请给我一杯青岛啤酒。">복사</button></li>
+            <li><div><span lang="zh-Hans">不要香菜，不要太辣。</span><span class="yomi">부야오 샹차이, 부야오 타이 라.</span><span class="mean">고수 빼 주시고, 너무 맵지 않게 해 주세요.</span></div><button type="button" class="action copy-btn" data-copy="不要香菜，不要太辣。">복사</button></li>
             <li><div><span lang="zh-Hans">可以用支付宝吗？</span><span class="yomi">커이 융 즈푸바오 마?</span><span class="mean">알리페이로 결제할 수 있나요?</span></div><button type="button" class="action copy-btn" data-copy="可以用支付宝吗？">복사</button></li>
             <li><div><span lang="zh-Hans">买单，谢谢。</span><span class="yomi">마이단, 시에시에.</span><span class="mean">계산해 주세요, 감사합니다.</span></div><button type="button" class="action copy-btn" data-copy="买单，谢谢。">복사</button></li>
           </ul></details>
@@ -987,19 +1013,29 @@ footer pre { white-space: pre-wrap; font: inherit; }
 
     <!-- ==================== 5. 준비 탭 ==================== -->
     <section class="view" id="prep" data-view aria-labelledby="prep-title">
-      <h2 class="screen-title" id="prep-title">출발 전 체크리스트 · 정보</h2>
+      <h2 class="screen-title" id="prep-title">촬영 필수 컷 · 준비 체크리스트</h2>
       <p class="storage notice" hidden>이 화면에서는 체크 저장이 제한될 수 있어요. 일반 브라우저에서 열면 체크 상태가 유지됩니다.</p>
+
+      <h3 class="subhead">영상 3편 핵심 필수 컷 체크</h3>
       <ul class="checklist">
+        <li><label><input type="checkbox" data-check="cut-dumpling"><span><strong>12/31 낮 · 만둣집 &amp; 피차이위안 눈비 컷</strong><small>만둣집 실내 + 피차이위안 처마 눈비 짧게</small></span></label><a class="action" href="#thu">1일차</a></li>
+        <li><label><input type="checkbox" data-check="cut-cathedral"><span><strong>12/31 15:15 · ★ 성 미카엘 대성당 외부 (2편 첫 장면)</strong><small>오후 눈 예보 맞춰 외관·광장 필수 확보</small></span></label><a class="action" href="#thu">1일차</a></li>
+        <li><label><input type="checkbox" data-check="cut-countdown"><span><strong>12/31 밤 · 저녁·맥주 · 호텔방 카운트다운</strong><small>자정 외출 취소 · 객실 따뜻하게 마무리</small></span></label><a class="action" href="#thu">1일차</a></li>
+        <li><label><input type="checkbox" data-check="cut-zhanqiao"><span><strong>1/1 10:00 · 잔교 겨울 바다 컷</strong><small>31일에서 이동 · 해풍 대비 핸드헬드</small></span></label><a class="action" href="#fri">2일차</a></li>
+        <li><label><input type="checkbox" data-check="cut-xinhaoshan"><span><strong>1/1 11:00 · 신호산 조망 (결빙 시 대학로)</strong><small>붉은 지붕·바다 조망 · 소어산 제외</small></span></label><a class="action" href="#fri">2일차</a></li>
+        <li><label><input type="checkbox" data-check="cut-sunset"><span><strong>1/1 오후 · 팔대관(짧게) &amp; ★ 16:54 석양</strong><small>핸드헬드 기준 · 믹스씨에서 배터리 보온</small></span></label><a class="action" href="#fri">2일차</a></li>
+        <li><label><input type="checkbox" data-check="cut-light"><span><strong>1/1 19:00 · ★ 부상만(5·4광장) 조명 쇼</strong><small>18:45~19:30 핵심 야경 확보</small></span></label><a class="action" href="#fri">2일차</a></li>
+        <li><label><input type="checkbox" data-check="cut-drink"><span><strong>1/1 밤 · ★ 혼술 채점 (맥주·안주 기록)</strong><small>호텔 인근·객실에서 칭다오 맥주 채점</small></span></label><a class="action" href="#fri">2일차</a></li>
+      </ul>
+
+      <h3 class="subhead">촬영 장비 · 결제 · 서류 · 방한 준비</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check="gear"><span><strong>카메라·메모리카드 · 여분 배터리(주머니 보온) · 렌즈 천</strong><small>짐벌은 0°C 이상에서만 사용(1/1 핸드헬드 기본)</small></span></label><a class="action" href="#weather">장비</a></li>
         <li><label><input type="checkbox" data-check="passport"><span><strong>여권 · 예약 PDF 4종 오프라인 저장</strong><small>진에어·티웨이 e-티켓, 디케이·MG 호텔 PDF, 여행자 보험</small></span></label><a class="action" href="#stay">요약</a></li>
         <li><label><input type="checkbox" data-check="arrival"><span><strong>중국 온라인 입국신고서(Arrival Card) QR</strong><small>NIA 웹·12367 앱·알리페이 미니프로그램 작성 후 캡처</small></span></label></li>
-        <li><label><input type="checkbox" data-check="pay"><span><strong>알리페이 · 위챗페이 카드 등록</strong><small>여권 인증 + 네이버페이 머니카드 등 등록·테스트</small></span></label><a class="action" href="#payment">결제</a></li>
-        <li><label><input type="checkbox" data-check="metro"><span><strong>알리페이 칭다오 지하철 승차코드 활성화</strong><small>青岛地铁乘车码 사전 등록</small></span></label><a class="action" href="#metro">지하철</a></li>
-        <li><label><input type="checkbox" data-check="esim"><span><strong>중국 로밍 또는 해외망 eSIM 준비</strong><small>카카오톡·구글 접속 가능 상품 확인</small></span></label><a class="action" href="#payment">통신</a></li>
-        <li><label><input type="checkbox" data-check="apps"><span><strong>고덕지도 · 파파고 오프라인팩 · 디디 설치</strong><small>구글맵 대신 고덕지도 사용</small></span></label><a class="action" href="#maps">지도</a></li>
-        <li><label><input type="checkbox" data-check="bag"><span><strong>캐리어 + 백팩 합산 10kg 이내 계량</strong><small>21인치(115cm 이내) + 백팩 · 액체 100mL 지퍼백</small></span></label><a class="action" href="#flights">규정</a></li>
-        <li><label><input type="checkbox" data-check="battery"><span><strong>보조배터리 기내 백팩 분리 · 용량 표기 확인</strong><small>100Wh 이하 · 위탁 금지 · 선반 보관·기내 충전 금지</small></span></label></li>
-        <li><label><input type="checkbox" data-check="winter"><span><strong>강풍·영하 방한복 · 미끄럼방지 신발 · 우산</strong><small>방풍 패딩, 목도리, 장갑, 귀마개, 핫팩, 여분 양말</small></span></label><a class="action" href="#weather">날씨</a></li>
-        <li><label><input type="checkbox" data-check="misc"><span><strong>멀티 어댑터 · 상비약 · 비상 위안화</strong><small>중국 220V(A/C/I 혼용), 감기약·소화제·립밤·핸드크림</small></span></label></li>
+        <li><label><input type="checkbox" data-check="pay"><span><strong>알리페이 · 위챗페이 카드 등록 &amp; 지하철 승차코드</strong><small>네이버페이 머니카드 등록 · 200위안 초과 3% 수수료 주의</small></span></label><a class="action" href="#payment">결제</a></li>
+        <li><label><input type="checkbox" data-check="apps"><span><strong>로밍/eSIM · 고덕지도 · 파파고 오프라인 · 디디</strong><small>구글맵 대신 고덕지도 사용</small></span></label><a class="action" href="#maps">지도</a></li>
+        <li><label><input type="checkbox" data-check="bag"><span><strong>캐리어+백팩 10kg · 보조배터리 기내 휴대 · 방한복</strong><small>미끄럼방지 신발, 우산, 멀티어댑터, 핫팩, 상비약</small></span></label><a class="action" href="#flights">규정</a></li>
       </ul>
 
       <details class="source"><summary>확정 숙소 · 항공 요약 (예약번호 제외)</summary>
@@ -1008,21 +1044,21 @@ footer pre { white-space: pre-wrap; font: inherit; }
           <p class="after">공개 게시본이므로 예약번호는 제외했습니다. 체크인·탑승 시 휴대폰에 오프라인 저장한 예약확인서 PDF를 제시하세요.</p>
           <ul>
             <li><strong>전날 숙소 (12/30)</strong>: 디케이 인천 에어포트 호텔 (스탠다드 더블 A, 17:00 체크인, 운서역 도보 약 210m).</li>
-            <li><strong>출국 항공 (12/31)</strong>: 진에어 LJ 841 · 07:20 인천 T2 → 08:15 칭다오 자오둥(TAO, 현지).</li>
+            <li><strong>출국 항공 (12/31)</strong>: 진에어 LJ 841 · 07:20 인천 T2(KST) → 08:15 칭다오 자오둥(TAO, GMT+8).</li>
             <li><strong>칭다오 숙소 (12/31~1/2)</strong>: MG 호텔 - 청도 성 미카엘 대성당 (디럭스 킹룸, 조식·Wi-Fi 포함, 14:00 체크인 / 12:00 체크아웃, 24시간 프런트·무료 짐 보관).<br>영문: <code>No. 31, Zhongshan Road, Zhanqiao, Shinan District, Qingdao</code><br>중문: <code>青岛市市南区中山路31号 民国酒店(青岛火车站栈桥店)</code></li>
-            <li><strong>귀국 항공 (01/02)</strong>: 티웨이항공 TW 608 · 13:25 칭다오 자오둥(TAO, 현지) → 16:00 인천 T1.</li>
+            <li><strong>귀국 항공 (01/02)</strong>: 티웨이항공 TW 608 · 13:25 칭다오 자오둥(TAO, GMT+8) → 16:00 인천 T1(KST).</li>
           </ul>
           <div class="actions"><button type="button" class="action copy-btn" data-copy="青岛市市南区中山路31号 民国酒店">MG 호텔 중문주소 복사</button></div>
         </section>
       </details>
 
-      <details class="source"><summary>날씨별 복장 · 실내 대체 전략</summary>
+      <details class="source"><summary>날씨 · 짐벌 온도(0°C 이상) · 동선 전략</summary>
         <section class="box" id="weather" aria-labelledby="weather-title">
-          <h2 id="weather-title">12/31~1/2 겨울 해안 날씨 대응</h2>
+          <h2 id="weather-title">영상 3편 촬영·날씨 대응 전략</h2>
           <ul>
-            <li><strong>12/31(목)</strong>: -5~7°C, 구름 많음→맑음·일부 비/눈, 강한 북풍(5~6급, 돌풍 8급). 성당 내부·독일 총독관저(16:00 입장 마감)·중산루 실내 카페 위주.</li>
-            <li><strong>01/01(금)</strong>: -5~2°C, 맑음~가끔 구름(일부 해안 약한 눈 가능). 시야가 좋아 미술관·소어산·팔대관·5·4광장 배치. 한파 시 다쉐루 카페·믹스씨 몰로 즉시 전환.</li>
-            <li><strong>01/02(토)</strong>: -5~2°C, 구름 많음~맑음. 노면 결빙 시 칭다오역 도보 5~10분 여유 확보.</li>
+            <li><strong>12/31(목) · 눈 오는 구시가지 + 실내</strong>: 약한 비/눈(-6~5°C, 강한 북서풍). 만둣집·피차이위안(짧게)·<strong>15:15 성당 외부 필수 컷</strong> 후 실내 휴식과 호텔방 카운트다운.</li>
+            <li><strong>01/01(금) · 바다 + 야경 (거의 핸드헬드)</strong>: 맑음(-5~0°C). 짐벌은 <strong>0°C 이상</strong> 장비이므로 영하권인 이날은 핸드헬드 기준. 10:00 잔교 → 11:00 신호산(결빙 시 대학로) → 팔대관(짧게) → 16:54 석양 → 19:00 조명 쇼 → 혼술 채점.</li>
+            <li><strong>01/02(토) · 이동·귀국</strong>: 강풍·시간 빠듯해 아침 바닷가 제외, 09:20 호텔 출발 유지.</li>
           </ul>
         </section>
       </details>
@@ -1031,10 +1067,9 @@ footer pre { white-space: pre-wrap; font: inherit; }
         <section class="box" id="payment" aria-labelledby="payment-title">
           <h2 id="payment-title">중국 결제와 통신 요령</h2>
           <ul>
-            <li><strong>알리페이·위챗페이</strong>: 해외 카드(네이버페이 머니카드 VISA 등)를 등록해 사용. <strong>1회 200위안 초과 결제 시 3% 수수료</strong>가 붙으므로 분할 결제 또는 네이버페이 해외 QR을 병행하세요.</li>
-            <li><strong>비상 현금</strong>: 소액 위안화나 현지 ATM 출금 가능 카드를 비상용으로 소량 챙깁니다.</li>
-            <li><strong>통신</strong>: 중국 본토 망은 구글·카카오톡 접속이 제한되므로 <strong>국내 통신사 로밍</strong> 또는 <strong>해외 경유 eSIM</strong>을 출발 전 준비하세요.</li>
-            <li><strong>무비자·입국</strong>: 한국 일반여권 관광 목적 최대 30일 무비자(2028.12.31 연장). NIA 온라인 입국신고서 QR을 출국 전 저장해 두면 입국 심사가 빠릅니다.</li>
+            <li><strong>알리페이·위챗페이</strong>: 해외 카드(네이버페이 머니카드 VISA 등) 등록 사용. <strong>1회 200위안 이상 결제 시 3% 수수료</strong> 주의(분할 결제 또는 네이버페이 해외 QR 병행).</li>
+            <li><strong>비상 현금</strong>: 소액 위안화 소량 준비.</li>
+            <li><strong>무비자·입국</strong>: 한국 일반여권 관광 목적 최대 30일 무비자(2028.12.31 연장). NIA 온라인 입국신고서 QR 저장 권장.</li>
           </ul>
         </section>
       </details>
@@ -1046,7 +1081,6 @@ footer pre { white-space: pre-wrap; font: inherit; }
             <li><strong>중국 현지 긴급 번호</strong>: 경찰 <strong>110</strong> · 소방 <strong>119</strong> · 구급 <strong>120</strong>.</li>
             <li><strong>영사 도움</strong>: 여권 분실·사건·사고 시 <a href="https://overseas.mofa.go.kr/cn-qingdao-ko/index.do" target="_blank" rel="noopener">주칭다오 대한민국 총영사관</a> 및 <a href="https://www.0404.go.kr/" target="_blank" rel="noopener">외교부 해외안전여행(영사콜센터 24시간)</a>에서 최신 긴급 연락처를 확인하세요.</li>
             <li><strong>칭다오 맥주박물관 휴관 공지</strong>: <a href="https://www.tsingtaomuseum.com/category/list/1778071405145923586" target="_blank" rel="noopener">공식 안내</a> (본관 2026.12.01~2027.06 하순 리모델링 휴관, 외부 1903 베이커리·문화상품점 정상 영업).</li>
-            <li>데이터 전용 eSIM으로 음성 통화가 안 되면 호텔 24시간 프런트 직원에게 도움을 요청하세요.</li>
           </ul>
         </section>
       </details>
@@ -1054,7 +1088,7 @@ footer pre { white-space: pre-wrap; font: inherit; }
   </main>
 
   <footer class="wrap quiet">
-    <p>2026-12-29 기준 공개용 정리본(예약번호 제외). 12/31~1/1 연휴 개인 식당 영업시간과 당일 기상은 고덕지도에서 재확인하세요.</p>
+    <p>2026-12-31 갱신 공개용 정리본(영상 3편 동선 반영 · 예약번호 제외). 연휴 개인 식당 영업시간은 고덕지도에서 재확인하세요.</p>
     <details><summary>글꼴 출처 · 라이선스</summary>
       <p>글꼴 · <a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">Pretendard</a> (SIL Open Font License 1.1)</p>
       <details><summary>OFL 전문</summary><pre>Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard), with Reserved Font Name Pretendard.
@@ -1069,7 +1103,7 @@ Licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/O
   const bar = document.querySelector(".tabbar");
   const checkboxes = [...document.querySelectorAll("[data-check]")];
   const storageNotice = document.querySelector(".storage");
-  const storageKey = "qingdao-guide-progress-v1";
+  const storageKey = "qingdao-guide-progress-v2";
   let storageAvailable = true;
   let saved = {};
   try {
@@ -1094,7 +1128,15 @@ Licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/O
     if (storageNotice) storageNotice.hidden = storageAvailable;
   }
 
-  let selectedDay = days[0];
+  function localTripDay() {
+    const now = new Date();
+    const key = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    const map = {"2026-12-30": "wed", "2026-12-31": "thu", "2027-01-01": "fri", "2027-01-02": "sat"};
+    const id = map[key] || "thu";
+    return document.getElementById(id) || days[0];
+  }
+
+  let selectedDay = localTripDay();
 
   function makeButton(label, className, handler) {
     const button = document.createElement("button");
